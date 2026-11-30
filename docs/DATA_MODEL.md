@@ -267,7 +267,7 @@ Image blocks:
 
 ## Seeding
 
-All three paths read the canonical `catalog/*.json` and produce 38 ingredients and 13 dishes,
+All three paths read the canonical `catalog/*.json` and produce 95 ingredients and 90 dishes,
 with `name_vi`, nutrition, servings, grams per ingredient and the relative image path stored on
 each ingredient and dish row (`image`):
 

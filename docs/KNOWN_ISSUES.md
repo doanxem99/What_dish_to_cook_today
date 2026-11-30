@@ -23,8 +23,8 @@ can be picked up without re-reading the codebase.
 ## Vue UI gaps (plan 2, current state)
 
 - **One catalog, no split left.** The older note about the C# tools holding a small catalog is
-  gone: `catalog/*.json` feeds the server reset and both .NET tools. The count is 38 ingredients
-  and 13 dishes everywhere.
+  gone: `catalog/*.json` feeds the server reset and both .NET tools. The count is 95 ingredients
+  and 90 dishes everywhere.
 
 - **Editor screens are still on the old styling and have no Vietnamese fields.**
   `dish_edit_view.vue`, `ingredient_edit_view.vue`, the generate dialogs and `edit_box` predate the

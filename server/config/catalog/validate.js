@@ -3,8 +3,8 @@ const path = require('path')
 
 const serverRoot = path.join(__dirname, '..', '..')
 const NUTRIENTS = ['calories', 'protein', 'fat', 'carbs', 'fiber', 'sodium']
-const MIN_INGREDIENTS = 60
-const MIN_DISHES = 50
+const MIN_INGREDIENTS = 85
+const MIN_DISHES = 90
 
 const duplicateNames = function(rows)
 {

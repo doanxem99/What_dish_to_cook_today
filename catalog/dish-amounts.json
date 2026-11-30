@@ -658,5 +658,572 @@
       "Black pepper": 2,
       "Cooking oil": 150
     }
-  }
+  },
+    "Mapo tofu": {
+      "servings": 4,
+      "amounts": {
+        "Tofu": 600,
+        "Ground pork": 150,
+        "Doubanjiang": 40,
+        "Garlic": 15,
+        "Ginger": 15,
+        "Scallion": 30,
+        "Soy sauce": 20,
+        "Cornstarch": 15,
+        "Sichuan pepper": 2,
+        "Sesame oil": 10,
+        "Cooking oil": 30
+      }
+    },
+    "Kung pao chicken": {
+      "servings": 4,
+      "amounts": {
+        "Chicken": 500,
+        "Peanuts": 80,
+        "Chili": 10,
+        "Sichuan pepper": 3,
+        "Garlic": 15,
+        "Ginger": 10,
+        "Scallion": 30,
+        "Soy sauce": 30,
+        "Shaoxing wine": 20,
+        "Sugar": 15,
+        "Rice vinegar": 15,
+        "Cornstarch": 15,
+        "Cooking oil": 40
+      }
+    },
+    "Tomato egg stir-fry": {
+      "servings": 3,
+      "amounts": {
+        "Tomato": 400,
+        "Egg": 180,
+        "Scallion": 20,
+        "Sugar": 8,
+        "Salt": 3,
+        "Cooking oil": 30,
+        "Sesame oil": 5
+      }
+    },
+    "Pork and ginger congee": {
+      "servings": 4,
+      "amounts": {
+        "Rice": 200,
+        "Pork": 200,
+        "Ginger": 30,
+        "Scallion": 30,
+        "Soy sauce": 15,
+        "Sesame oil": 8,
+        "Salt": 4
+      }
+    },
+    "Scallion pancakes": {
+      "servings": 3,
+      "amounts": {
+        "Wheat flour": 300,
+        "Scallion": 60,
+        "Sesame oil": 30,
+        "Cooking oil": 40,
+        "Salt": 3
+      }
+    },
+    "Char siu": {
+      "servings": 4,
+      "amounts": {
+        "Pork": 600,
+        "Hoisin sauce": 50,
+        "Soy sauce": 30,
+        "Shaoxing wine": 20,
+        "Five-spice powder": 3,
+        "Sugar": 40,
+        "Garlic": 15,
+        "Sesame oil": 10
+      }
+    },
+    "Wonton noodle soup": {
+      "servings": 4,
+      "amounts": {
+        "Wonton wrappers": 200,
+        "Ground pork": 250,
+        "Shrimp": 150,
+        "Wheat noodles": 300,
+        "Bok choy": 200,
+        "Scallion": 30,
+        "Ginger": 20,
+        "Soy sauce": 20,
+        "Sesame oil": 10,
+        "Shaoxing wine": 10,
+        "Salt": 3
+      }
+    },
+    "Eggplant in garlic sauce": {
+      "servings": 4,
+      "amounts": {
+        "Eggplant": 700,
+        "Garlic": 25,
+        "Ginger": 10,
+        "Chili": 5,
+        "Soy sauce": 30,
+        "Rice vinegar": 20,
+        "Sugar": 20,
+        "Cornstarch": 12,
+        "Doubanjiang": 20,
+        "Scallion": 20,
+        "Cooking oil": 80
+      }
+    },
+    "Yangzhou fried rice": {
+      "servings": 4,
+      "amounts": {
+        "Rice": 300,
+        "Egg": 120,
+        "Shrimp": 150,
+        "Pork": 150,
+        "Carrot": 100,
+        "Scallion": 30,
+        "Soy sauce": 20,
+        "Salt": 3,
+        "Cooking oil": 40,
+        "Sesame oil": 8
+      }
+    },
+    "Hot and sour soup": {
+      "servings": 4,
+      "amounts": {
+        "Tofu": 300,
+        "Wood ear mushroom": 20,
+        "Egg": 60,
+        "Bamboo shoots": 100,
+        "Rice vinegar": 60,
+        "Soy sauce": 30,
+        "Cornstarch": 20,
+        "Black pepper": 3,
+        "Scallion": 20,
+        "Ginger": 15,
+        "Salt": 3,
+        "Sesame oil": 8
+      }
+    },
+    "Pad thai": {
+      "servings": 4,
+      "amounts": {
+        "Rice noodle": 300,
+        "Shrimp": 250,
+        "Egg": 120,
+        "Tamarind": 40,
+        "Palm sugar": 40,
+        "Fish sauce": 40,
+        "Bean sprouts": 150,
+        "Peanuts": 60,
+        "Lime": 60,
+        "Garlic": 20,
+        "Chili": 10,
+        "Cooking oil": 40
+      }
+    },
+    "Green curry": {
+      "servings": 4,
+      "amounts": {
+        "Green curry paste": 60,
+        "Coconut milk": 800,
+        "Chicken": 500,
+        "Eggplant": 300,
+        "Bamboo shoots": 150,
+        "Fish sauce": 30,
+        "Palm sugar": 20,
+        "Thai basil": 30,
+        "Chili": 10,
+        "Cooking oil": 20
+      }
+    },
+    "Massaman curry": {
+      "servings": 4,
+      "amounts": {
+        "Red curry paste": 60,
+        "Coconut milk": 700,
+        "Beef": 600,
+        "Pumpkin": 400,
+        "Onion": 150,
+        "Peanuts": 80,
+        "Tamarind": 30,
+        "Palm sugar": 30,
+        "Fish sauce": 30,
+        "Cooking oil": 20
+      }
+    },
+    "Tom yum": {
+      "servings": 4,
+      "amounts": {
+        "Shrimp": 400,
+        "Lemongrass": 40,
+        "Galangal": 30,
+        "Lime": 60,
+        "Chili": 15,
+        "Fish sauce": 40,
+        "Sugar": 10,
+        "Straw mushroom": 200,
+        "Cilantro": 20
+      }
+    },
+    "Tom kha": {
+      "servings": 4,
+      "amounts": {
+        "Chicken": 500,
+        "Coconut milk": 800,
+        "Galangal": 30,
+        "Lemongrass": 30,
+        "Lime": 50,
+        "Chili": 10,
+        "Fish sauce": 30,
+        "Sugar": 10,
+        "Cilantro": 20
+      }
+    },
+    "Pad kra pao": {
+      "servings": 2,
+      "amounts": {
+        "Ground pork": 300,
+        "Thai basil": 30,
+        "Chili": 10,
+        "Garlic": 20,
+        "Fish sauce": 20,
+        "Oyster sauce": 20,
+        "Sugar": 5,
+        "Egg": 60,
+        "Rice": 200,
+        "Cooking oil": 30
+      }
+    },
+    "Som tam": {
+      "servings": 3,
+      "amounts": {
+        "Cucumber": 300,
+        "Carrot": 200,
+        "Tomato": 150,
+        "Lime": 60,
+        "Fish sauce": 30,
+        "Palm sugar": 30,
+        "Chili": 10,
+        "Garlic": 15,
+        "Peanuts": 60,
+        "Bean sprouts": 100
+      }
+    },
+    "Khao soi": {
+      "servings": 4,
+      "amounts": {
+        "Wheat noodles": 400,
+        "Coconut milk": 700,
+        "Red curry paste": 60,
+        "Chicken": 500,
+        "Fish sauce": 30,
+        "Palm sugar": 20,
+        "Lime": 50,
+        "Shallot": 50,
+        "Chili": 10,
+        "Cilantro": 20,
+        "Cooking oil": 200
+      }
+    },
+    "Larb": {
+      "servings": 3,
+      "amounts": {
+        "Ground pork": 400,
+        "Lime": 50,
+        "Fish sauce": 30,
+        "Chili": 10,
+        "Shallot": 50,
+        "Scallion": 30,
+        "Cilantro": 20,
+        "Sticky rice": 30,
+        "Sugar": 5
+      }
+    },
+    "Sticky rice with mango": {
+      "servings": 4,
+      "amounts": {
+        "Sticky rice": 400,
+        "Coconut milk": 400,
+        "Palm sugar": 80,
+        "Mango": 400,
+        "Salt": 3,
+        "Sesame seeds": 10
+      }
+    },
+    "Kimchi jjigae": {
+      "servings": 4,
+      "amounts": {
+        "Kimchi": 400,
+        "Pork": 300,
+        "Tofu": 300,
+        "Scallion": 30,
+        "Garlic": 20,
+        "Gochugaru": 15,
+        "Gochujang": 30,
+        "Soy sauce": 10,
+        "Cooking oil": 20
+      }
+    },
+    "Bibimbap": {
+      "servings": 2,
+      "amounts": {
+        "Rice": 300,
+        "Beef": 200,
+        "Egg": 60,
+        "Carrot": 100,
+        "Bean sprouts": 100,
+        "Water spinach": 100,
+        "Kimchi": 100,
+        "Gochujang": 30,
+        "Sesame oil": 15,
+        "Garlic": 10,
+        "Scallion": 20,
+        "Sugar": 5
+      }
+    },
+    "Bulgogi": {
+      "servings": 4,
+      "amounts": {
+        "Beef": 600,
+        "Soy sauce": 50,
+        "Sugar": 30,
+        "Sesame oil": 20,
+        "Garlic": 20,
+        "Onion": 200,
+        "Scallion": 30,
+        "Black pepper": 2,
+        "Sesame seeds": 10
+      }
+    },
+    "Tteokbokki": {
+      "servings": 3,
+      "amounts": {
+        "Korean rice cakes": 500,
+        "Gochujang": 60,
+        "Gochugaru": 15,
+        "Sugar": 20,
+        "Fish sauce": 15,
+        "Scallion": 30,
+        "Garlic": 15,
+        "Cabbage": 150,
+        "Cooking oil": 15,
+        "Sesame seeds": 5
+      }
+    },
+    "Japchae": {
+      "servings": 4,
+      "amounts": {
+        "Glass noodle": 300,
+        "Beef": 250,
+        "Carrot": 150,
+        "Onion": 150,
+        "Garlic": 15,
+        "Soy sauce": 50,
+        "Sesame oil": 25,
+        "Sugar": 20,
+        "Sesame seeds": 10,
+        "Scallion": 30
+      }
+    },
+    "Pajeon": {
+      "servings": 3,
+      "amounts": {
+        "Wheat flour": 200,
+        "Egg": 60,
+        "Scallion": 150,
+        "Cooking oil": 50,
+        "Soy sauce": 30,
+        "Rice vinegar": 20,
+        "Sugar": 10,
+        "Sesame seeds": 5
+      }
+    },
+    "Kimchi fried rice": {
+      "servings": 2,
+      "amounts": {
+        "Rice": 400,
+        "Kimchi": 200,
+        "Egg": 60,
+        "Scallion": 20,
+        "Gochugaru": 10,
+        "Sesame oil": 10,
+        "Soy sauce": 15,
+        "Cooking oil": 20,
+        "Nori": 5
+      }
+    },
+    "Doenjang jjigae": {
+      "servings": 3,
+      "amounts": {
+        "Miso": 60,
+        "Tofu": 300,
+        "Cabbage": 300,
+        "Onion": 150,
+        "Garlic": 15,
+        "Chili": 10,
+        "Scallion": 20,
+        "Sesame oil": 10,
+        "Salt": 2,
+        "Dashi stock": 800
+      }
+    },
+    "Samgyeopsal": {
+      "servings": 3,
+      "amounts": {
+        "Pork": 600,
+        "Garlic": 30,
+        "Kimchi": 200,
+        "Cabbage": 200,
+        "Gochujang": 30,
+        "Sesame oil": 10,
+        "Salt": 3,
+        "Black pepper": 2
+      }
+    },
+    "Dakgalbi": {
+      "servings": 4,
+      "amounts": {
+        "Chicken": 600,
+        "Cabbage": 300,
+        "Onion": 150,
+        "Korean rice cakes": 200,
+        "Gochujang": 50,
+        "Gochugaru": 15,
+        "Soy sauce": 20,
+        "Sugar": 20,
+        "Garlic": 20,
+        "Sesame oil": 10,
+        "Scallion": 30
+      }
+    },
+    "Miso soup": {
+      "servings": 4,
+      "amounts": {
+        "Miso": 80,
+        "Dashi stock": 800,
+        "Tofu": 200,
+        "Scallion": 20,
+        "Nori": 5
+      }
+    },
+    "Chicken teriyaki": {
+      "servings": 4,
+      "amounts": {
+        "Chicken": 600,
+        "Soy sauce": 50,
+        "Mirin": 50,
+        "Sugar": 20,
+        "Ginger": 10,
+        "Garlic": 10,
+        "Cooking oil": 20,
+        "Japanese short-grain rice": 400,
+        "Scallion": 20,
+        "Sesame seeds": 5
+      }
+    },
+    "Oyakodon": {
+      "servings": 2,
+      "amounts": {
+        "Chicken": 300,
+        "Egg": 180,
+        "Onion": 150,
+        "Dashi stock": 200,
+        "Soy sauce": 30,
+        "Mirin": 30,
+        "Sugar": 10,
+        "Rice": 300,
+        "Scallion": 20,
+        "Nori": 5
+      }
+    },
+    "Katsu curry": {
+      "servings": 4,
+      "amounts": {
+        "Pork": 600,
+        "Panko": 150,
+        "Egg": 120,
+        "Wheat flour": 100,
+        "Curry powder": 30,
+        "Cooking oil": 300,
+        "Japanese short-grain rice": 400,
+        "Salt": 3,
+        "Black pepper": 2
+      }
+    },
+    "Tonkatsu": {
+      "servings": 2,
+      "amounts": {
+        "Pork": 400,
+        "Panko": 120,
+        "Egg": 60,
+        "Wheat flour": 80,
+        "Cabbage": 200,
+        "Cooking oil": 250,
+        "Salt": 2,
+        "Black pepper": 2,
+        "Soy sauce": 30,
+        "Rice vinegar": 15
+      }
+    },
+    "Gyudon": {
+      "servings": 2,
+      "amounts": {
+        "Beef": 400,
+        "Onion": 200,
+        "Rice": 300,
+        "Dashi stock": 250,
+        "Soy sauce": 40,
+        "Mirin": 40,
+        "Sugar": 15,
+        "Scallion": 20,
+        "Nori": 5
+      }
+    },
+    "Udon noodle soup": {
+      "servings": 2,
+      "amounts": {
+        "Udon": 400,
+        "Dashi stock": 700,
+        "Soy sauce": 30,
+        "Mirin": 30,
+        "Scallion": 20,
+        "Nori": 5,
+        "Salt": 2
+      }
+    },
+    "Soba salad": {
+      "servings": 2,
+      "amounts": {
+        "Soba": 200,
+        "Cucumber": 150,
+        "Carrot": 100,
+        "Soy sauce": 30,
+        "Rice vinegar": 20,
+        "Sesame oil": 15,
+        "Wasabi": 5,
+        "Sesame seeds": 10,
+        "Nori": 5,
+        "Scallion": 20
+      }
+    },
+    "Onigiri": {
+      "servings": 4,
+      "amounts": {
+        "Japanese short-grain rice": 400,
+        "Nori": 10,
+        "Salt": 3,
+        "Sesame seeds": 10
+      }
+    },
+    "Tamagoyaki": {
+      "servings": 3,
+      "amounts": {
+        "Egg": 240,
+        "Soy sauce": 15,
+        "Mirin": 15,
+        "Sugar": 10,
+        "Cooking oil": 10,
+        "Scallion": 10
+      }
+    }
 }
