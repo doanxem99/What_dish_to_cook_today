@@ -141,5 +141,522 @@
       "Bean sprouts": 100,
       "Scallion": 20
     }
+  },
+  "Hue beef noodle soup": {
+    "servings": 4,
+    "amounts": {
+      "Beef": 400,
+      "Pork ribs": 500,
+      "Rice vermicelli": 400,
+      "Lemongrass": 40,
+      "Ginger": 30,
+      "Onion": 150,
+      "Garlic": 20,
+      "Fish sauce": 45,
+      "Sugar": 20,
+      "Salt": 8,
+      "Chili": 20,
+      "Scallion": 30
+    }
+  },
+  "Hoi An braised pork noodles": {
+    "servings": 3,
+    "amounts": {
+      "Pork": 400,
+      "Rice noodle": 400,
+      "Soy sauce": 40,
+      "Garlic": 15,
+      "Star anise": 3,
+      "Sugar": 25,
+      "Bean sprouts": 200,
+      "Cilantro": 20,
+      "Scallion": 20,
+      "Cooking oil": 20,
+      "Salt": 5
+    }
+  },
+  "Quang noodles": {
+    "servings": 3,
+    "amounts": {
+      "Rice noodle": 300,
+      "Turmeric": 5,
+      "Shrimp": 250,
+      "Pork": 200,
+      "Fish sauce": 30,
+      "Garlic": 15,
+      "Shallot": 20,
+      "Peanuts": 50,
+      "Scallion": 20,
+      "Cooking oil": 25
+    }
+  },
+  "Crab noodle soup": {
+    "servings": 4,
+    "amounts": {
+      "Crab": 400,
+      "Tomato": 300,
+      "Rice vermicelli": 400,
+      "Fish sauce": 35,
+      "Shallot": 30,
+      "Garlic": 15,
+      "Cooking oil": 25,
+      "Salt": 6,
+      "Scallion": 25,
+      "Tofu": 200,
+      "Lime": 30
+    }
+  },
+  "Phnom Penh noodles": {
+    "servings": 3,
+    "amounts": {
+      "Rice noodle": 300,
+      "Pork": 300,
+      "Shrimp": 200,
+      "Egg": 120,
+      "Garlic": 15,
+      "Soy sauce": 30,
+      "Sugar": 10,
+      "Salt": 5,
+      "Scallion": 20,
+      "Cilantro": 15,
+      "Cooking oil": 20
+    }
+  },
+  "Turmeric fish with noodles": {
+    "servings": 3,
+    "amounts": {
+      "Fish": 500,
+      "Turmeric": 6,
+      "Fish sauce": 30,
+      "Garlic": 20,
+      "Rice vermicelli": 300,
+      "Peanuts": 60,
+      "Cilantro": 30,
+      "Cooking oil": 40,
+      "Sugar": 15,
+      "Lime": 40
+    }
+  },
+  "Steamed rice rolls": {
+    "servings": 4,
+    "amounts": {
+      "Rice flour": 300,
+      "Ground pork": 300,
+      "Wood ear mushroom": 30,
+      "Shallot": 40,
+      "Fish sauce": 30,
+      "Cooking oil": 30,
+      "Scallion": 20,
+      "Salt": 5,
+      "Black pepper": 2
+    }
+  },
+  "Mung bean sticky rice": {
+    "servings": 4,
+    "amounts": {
+      "Sticky rice": 400,
+      "Mung bean": 200,
+      "Shallot": 60,
+      "Cooking oil": 40,
+      "Salt": 5
+    }
+  },
+  "Clam rice": {
+    "servings": 3,
+    "amounts": {
+      "Clams": 700,
+      "Rice": 300,
+      "Lemongrass": 20,
+      "Chili": 10,
+      "Fish sauce": 30,
+      "Peanuts": 60,
+      "Shallot": 40,
+      "Cooking oil": 30,
+      "Cilantro": 20,
+      "Lime": 40
+    }
+  },
+  "Hoi An chicken rice": {
+    "servings": 4,
+    "amounts": {
+      "Chicken": 700,
+      "Rice": 400,
+      "Turmeric": 4,
+      "Garlic": 15,
+      "Ginger": 30,
+      "Fish sauce": 30,
+      "Lime": 40,
+      "Chili": 10,
+      "Scallion": 25,
+      "Cooking oil": 20,
+      "Onion": 100
+    }
+  },
+  "Ginger braised chicken": {
+    "servings": 3,
+    "amounts": {
+      "Chicken": 600,
+      "Ginger": 60,
+      "Garlic": 15,
+      "Fish sauce": 40,
+      "Sugar": 15,
+      "Black pepper": 3,
+      "Cooking oil": 25,
+      "Shallot": 30
+    }
+  },
+  "Braised pork with eggs": {
+    "servings": 4,
+    "amounts": {
+      "Pork": 600,
+      "Egg": 240,
+      "Fish sauce": 50,
+      "Sugar": 40,
+      "Coconut milk": 200,
+      "Garlic": 15,
+      "Shallot": 30,
+      "Black pepper": 3,
+      "Salt": 3
+    }
+  },
+  "Stuffed bitter melon soup": {
+    "servings": 4,
+    "amounts": {
+      "Bitter melon": 600,
+      "Ground pork": 300,
+      "Wood ear mushroom": 20,
+      "Shallot": 25,
+      "Fish sauce": 30,
+      "Black pepper": 2,
+      "Salt": 5,
+      "Scallion": 20
+    }
+  },
+  "Bottle gourd shrimp soup": {
+    "servings": 3,
+    "amounts": {
+      "Bottle gourd": 500,
+      "Shrimp": 200,
+      "Fish sauce": 20,
+      "Shallot": 20,
+      "Scallion": 20,
+      "Black pepper": 2
+    }
+  },
+  "Pumpkin and pork soup": {
+    "servings": 4,
+    "amounts": {
+      "Pumpkin": 600,
+      "Pork ribs": 400,
+      "Fish sauce": 25,
+      "Shallot": 20,
+      "Scallion": 20,
+      "Salt": 5
+    }
+  },
+  "Cabbage and pork soup": {
+    "servings": 4,
+    "amounts": {
+      "Cabbage": 600,
+      "Pork ribs": 400,
+      "Fish sauce": 25,
+      "Shallot": 20,
+      "Salt": 5,
+      "Scallion": 20
+    }
+  },
+  "Sour shrimp soup": {
+    "servings": 4,
+    "amounts": {
+      "Shrimp": 400,
+      "Tamarind": 40,
+      "Tomato": 250,
+      "Pineapple": 200,
+      "Okra": 150,
+      "Bean sprouts": 100,
+      "Fish sauce": 30,
+      "Sugar": 20,
+      "Garlic": 15,
+      "Chili": 10
+    }
+  },
+  "Lemongrass fried fish": {
+    "servings": 3,
+    "amounts": {
+      "Fish": 600,
+      "Lemongrass": 30,
+      "Fish sauce": 30,
+      "Garlic": 15,
+      "Turmeric": 5,
+      "Cooking oil": 50,
+      "Black pepper": 2,
+      "Sugar": 10
+    }
+  },
+  "Steamed fish with ginger": {
+    "servings": 3,
+    "amounts": {
+      "Fish": 700,
+      "Ginger": 40,
+      "Scallion": 30,
+      "Fish sauce": 25,
+      "Cooking oil": 30,
+      "Cilantro": 20,
+      "Chili": 10
+    }
+  },
+  "Caramelised shrimp": {
+    "servings": 3,
+    "amounts": {
+      "Shrimp": 500,
+      "Fish sauce": 25,
+      "Sugar": 20,
+      "Garlic": 15,
+      "Shallot": 20,
+      "Cooking oil": 25,
+      "Black pepper": 2
+    }
+  },
+  "Squid with lemongrass chilli": {
+    "servings": 3,
+    "amounts": {
+      "Squid": 500,
+      "Lemongrass": 25,
+      "Chili": 15,
+      "Garlic": 15,
+      "Fish sauce": 20,
+      "Sugar": 10,
+      "Cooking oil": 25,
+      "Onion": 100,
+      "Scallion": 20
+    }
+  },
+  "Steamed clams with lemongrass": {
+    "servings": 3,
+    "amounts": {
+      "Clams": 1000,
+      "Lemongrass": 30,
+      "Garlic": 15,
+      "Chili": 10,
+      "Fish sauce": 20,
+      "Lime": 30,
+      "Cilantro": 15
+    }
+  },
+  "Shaking beef": {
+    "servings": 3,
+    "amounts": {
+      "Beef": 500,
+      "Garlic": 15,
+      "Soy sauce": 25,
+      "Oyster sauce": 25,
+      "Sugar": 10,
+      "Black pepper": 3,
+      "Cooking oil": 25,
+      "Onion": 100,
+      "Tomato": 150,
+      "Lime": 30
+    }
+  },
+  "Beef with garlic and onion": {
+    "servings": 3,
+    "amounts": {
+      "Beef": 500,
+      "Garlic": 20,
+      "Onion": 150,
+      "Soy sauce": 25,
+      "Oyster sauce": 25,
+      "Cooking oil": 25,
+      "Black pepper": 2,
+      "Scallion": 20
+    }
+  },
+  "Sweet and sour pork ribs": {
+    "servings": 4,
+    "amounts": {
+      "Pork ribs": 700,
+      "Tomato": 250,
+      "Pineapple": 200,
+      "Garlic": 15,
+      "Shallot": 25,
+      "Fish sauce": 30,
+      "Sugar": 30,
+      "Cooking oil": 30,
+      "Scallion": 20
+    }
+  },
+  "Tofu in tomato sauce": {
+    "servings": 3,
+    "amounts": {
+      "Tofu": 400,
+      "Tomato": 400,
+      "Garlic": 15,
+      "Shallot": 20,
+      "Fish sauce": 25,
+      "Sugar": 10,
+      "Cooking oil": 30,
+      "Scallion": 20,
+      "Black pepper": 2
+    }
+  },
+  "Grilled eggplant with scallion oil": {
+    "servings": 3,
+    "amounts": {
+      "Eggplant": 600,
+      "Scallion": 40,
+      "Cooking oil": 40,
+      "Fish sauce": 20,
+      "Garlic": 10,
+      "Chili": 10,
+      "Lime": 25,
+      "Peanuts": 40
+    }
+  },
+  "Banana blossom salad": {
+    "servings": 3,
+    "amounts": {
+      "Banana blossom": 400,
+      "Peanuts": 60,
+      "Lime": 40,
+      "Sugar": 25,
+      "Fish sauce": 25,
+      "Chili": 10,
+      "Garlic": 10,
+      "Carrot": 100,
+      "Cilantro": 20,
+      "Shallot": 30,
+      "Cooking oil": 30
+    }
+  },
+  "Lotus root salad": {
+    "servings": 3,
+    "amounts": {
+      "Lotus root": 400,
+      "Carrot": 100,
+      "Shrimp": 150,
+      "Pork": 150,
+      "Peanuts": 60,
+      "Lime": 40,
+      "Sugar": 25,
+      "Fish sauce": 25,
+      "Chili": 10,
+      "Garlic": 10,
+      "Cilantro": 20
+    }
+  },
+  "Sesame mung bean balls": {
+    "servings": 4,
+    "amounts": {
+      "Glutinous rice flour": 300,
+      "Mung bean": 150,
+      "Sugar": 80,
+      "Sesame seeds": 50,
+      "Cooking oil": 120,
+      "Salt": 3
+    }
+  },
+  "Chicken congee": {
+    "servings": 4,
+    "amounts": {
+      "Chicken": 400,
+      "Rice": 200,
+      "Ginger": 25,
+      "Fish sauce": 25,
+      "Salt": 6,
+      "Scallion": 20,
+      "Cilantro": 15,
+      "Black pepper": 2,
+      "Onion": 80
+    }
+  },
+  "Hanoi chicken noodle soup": {
+    "servings": 4,
+    "amounts": {
+      "Chicken": 500,
+      "Egg": 120,
+      "Rice vermicelli": 400,
+      "Fish sauce": 30,
+      "Shallot": 30,
+      "Scallion": 25,
+      "Cilantro": 20,
+      "Black pepper": 2,
+      "Salt": 6,
+      "Ginger": 25
+    }
+  },
+  "Chicken pho": {
+    "servings": 4,
+    "amounts": {
+      "Chicken": 700,
+      "Rice noodle": 400,
+      "Ginger": 40,
+      "Onion": 150,
+      "Star anise": 4,
+      "Fish sauce": 35,
+      "Salt": 8,
+      "Scallion": 25,
+      "Cilantro": 20,
+      "Lime": 40,
+      "Chili": 10
+    }
+  },
+  "Chicken glass noodle soup": {
+    "servings": 3,
+    "amounts": {
+      "Chicken": 500,
+      "Glass noodle": 200,
+      "Ginger": 25,
+      "Fish sauce": 25,
+      "Shallot": 25,
+      "Scallion": 20,
+      "Cilantro": 15,
+      "Black pepper": 2,
+      "Salt": 5
+    }
+  },
+  "Fish cake noodle soup": {
+    "servings": 4,
+    "amounts": {
+      "Fish": 500,
+      "Rice vermicelli": 400,
+      "Tomato": 300,
+      "Pineapple": 150,
+      "Fish sauce": 30,
+      "Shallot": 25,
+      "Garlic": 15,
+      "Cooking oil": 30,
+      "Cilantro": 20,
+      "Sugar": 15
+    }
+  },
+  "Steamed rice cups": {
+    "servings": 4,
+    "amounts": {
+      "Rice flour": 250,
+      "Shrimp": 200,
+      "Scallion": 40,
+      "Cooking oil": 40,
+      "Fish sauce": 25,
+      "Sugar": 15,
+      "Chili": 10,
+      "Garlic": 10,
+      "Lime": 30
+    }
+  },
+  "Fried spring rolls": {
+    "servings": 4,
+    "amounts": {
+      "Ground pork": 400,
+      "Rice paper": 100,
+      "Wood ear mushroom": 20,
+      "Glass noodle": 50,
+      "Egg": 60,
+      "Carrot": 100,
+      "Shallot": 30,
+      "Garlic": 15,
+      "Fish sauce": 25,
+      "Black pepper": 2,
+      "Cooking oil": 150
+    }
   }
 }
