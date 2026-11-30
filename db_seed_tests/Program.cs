@@ -43,9 +43,10 @@ namespace db_seed_tests
 
         private static void CheckCatalog(CatalogData catalog)
         {
-            Check("catalog has 38 ingredients", catalog.Ingredients.Count == 38);
-            Check("catalog has 13 dishes", catalog.Dishes.Count == 13);
-            Check("catalog has nutrition for every ingredient", catalog.Nutrition.ElementCount == 38);
+            Check("catalog has at least 60 ingredients", catalog.Ingredients.Count >= 60);
+            Check("catalog has at least 13 dishes", catalog.Dishes.Count >= 13);
+            Check("catalog has nutrition for every ingredient",
+                catalog.Nutrition.ElementCount == catalog.Ingredients.Count);
 
             var beef = catalog.Ingredients.First(row => row["name"].AsString == "Beef");
             Check("Beef keeps its Vietnamese name", beef["name_vi"].AsString == "Thịt bò");
@@ -67,10 +68,12 @@ namespace db_seed_tests
             var now = new DateTime(2026, 11, 18, 9, 2, 32, DateTimeKind.Utc);
             var seed = DatabaseSeed.BuildDocuments(AdminId, catalog, now);
 
-            Check("seed writes 38 ingredients", seed.Ingredients.Count == 38);
-            Check("seed writes 38 ingredient posts", seed.IngredientPosts.Count == 38);
-            Check("seed writes 13 dishes", seed.Dishes.Count == 13);
-            Check("seed writes 13 dish posts", seed.DishPosts.Count == 13);
+            Check("seed writes every catalog ingredient",
+                seed.Ingredients.Count == catalog.Ingredients.Count);
+            Check("seed writes one post per ingredient",
+                seed.IngredientPosts.Count == catalog.Ingredients.Count);
+            Check("seed writes every catalog dish", seed.Dishes.Count == catalog.Dishes.Count);
+            Check("seed writes one post per dish", seed.DishPosts.Count == catalog.Dishes.Count);
 
             var ingredient = seed.Ingredients.First(row => row["name"].AsString == "Beef");
             var ingredientPost = seed.IngredientPosts.First(row => row["name"].AsString == "Beef");
@@ -196,8 +199,10 @@ namespace db_seed_tests
 
             var parsed = BackupArchive.Parse(BackupArchive.Compose(now, source));
             Check("write then parse keeps the counts",
-                Count(parsed, "ingredient") == 38 && Count(parsed, "ingredient_post") == 38
-                && Count(parsed, "dish") == 13 && Count(parsed, "dish_post") == 13);
+                Count(parsed, "ingredient") == catalog.Ingredients.Count
+                && Count(parsed, "ingredient_post") == catalog.Ingredients.Count
+                && Count(parsed, "dish") == catalog.Dishes.Count
+                && Count(parsed, "dish_post") == catalog.Dishes.Count);
             Check("write then parse keeps created_at", parsed.CreatedAt == now);
             Check("write then parse keeps _id as a hex string",
                 parsed.Collections["ingredient"][0]["_id"].BsonType == BsonType.String);
