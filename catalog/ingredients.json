@@ -1214,5 +1214,708 @@
       }
     },
     "image": ""
+  },
+  {
+    "name": "Bok choy",
+    "name_vi": "Cải thìa",
+    "type": "Food",
+    "short_detail": "Mild green cabbage used in soups and stir-fries.",
+    "short_detail_vi": "Cải xanh vị nhẹ dùng cho canh và món xào.",
+    "nutrition": {
+      "description": "Cabbage, chinese (pak-choi), raw",
+      "per_100g": {
+        "calories": 13,
+        "protein": 1.5,
+        "fat": 0.2,
+        "carbs": 2.2,
+        "fiber": 1,
+        "sodium": 65
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Shaoxing wine",
+    "name_vi": "Rượu Thiệu Hưng",
+    "type": "Other",
+    "short_detail": "Chinese rice wine used to season meat and remove smells.",
+    "short_detail_vi": "Rượu gạo Trung Quốc dùng nêm thịt và khử mùi.",
+    "nutrition": {
+      "description": "Shaoxing cooking wine, label average",
+      "per_100g": {
+        "calories": 130,
+        "protein": 1.6,
+        "fat": 0,
+        "carbs": 5,
+        "fiber": 0,
+        "sodium": 600
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Five-spice powder",
+    "name_vi": "Bột ngũ vị hương",
+    "type": "Spice",
+    "short_detail": "Ground blend of star anise, cinnamon, clove, fennel and pepper.",
+    "short_detail_vi": "Hỗn hợp bột hoa hồi, quế, đinh hương, thìa là và tiêu.",
+    "nutrition": {
+      "description": "Five-spice powder, label average",
+      "per_100g": {
+        "calories": 314,
+        "protein": 9,
+        "fat": 8,
+        "carbs": 50,
+        "fiber": 20,
+        "sodium": 40
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Sichuan pepper",
+    "name_vi": "Hạt tiêu Tứ Xuyên",
+    "type": "Spice",
+    "short_detail": "Numbing aromatic pepper used in Sichuan cooking.",
+    "short_detail_vi": "Gia vị tê the thơm dùng trong món Tứ Xuyên.",
+    "nutrition": {
+      "description": "Sichuan pepper, label average",
+      "per_100g": {
+        "calories": 250,
+        "protein": 10,
+        "fat": 8,
+        "carbs": 50,
+        "fiber": 25,
+        "sodium": 20
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Wonton wrappers",
+    "name_vi": "Vỏ hoành thánh",
+    "type": "Food",
+    "short_detail": "Thin wheat squares used to wrap wontons.",
+    "short_detail_vi": "Vỏ bột mì mỏng dùng gói hoành thánh.",
+    "nutrition": {
+      "description": "Wonton wrappers (includes egg roll wrappers)",
+      "per_100g": {
+        "calories": 291,
+        "protein": 9.8,
+        "fat": 1.5,
+        "carbs": 57.9,
+        "fiber": 1.8,
+        "sodium": 572
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Wheat noodles",
+    "name_vi": "Mì sợi",
+    "type": "Food",
+    "short_detail": "Dry wheat noodles for soups and stir-fries.",
+    "short_detail_vi": "Mì bột mì khô dùng cho canh và món xào.",
+    "nutrition": {
+      "description": "Noodles, egg, dry, enriched",
+      "per_100g": {
+        "calories": 384,
+        "protein": 14.2,
+        "fat": 4.4,
+        "carbs": 71.3,
+        "fiber": 3.3,
+        "sodium": 21
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Cornstarch",
+    "name_vi": "Bột năng",
+    "type": "Other",
+    "short_detail": "Fine starch used to thicken sauces and crisp coatings.",
+    "short_detail_vi": "Bột mịn dùng làm sánh sốt và áo chiên giòn.",
+    "nutrition": {
+      "description": "Cornstarch",
+      "per_100g": {
+        "calories": 381,
+        "protein": 0.3,
+        "fat": 0.1,
+        "carbs": 91.3,
+        "fiber": 0.9,
+        "sodium": 9
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Sesame oil",
+    "name_vi": "Dầu mè",
+    "type": "Other",
+    "short_detail": "Toasted sesame oil used as a finishing aroma.",
+    "short_detail_vi": "Dầu mè rang dùng tạo hương khi hoàn tất món.",
+    "nutrition": {
+      "description": "Oil, sesame, salad or cooking",
+      "per_100g": {
+        "calories": 884,
+        "protein": 0,
+        "fat": 100,
+        "carbs": 0,
+        "fiber": 0,
+        "sodium": 0
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Hoisin sauce",
+    "name_vi": "Tương đen",
+    "type": "Spice",
+    "short_detail": "Thick sweet bean sauce used in marinades and dips.",
+    "short_detail_vi": "Sốt đậu ngọt sánh dùng ướp và chấm.",
+    "nutrition": {
+      "description": "Sauce, hoisin, ready-to-serve",
+      "per_100g": {
+        "calories": 220,
+        "protein": 3.3,
+        "fat": 3.4,
+        "carbs": 44.1,
+        "fiber": 2.8,
+        "sodium": 1615
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Red curry paste",
+    "name_vi": "Mắm cà ri đỏ",
+    "type": "Spice",
+    "short_detail": "Thai paste of dried chilli, garlic, lemongrass and shrimp.",
+    "short_detail_vi": "Mắm Thái từ ớt khô, tỏi, sả và tôm.",
+    "nutrition": {
+      "description": "Thai red curry paste, label average",
+      "per_100g": {
+        "calories": 150,
+        "protein": 4,
+        "fat": 7,
+        "carbs": 13,
+        "fiber": 3,
+        "sodium": 3500
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Green curry paste",
+    "name_vi": "Mắm cà ri xanh",
+    "type": "Spice",
+    "short_detail": "Thai paste of fresh green chilli, herbs and spices.",
+    "short_detail_vi": "Mắm Thái từ ớt xanh tươi, rau thơm và gia vị.",
+    "nutrition": {
+      "description": "Thai green curry paste, label average",
+      "per_100g": {
+        "calories": 120,
+        "protein": 4,
+        "fat": 5,
+        "carbs": 12,
+        "fiber": 3,
+        "sodium": 3800
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Galangal",
+    "name_vi": "Riềng",
+    "type": "Spice",
+    "short_detail": "Peppery rhizome used in Thai soups and curry pastes.",
+    "short_detail_vi": "Củ thơm cay dùng trong canh và mắm cà ri Thái.",
+    "nutrition": {
+      "description": "Galangal, fresh, label average",
+      "per_100g": {
+        "calories": 70,
+        "protein": 1.5,
+        "fat": 0.5,
+        "carbs": 15,
+        "fiber": 2,
+        "sodium": 5
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Palm sugar",
+    "name_vi": "Đường thốt nốt",
+    "type": "Other",
+    "short_detail": "Unrefined palm sugar with a caramel flavour.",
+    "short_detail_vi": "Đường thốt nốt chưa tinh luyện, vị caramel.",
+    "nutrition": {
+      "description": "Palm sugar, label average",
+      "per_100g": {
+        "calories": 375,
+        "protein": 0,
+        "fat": 0,
+        "carbs": 93,
+        "fiber": 0,
+        "sodium": 30
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Kimchi",
+    "name_vi": "Kim chi",
+    "type": "Food",
+    "short_detail": "Fermented cabbage with chilli, garlic and salt.",
+    "short_detail_vi": "Bắp cải lên men với ớt, tỏi và muối.",
+    "nutrition": {
+      "description": "Cabbage, kimchi",
+      "per_100g": {
+        "calories": 15,
+        "protein": 1.1,
+        "fat": 0.5,
+        "carbs": 2.4,
+        "fiber": 1.6,
+        "sodium": 498
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Gochujang",
+    "name_vi": "Tương ớt Hàn Quốc",
+    "type": "Spice",
+    "short_detail": "Fermented Korean chilli bean paste.",
+    "short_detail_vi": "Tương ớt đậu lên men của Hàn Quốc.",
+    "nutrition": {
+      "description": "Gochujang, label average",
+      "per_100g": {
+        "calories": 220,
+        "protein": 5,
+        "fat": 3,
+        "carbs": 42,
+        "fiber": 3,
+        "sodium": 3500
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Gochugaru",
+    "name_vi": "Ớt bột Hàn Quốc",
+    "type": "Spice",
+    "short_detail": "Coarse Korean chilli flakes.",
+    "short_detail_vi": "Ớt bột Hàn Quốc dạng mảnh thô.",
+    "nutrition": {
+      "description": "Gochugaru, label average",
+      "per_100g": {
+        "calories": 280,
+        "protein": 12,
+        "fat": 8,
+        "carbs": 50,
+        "fiber": 25,
+        "sodium": 50
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Korean rice cakes",
+    "name_vi": "Bánh gạo Hàn Quốc",
+    "type": "Food",
+    "short_detail": "Chewy cylinders of pressed rice used in stews and stir-fries.",
+    "short_detail_vi": "Bánh gạo dai dạng thanh dùng cho canh và món xào.",
+    "nutrition": {
+      "description": "Korean rice cakes (tteok), label average",
+      "per_100g": {
+        "calories": 230,
+        "protein": 4,
+        "fat": 0.5,
+        "carbs": 51,
+        "fiber": 1,
+        "sodium": 10
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Nori",
+    "name_vi": "Rong biển nori",
+    "type": "Food",
+    "short_detail": "Dried laver sheets used for wrapping and garnish.",
+    "short_detail_vi": "Rong biển khô dùng cuốn và trang trí.",
+    "nutrition": {
+      "description": "Dried nori sheets, label average",
+      "per_100g": {
+        "calories": 300,
+        "protein": 29,
+        "fat": 3,
+        "carbs": 44,
+        "fiber": 33,
+        "sodium": 1100
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Miso",
+    "name_vi": "Tương miso",
+    "type": "Spice",
+    "short_detail": "Fermented soybean paste used in soups and marinades.",
+    "short_detail_vi": "Tương đậu nành lên men dùng cho canh và ướp.",
+    "nutrition": {
+      "description": "Miso",
+      "per_100g": {
+        "calories": 198,
+        "protein": 12.8,
+        "fat": 6,
+        "carbs": 25.4,
+        "fiber": 5.4,
+        "sodium": 3728
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Dashi stock",
+    "name_vi": "Nước dùng dashi",
+    "type": "Other",
+    "short_detail": "Light Japanese stock of kelp and dried bonito.",
+    "short_detail_vi": "Nước dùng Nhật nhẹ từ tảo bẹ và cá bào.",
+    "nutrition": {
+      "description": "Dashi stock, label average",
+      "per_100g": {
+        "calories": 4,
+        "protein": 0.5,
+        "fat": 0,
+        "carbs": 0.3,
+        "fiber": 0,
+        "sodium": 500
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Panko",
+    "name_vi": "Bột chiên xù panko",
+    "type": "Food",
+    "short_detail": "Flaky Japanese breadcrumbs for crisp frying.",
+    "short_detail_vi": "Bột bánh mì vụn Nhật dùng chiên giòn.",
+    "nutrition": {
+      "description": "Bread, crumbs, dry, grated, plain",
+      "per_100g": {
+        "calories": 395,
+        "protein": 13.4,
+        "fat": 5.3,
+        "carbs": 72,
+        "fiber": 4.5,
+        "sodium": 732
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Mirin",
+    "name_vi": "Rượu gia vị mirin",
+    "type": "Other",
+    "short_detail": "Sweet Japanese rice wine used in glazes and broths.",
+    "short_detail_vi": "Rượu gạo ngọt Nhật dùng phết sốt và nấu canh.",
+    "nutrition": {
+      "description": "Mirin, label average",
+      "per_100g": {
+        "calories": 250,
+        "protein": 0.2,
+        "fat": 0,
+        "carbs": 43,
+        "fiber": 0,
+        "sodium": 10
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Udon",
+    "name_vi": "Mì udon",
+    "type": "Food",
+    "short_detail": "Thick white wheat noodles served in hot broth.",
+    "short_detail_vi": "Mì bột mì trắng dày dùng trong nước dùng nóng.",
+    "nutrition": {
+      "description": "Udon noodles, cooked, label average",
+      "per_100g": {
+        "calories": 130,
+        "protein": 4,
+        "fat": 0.4,
+        "carbs": 27,
+        "fiber": 1,
+        "sodium": 200
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Soba",
+    "name_vi": "Mì soba",
+    "type": "Food",
+    "short_detail": "Japanese buckwheat noodles eaten hot or cold.",
+    "short_detail_vi": "Mì kiều mạch Nhật dùng nóng hoặc lạnh.",
+    "nutrition": {
+      "description": "Noodles, japanese, soba, dry",
+      "per_100g": {
+        "calories": 336,
+        "protein": 14.4,
+        "fat": 0.7,
+        "carbs": 74.6,
+        "fiber": 0,
+        "sodium": 792
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Japanese short-grain rice",
+    "name_vi": "Gạo hạt ngắn Nhật Bản",
+    "type": "Food",
+    "short_detail": "Sticky short-grain rice for sushi, onigiri and donburi.",
+    "short_detail_vi": "Gạo hạt ngắn dẻo dùng cho sushi, cơm nắm và donburi.",
+    "nutrition": {
+      "description": "Rice, white, short-grain, raw, unenriched",
+      "per_100g": {
+        "calories": 358,
+        "protein": 6.5,
+        "fat": 0.5,
+        "carbs": 79.2,
+        "fiber": 0,
+        "sodium": 1
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Wasabi",
+    "name_vi": "Mù tạt wasabi",
+    "type": "Spice",
+    "short_detail": "Sharp green Japanese horseradish paste.",
+    "short_detail_vi": "Mù tạt xanh cay nồng của Nhật.",
+    "nutrition": {
+      "description": "Wasabi",
+      "per_100g": {
+        "calories": 292,
+        "protein": 2.2,
+        "fat": 10.9,
+        "carbs": 46.1,
+        "fiber": 6.1,
+        "sodium": 3390
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Doubanjiang",
+    "name_vi": "Tương đậu Tứ Xuyên",
+    "type": "Spice",
+    "short_detail": "Fermented chilli bean paste from Sichuan.",
+    "short_detail_vi": "Tương ớt đậu lên men của Tứ Xuyên.",
+    "nutrition": {
+      "description": "Doubanjiang, label average",
+      "per_100g": {
+        "calories": 180,
+        "protein": 12,
+        "fat": 6,
+        "carbs": 20,
+        "fiber": 4,
+        "sodium": 6500
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Rice vinegar",
+    "name_vi": "Giấm gạo",
+    "type": "Other",
+    "short_detail": "Mild vinegar used in dressings and sweet-sour sauces.",
+    "short_detail_vi": "Giấm nhẹ dùng trộn và làm sốt chua ngọt.",
+    "nutrition": {
+      "description": "Vinegar, distilled",
+      "per_100g": {
+        "calories": 18,
+        "protein": 0,
+        "fat": 0,
+        "carbs": 0,
+        "fiber": 0,
+        "sodium": 2
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Wheat flour",
+    "name_vi": "Bột mì",
+    "type": "Food",
+    "short_detail": "All-purpose flour for pancakes, batters and coatings.",
+    "short_detail_vi": "Bột mì đa dụng cho bánh, bột áo và lớp chiên.",
+    "nutrition": {
+      "description": "Wheat flour, white, all-purpose, enriched, bleached",
+      "per_100g": {
+        "calories": 364,
+        "protein": 10.3,
+        "fat": 1,
+        "carbs": 76.3,
+        "fiber": 2.7,
+        "sodium": 2
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Mango",
+    "name_vi": "Xoài",
+    "type": "Fruit",
+    "short_detail": "Sweet tropical fruit used in salads and desserts.",
+    "short_detail_vi": "Trái cây nhiệt đới ngọt dùng cho gỏi và món tráng miệng.",
+    "nutrition": {
+      "description": "Mangos, raw",
+      "per_100g": {
+        "calories": 60,
+        "protein": 0.8,
+        "fat": 0.4,
+        "carbs": 15,
+        "fiber": 1.6,
+        "sodium": 1
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Curry powder",
+    "name_vi": "Bột cà ri",
+    "type": "Spice",
+    "short_detail": "Ground spice blend used in Japanese curry sauce.",
+    "short_detail_vi": "Hỗn hợp gia vị bột dùng cho sốt cà ri Nhật.",
+    "nutrition": {
+      "description": "Spices, curry powder",
+      "per_100g": {
+        "calories": 325,
+        "protein": 14.3,
+        "fat": 14,
+        "carbs": 55.8,
+        "fiber": 53.2,
+        "sodium": 52
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Potato",
+    "name_vi": "Khoai tây",
+    "type": "Food",
+    "short_detail": "Starchy tuber boiled, mashed or added to curries.",
+    "short_detail_vi": "Củ giàu tinh bột dùng luộc, nghiền hoặc nấu cà ri.",
+    "nutrition": {
+      "description": "Potatoes, flesh and skin, raw",
+      "per_100g": {
+        "calories": 77,
+        "protein": 2.1,
+        "fat": 0.1,
+        "carbs": 17.5,
+        "fiber": 2.1,
+        "sodium": 6
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Green papaya",
+    "name_vi": "Đu đủ xanh",
+    "type": "Food",
+    "short_detail": "Unripe papaya used as a crisp vegetable in salads.",
+    "short_detail_vi": "Đu đủ chưa chín dùng làm rau giòn trong món gỏi.",
+    "nutrition": {
+      "description": "Papayas, raw (unripe fruit used for salads)",
+      "per_100g": {
+        "calories": 43,
+        "protein": 0.5,
+        "fat": 0.3,
+        "carbs": 10.8,
+        "fiber": 1.7,
+        "sodium": 8
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Doenjang",
+    "name_vi": "Tương đậu Hàn Quốc",
+    "type": "Spice",
+    "short_detail": "Fermented Korean soybean paste used in stews.",
+    "short_detail_vi": "Tương đậu nành lên men của Hàn Quốc dùng nấu canh.",
+    "nutrition": {
+      "description": "Doenjang, label average",
+      "per_100g": {
+        "calories": 190,
+        "protein": 12,
+        "fat": 6,
+        "carbs": 20,
+        "fiber": 5,
+        "sodium": 4000
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Thai eggplant",
+    "name_vi": "Cà tím Thái",
+    "type": "Food",
+    "short_detail": "Small round eggplant used in Thai curries.",
+    "short_detail_vi": "Cà tím tròn nhỏ dùng trong món cà ri Thái.",
+    "nutrition": {
+      "description": "Thai eggplant, label average",
+      "per_100g": {
+        "calories": 27,
+        "protein": 1,
+        "fat": 0.2,
+        "carbs": 6,
+        "fiber": 3,
+        "sodium": 2
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Chinese broccoli",
+    "name_vi": "Cải rổ",
+    "type": "Food",
+    "short_detail": "Leafy green with thick stems, served with roasts and noodles.",
+    "short_detail_vi": "Rau xanh thân dày, dùng với thịt quay và mì.",
+    "nutrition": {
+      "description": "Broccoli, chinese, raw",
+      "per_100g": {
+        "calories": 26,
+        "protein": 1.2,
+        "fat": 0.8,
+        "carbs": 4.7,
+        "fiber": 2.6,
+        "sodium": 7
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Mint",
+    "name_vi": "Bạc hà",
+    "type": "Food",
+    "short_detail": "Cool aromatic herb used in salads and herb plates.",
+    "short_detail_vi": "Rau thơm the mát dùng trong gỏi và đĩa rau sống.",
+    "nutrition": {
+      "description": "Spearmint, fresh",
+      "per_100g": {
+        "calories": 44,
+        "protein": 3.3,
+        "fat": 0.7,
+        "carbs": 8.4,
+        "fiber": 6.8,
+        "sodium": 30
+      }
+    },
+    "image": ""
   }
 ]

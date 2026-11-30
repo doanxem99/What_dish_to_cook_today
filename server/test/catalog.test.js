@@ -14,10 +14,10 @@ const mutate = function(change)
     return validateCatalog(catalog)
 }
 
-test('catalog holds at least 60 ingredients and 50 dishes', () => {
+test('catalog holds at least 85 ingredients and 90 dishes', () => {
     const catalog = loadCatalog()
-    assert.ok(catalog.ingredients.length >= 60, `only ${catalog.ingredients.length} ingredients`)
-    assert.ok(catalog.dishes.length >= 50, `only ${catalog.dishes.length} dishes`)
+    assert.ok(catalog.ingredients.length >= 85, `only ${catalog.ingredients.length} ingredients`)
+    assert.ok(catalog.dishes.length >= 90, `only ${catalog.dishes.length} dishes`)
 })
 
 test('catalog keeps Vietnamese text and file order', () => {
@@ -26,10 +26,11 @@ test('catalog keeps Vietnamese text and file order', () => {
     assert.strictEqual(catalog.ingredients[0].name_vi, 'Thịt bò')
     assert.strictEqual(catalog.ingredients[37].name, 'Rice flour')
     assert.strictEqual(catalog.ingredients[38].name, 'Pork ribs')
-    assert.strictEqual(catalog.ingredients[catalog.ingredients.length - 1].name, 'Oyster sauce')
+    assert.strictEqual(catalog.ingredients[catalog.ingredients.length - 1].name, 'Mint')
     assert.strictEqual(catalog.dishes[0].name, 'Beef noodle soup')
     assert.strictEqual(catalog.dishes[0].steps[0].text_vi, 'Nướng hành tây và gừng trên lửa đến khi vỏ cháy xém.')
     assert.strictEqual(catalog.dishes[12].name, 'Sizzling rice pancake')
+    assert.strictEqual(catalog.dishes[catalog.dishes.length - 1].name, 'Tamagoyaki')
 })
 
 test('catalog names are unique', () => {
@@ -123,11 +124,11 @@ test('validateCatalog reports a missing image file', () => {
 
 test('validateCatalog reports a count below the floor', () => {
     const problems = mutate(catalog => {
-        catalog.ingredients.splice(59)
-        catalog.dishes.splice(49)
+        catalog.ingredients.splice(84)
+        catalog.dishes.splice(89)
     })
-    assert.ok(problems.some(row => /ingredient count is 59, expected at least 60/i.test(row)))
-    assert.ok(problems.some(row => /dish count is 49, expected at least 50/i.test(row)))
+    assert.ok(problems.some(row => /ingredient count is 84, expected at least 85/i.test(row)))
+    assert.ok(problems.some(row => /dish count is 89, expected at least 90/i.test(row)))
 })
 
 test('validateCatalog reports nutrition copies that diverge', () => {

@@ -2074,5 +2074,1822 @@
       "Cooking oil"
     ],
     "image": ""
+  },
+  {
+    "name": "Mapo tofu",
+    "name_vi": "Đậu hũ Mapo",
+    "short_detail": "Silken tofu simmered in a spicy Sichuan bean sauce with minced pork.",
+    "short_detail_vi": "Đậu hũ non om sốt đậu Tứ Xuyên cay với thịt heo băm.",
+    "steps": [
+      {
+        "text": "Cut the tofu into cubes and warm it in lightly salted water.",
+        "text_vi": "Cắt đậu hũ thành khối vuông và hâm trong nước hơi mặn."
+      },
+      {
+        "text": "Fry the minced pork until it is dry and lightly browned.",
+        "text_vi": "Xào thịt heo băm đến khi khô và hơi vàng."
+      },
+      {
+        "text": "Add doubanjiang, garlic and ginger and stir until the oil turns red.",
+        "text_vi": "Cho tương đậu, tỏi và gừng vào, đảo đến khi dầu chuyển màu đỏ."
+      },
+      {
+        "text": "Pour in a little water and the soy sauce, then slide in the tofu.",
+        "text_vi": "Thêm chút nước và nước tương rồi nhẹ nhàng cho đậu hũ vào."
+      },
+      {
+        "text": "Simmer for five minutes without breaking the cubes.",
+        "text_vi": "Om năm phút, tránh làm vỡ miếng đậu."
+      },
+      {
+        "text": "Thicken with cornstarch slurry and finish with Sichuan pepper and sesame oil.",
+        "text_vi": "Làm sánh bằng bột năng pha nước, thêm tiêu Tứ Xuyên và dầu mè."
+      },
+      {
+        "text": "Scatter scallion and serve with rice.",
+        "text_vi": "Rắc hành lá và dọn kèm cơm."
+      }
+    ],
+    "ingredients": [
+      "Tofu",
+      "Ground pork",
+      "Doubanjiang",
+      "Garlic",
+      "Ginger",
+      "Scallion",
+      "Soy sauce",
+      "Cornstarch",
+      "Sichuan pepper",
+      "Sesame oil",
+      "Cooking oil"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Kung pao chicken",
+    "name_vi": "Gà xào Kung Pao",
+    "short_detail": "Diced chicken stir-fried with peanuts, dried chillies and a sweet-sour sauce.",
+    "short_detail_vi": "Thịt gà thái hạt lựu xào đậu phộng, ớt khô và sốt chua ngọt.",
+    "steps": [
+      {
+        "text": "Dice the chicken and toss it with soy sauce, Shaoxing wine and cornstarch.",
+        "text_vi": "Thái gà hạt lựu, trộn với nước tương, rượu Thiệu Hưng và bột năng."
+      },
+      {
+        "text": "Mix soy sauce, rice vinegar, sugar and a little cornstarch for the sauce.",
+        "text_vi": "Pha nước tương, giấm gạo, đường và chút bột năng làm sốt."
+      },
+      {
+        "text": "Fry the peanuts in oil until crisp, then set them aside.",
+        "text_vi": "Rang đậu phộng trong dầu đến giòn rồi để riêng."
+      },
+      {
+        "text": "Stir-fry the chicken over high heat until golden.",
+        "text_vi": "Xào gà trên lửa lớn đến khi vàng."
+      },
+      {
+        "text": "Add garlic, ginger, dried chilli and Sichuan pepper and toss.",
+        "text_vi": "Cho tỏi, gừng, ớt khô và tiêu Tứ Xuyên vào đảo."
+      },
+      {
+        "text": "Pour in the sauce and cook until it coats the chicken.",
+        "text_vi": "Đổ sốt vào nấu đến khi bám đều gà."
+      },
+      {
+        "text": "Return the peanuts, scatter scallion and serve.",
+        "text_vi": "Cho đậu phộng lại, rắc hành lá và dọn."
+      }
+    ],
+    "ingredients": [
+      "Chicken",
+      "Peanuts",
+      "Chili",
+      "Sichuan pepper",
+      "Garlic",
+      "Ginger",
+      "Scallion",
+      "Soy sauce",
+      "Shaoxing wine",
+      "Sugar",
+      "Rice vinegar",
+      "Cornstarch",
+      "Cooking oil"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Tomato egg stir-fry",
+    "name_vi": "Cà chua xào trứng",
+    "short_detail": "Soft scrambled eggs folded into juicy tomatoes, a quick home dish.",
+    "short_detail_vi": "Trứng xào mềm hòa cùng cà chua mọng nước, món nhà nhanh gọn.",
+    "steps": [
+      {
+        "text": "Beat the eggs with a pinch of salt.",
+        "text_vi": "Đánh trứng với chút muối."
+      },
+      {
+        "text": "Cut the tomatoes into wedges and chop the scallion.",
+        "text_vi": "Cắt cà chua thành múi và băm hành lá."
+      },
+      {
+        "text": "Scramble the eggs in hot oil until just set, then remove them.",
+        "text_vi": "Xào trứng trong dầu nóng đến vừa đông rồi lấy ra."
+      },
+      {
+        "text": "Fry the tomatoes with sugar until they release their juice.",
+        "text_vi": "Xào cà chua với đường đến khi ra nước."
+      },
+      {
+        "text": "Return the eggs and fold gently.",
+        "text_vi": "Cho trứng lại và trộn nhẹ."
+      },
+      {
+        "text": "Finish with sesame oil and scallion.",
+        "text_vi": "Thêm dầu mè và hành lá."
+      }
+    ],
+    "ingredients": [
+      "Tomato",
+      "Egg",
+      "Scallion",
+      "Sugar",
+      "Salt",
+      "Cooking oil",
+      "Sesame oil"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Pork and ginger congee",
+    "name_vi": "Cháo thịt heo gừng",
+    "short_detail": "Rice porridge cooked until soft with pork and plenty of ginger.",
+    "short_detail_vi": "Cháo gạo nấu mềm với thịt heo và nhiều gừng.",
+    "steps": [
+      {
+        "text": "Rinse the rice and soak it for thirty minutes.",
+        "text_vi": "Vo gạo và ngâm ba mươi phút."
+      },
+      {
+        "text": "Slice the pork thinly and marinate it with soy sauce and sesame oil.",
+        "text_vi": "Thái thịt heo mỏng và ướp với nước tương và dầu mè."
+      },
+      {
+        "text": "Simmer the rice in plenty of water until it breaks down.",
+        "text_vi": "Nấu gạo trong nhiều nước đến khi hạt nở mềm."
+      },
+      {
+        "text": "Add the ginger and stir so the porridge does not stick.",
+        "text_vi": "Cho gừng vào và khuấy để cháo không dính."
+      },
+      {
+        "text": "Add the pork and cook until it is done.",
+        "text_vi": "Cho thịt heo vào nấu đến khi chín."
+      },
+      {
+        "text": "Season with salt and scatter scallion.",
+        "text_vi": "Nêm muối và rắc hành lá."
+      }
+    ],
+    "ingredients": [
+      "Rice",
+      "Pork",
+      "Ginger",
+      "Scallion",
+      "Soy sauce",
+      "Sesame oil",
+      "Salt"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Scallion pancakes",
+    "name_vi": "Bánh hành lá",
+    "short_detail": "Crisp layered wheat pancakes filled with scallion and sesame oil.",
+    "short_detail_vi": "Bánh bột mì nhiều lớp giòn nhân hành lá và dầu mè.",
+    "steps": [
+      {
+        "text": "Mix wheat flour with hot water and a pinch of salt into a soft dough.",
+        "text_vi": "Trộn bột mì với nước nóng và chút muối thành bột mềm."
+      },
+      {
+        "text": "Rest the dough, then roll it into a thin sheet.",
+        "text_vi": "Ủ bột rồi cán thành miếng mỏng."
+      },
+      {
+        "text": "Brush the sheet with sesame oil and scatter chopped scallion.",
+        "text_vi": "Phết dầu mè và rắc hành lá băm."
+      },
+      {
+        "text": "Roll the sheet up, coil it and flatten it into a pancake.",
+        "text_vi": "Cuộn lại, xoắn tròn rồi ấn dẹt thành bánh."
+      },
+      {
+        "text": "Fry in a little oil until both sides are golden and crisp.",
+        "text_vi": "Chiên với chút dầu đến khi hai mặt vàng giòn."
+      },
+      {
+        "text": "Cut into wedges and serve hot.",
+        "text_vi": "Cắt thành miếng và dọn nóng."
+      }
+    ],
+    "ingredients": [
+      "Wheat flour",
+      "Scallion",
+      "Sesame oil",
+      "Cooking oil",
+      "Salt"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Char siu",
+    "name_vi": "Xá xíu",
+    "short_detail": "Pork marinated in hoisin, soy and five-spice, then roasted until glossy.",
+    "short_detail_vi": "Thịt heo ướp tương đen, nước tương và ngũ vị hương rồi nướng bóng.",
+    "steps": [
+      {
+        "text": "Mix hoisin sauce, soy sauce, Shaoxing wine, sugar, five-spice and garlic.",
+        "text_vi": "Trộn tương đen, nước tương, rượu Thiệu Hưng, đường, ngũ vị hương và tỏi."
+      },
+      {
+        "text": "Cut the pork into long strips and coat them with the marinade.",
+        "text_vi": "Cắt thịt heo thành dải dài và áo đều nước ướp."
+      },
+      {
+        "text": "Rest the pork in the fridge for at least four hours.",
+        "text_vi": "Để thịt trong tủ lạnh ít nhất bốn giờ."
+      },
+      {
+        "text": "Roast at high heat, turning and basting every ten minutes.",
+        "text_vi": "Nướng ở lửa lớn, trở và phết sốt mỗi mười phút."
+      },
+      {
+        "text": "Cook until the edges char and the meat is glossy.",
+        "text_vi": "Nướng đến khi mép xém và thịt bóng."
+      },
+      {
+        "text": "Rest, then slice and brush with sesame oil.",
+        "text_vi": "Để nghỉ, thái lát và phết dầu mè."
+      },
+      {
+        "text": "Blanch the Chinese broccoli and serve it beside the sliced pork.",
+        "text_vi": "Trần cải rổ và dọn bên cạnh thịt thái lát."
+      }
+    ],
+    "ingredients": [
+      "Pork",
+      "Hoisin sauce",
+      "Soy sauce",
+      "Shaoxing wine",
+      "Five-spice powder",
+      "Sugar",
+      "Garlic",
+      "Sesame oil",
+      "Chinese broccoli"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Wonton noodle soup",
+    "name_vi": "Mì hoành thánh",
+    "short_detail": "Pork and shrimp wontons in a clear broth with thin wheat noodles.",
+    "short_detail_vi": "Hoành thánh nhân thịt heo và tôm trong nước dùng trong với mì sợi.",
+    "steps": [
+      {
+        "text": "Mix ground pork, chopped shrimp, ginger, soy sauce and sesame oil.",
+        "text_vi": "Trộn thịt heo xay, tôm băm, gừng, nước tương và dầu mè."
+      },
+      {
+        "text": "Spoon the filling onto wonton wrappers and pinch them closed.",
+        "text_vi": "Cho nhân lên vỏ hoành thánh và bóp kín."
+      },
+      {
+        "text": "Simmer ginger and scallion in water for the broth.",
+        "text_vi": "Nấu gừng và hành lá trong nước để lấy nước dùng."
+      },
+      {
+        "text": "Cook the wontons in the broth until they float.",
+        "text_vi": "Luộc hoành thánh trong nước dùng đến khi nổi."
+      },
+      {
+        "text": "Blanch the wheat noodles and bok choy separately.",
+        "text_vi": "Trần mì sợi và cải thìa riêng."
+      },
+      {
+        "text": "Put noodles, bok choy and wontons in bowls and pour the broth over.",
+        "text_vi": "Xếp mì, cải thìa và hoành thánh vào bát rồi chan nước dùng."
+      },
+      {
+        "text": "Season with soy sauce and scatter scallion.",
+        "text_vi": "Nêm nước tương và rắc hành lá."
+      }
+    ],
+    "ingredients": [
+      "Wonton wrappers",
+      "Ground pork",
+      "Shrimp",
+      "Wheat noodles",
+      "Bok choy",
+      "Scallion",
+      "Ginger",
+      "Soy sauce",
+      "Sesame oil",
+      "Shaoxing wine",
+      "Salt"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Eggplant in garlic sauce",
+    "name_vi": "Cà tím sốt tỏi",
+    "short_detail": "Fried eggplant coated in a garlicky sweet-sour sauce.",
+    "short_detail_vi": "Cà tím chiên áo sốt tỏi chua ngọt.",
+    "steps": [
+      {
+        "text": "Cut the eggplant into batons and soak them in salted water.",
+        "text_vi": "Cắt cà tím thành thanh và ngâm nước muối."
+      },
+      {
+        "text": "Drain and fry the eggplant until soft and golden.",
+        "text_vi": "Để ráo và chiên cà tím đến khi mềm và vàng."
+      },
+      {
+        "text": "Mix soy sauce, rice vinegar, sugar, cornstarch and water.",
+        "text_vi": "Pha nước tương, giấm gạo, đường, bột năng và nước."
+      },
+      {
+        "text": "Fry garlic, ginger, chilli and doubanjiang until fragrant.",
+        "text_vi": "Phi tỏi, gừng, ớt và tương đậu đến khi thơm."
+      },
+      {
+        "text": "Add the sauce and cook until it thickens.",
+        "text_vi": "Cho sốt vào nấu đến khi sánh."
+      },
+      {
+        "text": "Toss the eggplant in the sauce and scatter scallion.",
+        "text_vi": "Đảo cà tím trong sốt và rắc hành lá."
+      }
+    ],
+    "ingredients": [
+      "Eggplant",
+      "Garlic",
+      "Ginger",
+      "Chili",
+      "Soy sauce",
+      "Rice vinegar",
+      "Sugar",
+      "Cornstarch",
+      "Doubanjiang",
+      "Scallion",
+      "Cooking oil"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Yangzhou fried rice",
+    "name_vi": "Cơm rang Dương Châu",
+    "short_detail": "Fried rice with shrimp, pork, egg and carrot, a banquet favourite.",
+    "short_detail_vi": "Cơm rang với tôm, thịt heo, trứng và cà rốt, món tiệc quen thuộc.",
+    "steps": [
+      {
+        "text": "Cook the rice and let it cool completely.",
+        "text_vi": "Nấu cơm và để thật nguội."
+      },
+      {
+        "text": "Dice the pork and carrot and chop the scallion.",
+        "text_vi": "Thái hạt lựu thịt heo và cà rốt, băm hành lá."
+      },
+      {
+        "text": "Scramble the egg in a hot wok and set it aside.",
+        "text_vi": "Xào trứng trong chảo nóng rồi để riêng."
+      },
+      {
+        "text": "Stir-fry the pork, shrimp and carrot until cooked.",
+        "text_vi": "Xào thịt heo, tôm và cà rốt đến khi chín."
+      },
+      {
+        "text": "Add the rice and toss over high heat to dry it.",
+        "text_vi": "Cho cơm vào đảo trên lửa lớn cho khô."
+      },
+      {
+        "text": "Season with soy sauce and salt, then return the egg.",
+        "text_vi": "Nêm nước tương và muối rồi cho trứng lại."
+      },
+      {
+        "text": "Finish with scallion and sesame oil.",
+        "text_vi": "Thêm hành lá và dầu mè."
+      }
+    ],
+    "ingredients": [
+      "Rice",
+      "Egg",
+      "Shrimp",
+      "Pork",
+      "Carrot",
+      "Scallion",
+      "Soy sauce",
+      "Salt",
+      "Cooking oil",
+      "Sesame oil"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Hot and sour soup",
+    "name_vi": "Canh chua cay",
+    "short_detail": "Peppery vinegar soup with tofu, mushroom and wisps of egg.",
+    "short_detail_vi": "Canh giấm cay với đậu hũ, mộc nhĩ và sợi trứng.",
+    "steps": [
+      {
+        "text": "Soak the wood ear mushroom and slice it thinly.",
+        "text_vi": "Ngâm mộc nhĩ và thái mỏng."
+      },
+      {
+        "text": "Bring water with ginger to a simmer.",
+        "text_vi": "Đun nước với gừng sôi nhẹ."
+      },
+      {
+        "text": "Add tofu, mushroom and bamboo shoots.",
+        "text_vi": "Cho đậu hũ, mộc nhĩ và măng vào."
+      },
+      {
+        "text": "Season with soy sauce, rice vinegar, salt and plenty of pepper.",
+        "text_vi": "Nêm nước tương, giấm gạo, muối và nhiều tiêu."
+      },
+      {
+        "text": "Thicken with cornstarch slurry.",
+        "text_vi": "Làm sánh bằng bột năng pha nước."
+      },
+      {
+        "text": "Stream in the beaten egg while stirring.",
+        "text_vi": "Rót trứng đã đánh vào trong khi khuấy."
+      },
+      {
+        "text": "Finish with scallion and sesame oil.",
+        "text_vi": "Thêm hành lá và dầu mè."
+      }
+    ],
+    "ingredients": [
+      "Tofu",
+      "Wood ear mushroom",
+      "Egg",
+      "Bamboo shoots",
+      "Rice vinegar",
+      "Soy sauce",
+      "Cornstarch",
+      "Black pepper",
+      "Scallion",
+      "Ginger",
+      "Salt",
+      "Sesame oil"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Pad thai",
+    "name_vi": "Pad Thái",
+    "short_detail": "Rice noodles stir-fried with shrimp, egg, tamarind and peanuts.",
+    "short_detail_vi": "Bánh phở xào tôm, trứng, me và đậu phộng.",
+    "steps": [
+      {
+        "text": "Soak the rice noodles until pliable.",
+        "text_vi": "Ngâm bánh phở đến khi mềm dẻo."
+      },
+      {
+        "text": "Mix tamarind, palm sugar and fish sauce into a sauce.",
+        "text_vi": "Pha me, đường thốt nốt và nước mắm thành sốt."
+      },
+      {
+        "text": "Fry garlic and shrimp until the shrimp turn pink.",
+        "text_vi": "Phi tỏi và xào tôm đến khi chín hồng."
+      },
+      {
+        "text": "Push them aside, scramble the egg, then add the noodles.",
+        "text_vi": "Dạt sang bên, xào trứng rồi cho bánh phở vào."
+      },
+      {
+        "text": "Pour in the sauce and toss until the noodles absorb it.",
+        "text_vi": "Đổ sốt vào đảo đến khi sợi mì thấm."
+      },
+      {
+        "text": "Add bean sprouts and toss briefly.",
+        "text_vi": "Cho giá đỗ vào đảo nhanh."
+      },
+      {
+        "text": "Serve with peanuts, lime and chilli.",
+        "text_vi": "Dọn kèm đậu phộng, chanh và ớt."
+      }
+    ],
+    "ingredients": [
+      "Rice noodle",
+      "Shrimp",
+      "Egg",
+      "Tamarind",
+      "Palm sugar",
+      "Fish sauce",
+      "Bean sprouts",
+      "Peanuts",
+      "Lime",
+      "Garlic",
+      "Chili",
+      "Cooking oil"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Green curry",
+    "name_vi": "Cà ri xanh",
+    "short_detail": "Coconut curry with chicken, Thai eggplant and basil.",
+    "short_detail_vi": "Cà ri dừa với gà, cà tím Thái và húng quế.",
+    "steps": [
+      {
+        "text": "Fry green curry paste in a little coconut cream until fragrant.",
+        "text_vi": "Xào mắm cà ri xanh với chút nước cốt dừa đến khi thơm."
+      },
+      {
+        "text": "Add chicken and coat it with the paste.",
+        "text_vi": "Cho gà vào áo đều mắm cà ri."
+      },
+      {
+        "text": "Pour in the coconut milk and bring it to a simmer.",
+        "text_vi": "Đổ nước cốt dừa vào và đun sôi nhẹ."
+      },
+      {
+        "text": "Add the Thai eggplant and bamboo shoots and cook until tender.",
+        "text_vi": "Cho cà tím Thái và măng vào nấu đến khi mềm."
+      },
+      {
+        "text": "Season with fish sauce and palm sugar.",
+        "text_vi": "Nêm nước mắm và đường thốt nốt."
+      },
+      {
+        "text": "Finish with Thai basil and sliced chilli.",
+        "text_vi": "Thêm húng quế và ớt thái lát."
+      }
+    ],
+    "ingredients": [
+      "Green curry paste",
+      "Coconut milk",
+      "Chicken",
+      "Thai eggplant",
+      "Bamboo shoots",
+      "Fish sauce",
+      "Palm sugar",
+      "Thai basil",
+      "Chili",
+      "Cooking oil"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Massaman curry",
+    "name_vi": "Cà ri Massaman",
+    "short_detail": "Mild coconut curry with beef, pumpkin, peanuts and tamarind.",
+    "short_detail_vi": "Cà ri dừa nhẹ với bò, bí đỏ, đậu phộng và me.",
+    "steps": [
+      {
+        "text": "Fry red curry paste in coconut cream until it smells sweet.",
+        "text_vi": "Xào mắm cà ri đỏ với nước cốt dừa đến khi thơm."
+      },
+      {
+        "text": "Add beef and turn it in the paste.",
+        "text_vi": "Cho bò vào đảo đều với mắm."
+      },
+      {
+        "text": "Pour in the coconut milk and simmer until the beef is tender.",
+        "text_vi": "Đổ nước cốt dừa vào hầm đến khi bò mềm."
+      },
+      {
+        "text": "Add potato, onion and peanuts.",
+        "text_vi": "Cho khoai tây, hành tây và đậu phộng vào."
+      },
+      {
+        "text": "Season with tamarind, palm sugar and fish sauce.",
+        "text_vi": "Nêm me, đường thốt nốt và nước mắm."
+      },
+      {
+        "text": "Simmer until the sauce thickens and serve with rice.",
+        "text_vi": "Đun đến khi sốt sánh và dọn kèm cơm."
+      }
+    ],
+    "ingredients": [
+      "Red curry paste",
+      "Coconut milk",
+      "Beef",
+      "Potato",
+      "Onion",
+      "Peanuts",
+      "Tamarind",
+      "Palm sugar",
+      "Fish sauce",
+      "Cooking oil"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Tom yum",
+    "name_vi": "Tom yum",
+    "short_detail": "Hot and sour shrimp soup with lemongrass, galangal and lime.",
+    "short_detail_vi": "Canh tôm chua cay với sả, riềng và chanh.",
+    "steps": [
+      {
+        "text": "Bruise the lemongrass and slice the galangal.",
+        "text_vi": "Đập sả và thái riềng."
+      },
+      {
+        "text": "Bring water to a boil with lemongrass, galangal and chilli.",
+        "text_vi": "Đun nước sôi với sả, riềng và ớt."
+      },
+      {
+        "text": "Add the straw mushrooms and simmer.",
+        "text_vi": "Cho nấm rơm vào đun nhẹ."
+      },
+      {
+        "text": "Add the shrimp and cook until pink.",
+        "text_vi": "Cho tôm vào nấu đến khi chín hồng."
+      },
+      {
+        "text": "Season with fish sauce, sugar and lime juice.",
+        "text_vi": "Nêm nước mắm, đường và nước cốt chanh."
+      },
+      {
+        "text": "Scatter cilantro and serve hot.",
+        "text_vi": "Rắc rau mùi và dọn nóng."
+      }
+    ],
+    "ingredients": [
+      "Shrimp",
+      "Lemongrass",
+      "Galangal",
+      "Lime",
+      "Chili",
+      "Fish sauce",
+      "Sugar",
+      "Straw mushroom",
+      "Cilantro"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Tom kha",
+    "name_vi": "Tom kha",
+    "short_detail": "Coconut chicken soup scented with galangal and lime.",
+    "short_detail_vi": "Canh gà nước cốt dừa thơm riềng và chanh.",
+    "steps": [
+      {
+        "text": "Simmer coconut milk with sliced galangal and bruised lemongrass.",
+        "text_vi": "Đun nước cốt dừa với riềng thái lát và sả đập."
+      },
+      {
+        "text": "Add chicken and cook gently until done.",
+        "text_vi": "Cho gà vào nấu nhẹ đến khi chín."
+      },
+      {
+        "text": "Season with fish sauce and a little sugar.",
+        "text_vi": "Nêm nước mắm và chút đường."
+      },
+      {
+        "text": "Add chilli and lime juice off the heat.",
+        "text_vi": "Tắt lửa rồi thêm ớt và nước cốt chanh."
+      },
+      {
+        "text": "Scatter cilantro and serve.",
+        "text_vi": "Rắc rau mùi và dọn."
+      }
+    ],
+    "ingredients": [
+      "Chicken",
+      "Coconut milk",
+      "Galangal",
+      "Lemongrass",
+      "Lime",
+      "Chili",
+      "Fish sauce",
+      "Sugar",
+      "Cilantro"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Pad kra pao",
+    "name_vi": "Pad kra pao",
+    "short_detail": "Minced pork fried with holy basil and chilli, served over rice with a fried egg.",
+    "short_detail_vi": "Thịt heo băm xào húng quế và ớt, ăn với cơm và trứng chiên.",
+    "steps": [
+      {
+        "text": "Pound garlic and chilli into a rough paste.",
+        "text_vi": "Giã tỏi và ớt thành hỗn hợp thô."
+      },
+      {
+        "text": "Fry the paste in hot oil until fragrant.",
+        "text_vi": "Phi hỗn hợp trong dầu nóng đến khi thơm."
+      },
+      {
+        "text": "Add the pork and stir-fry until it is cooked.",
+        "text_vi": "Cho thịt heo vào xào đến khi chín."
+      },
+      {
+        "text": "Season with fish sauce, oyster sauce and sugar.",
+        "text_vi": "Nêm nước mắm, dầu hào và đường."
+      },
+      {
+        "text": "Toss in the Thai basil and turn off the heat.",
+        "text_vi": "Cho húng quế vào và tắt lửa."
+      },
+      {
+        "text": "Fry an egg and serve it over rice with the pork.",
+        "text_vi": "Chiên trứng và dọn với cơm và thịt."
+      }
+    ],
+    "ingredients": [
+      "Ground pork",
+      "Thai basil",
+      "Chili",
+      "Garlic",
+      "Fish sauce",
+      "Oyster sauce",
+      "Sugar",
+      "Egg",
+      "Rice",
+      "Cooking oil"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Som tam",
+    "name_vi": "Som tam",
+    "short_detail": "Crunchy salad pounded with lime, chilli, palm sugar and peanuts.",
+    "short_detail_vi": "Gỏi giòn giã với chanh, ớt, đường thốt nốt và đậu phộng.",
+    "steps": [
+      {
+        "text": "Pound garlic and chilli in a mortar.",
+        "text_vi": "Giã tỏi và ớt trong cối."
+      },
+      {
+        "text": "Add palm sugar, fish sauce and lime juice and mix.",
+        "text_vi": "Cho đường thốt nốt, nước mắm và nước cốt chanh vào trộn."
+      },
+      {
+        "text": "Add green papaya and carrot cut into thin strips.",
+        "text_vi": "Cho đu đủ xanh và cà rốt thái sợi mỏng vào."
+      },
+      {
+        "text": "Pound lightly so the vegetables absorb the dressing.",
+        "text_vi": "Giã nhẹ để rau củ thấm nước trộn."
+      },
+      {
+        "text": "Add tomato, bean sprouts and peanuts and toss.",
+        "text_vi": "Cho cà chua, giá đỗ và đậu phộng vào trộn."
+      },
+      {
+        "text": "Taste and adjust with more lime or fish sauce.",
+        "text_vi": "Nếm và chỉnh thêm chanh hoặc nước mắm."
+      }
+    ],
+    "ingredients": [
+      "Green papaya",
+      "Carrot",
+      "Tomato",
+      "Lime",
+      "Fish sauce",
+      "Palm sugar",
+      "Chili",
+      "Garlic",
+      "Peanuts",
+      "Bean sprouts"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Khao soi",
+    "name_vi": "Khao soi",
+    "short_detail": "Northern Thai coconut curry noodles with chicken and crisp noodle topping.",
+    "short_detail_vi": "Mì cà ri dừa miền Bắc Thái với gà và mì giòn.",
+    "steps": [
+      {
+        "text": "Fry red curry paste in coconut cream until fragrant.",
+        "text_vi": "Xào mắm cà ri đỏ với nước cốt dừa đến khi thơm."
+      },
+      {
+        "text": "Add chicken and coat it with the paste.",
+        "text_vi": "Cho gà vào áo đều mắm."
+      },
+      {
+        "text": "Pour in coconut milk and simmer until the chicken is tender.",
+        "text_vi": "Đổ nước cốt dừa vào hầm đến khi gà mềm."
+      },
+      {
+        "text": "Season with fish sauce and palm sugar.",
+        "text_vi": "Nêm nước mắm và đường thốt nốt."
+      },
+      {
+        "text": "Cook the wheat noodles and divide them into bowls.",
+        "text_vi": "Luộc mì sợi và chia vào bát."
+      },
+      {
+        "text": "Ladle the curry over and top with crisp fried noodles.",
+        "text_vi": "Chan cà ri lên và thêm mì chiên giòn."
+      },
+      {
+        "text": "Serve with shallot, chilli, cilantro and lime.",
+        "text_vi": "Dọn kèm hành tím, ớt, rau mùi và chanh."
+      }
+    ],
+    "ingredients": [
+      "Wheat noodles",
+      "Coconut milk",
+      "Red curry paste",
+      "Chicken",
+      "Fish sauce",
+      "Palm sugar",
+      "Lime",
+      "Shallot",
+      "Chili",
+      "Cilantro",
+      "Cooking oil"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Larb",
+    "name_vi": "Larb",
+    "short_detail": "Warm minced pork salad with lime, chilli and toasted rice.",
+    "short_detail_vi": "Gỏi thịt heo băm ấm với chanh, ớt và gạo rang.",
+    "steps": [
+      {
+        "text": "Toast the sticky rice until golden, then grind it coarsely.",
+        "text_vi": "Rang gạo nếp đến vàng rồi giã thô."
+      },
+      {
+        "text": "Cook the pork in a dry pan until just done.",
+        "text_vi": "Xào thịt heo trong chảo khô đến vừa chín."
+      },
+      {
+        "text": "Take the pan off the heat and add lime juice and fish sauce.",
+        "text_vi": "Bắc chảo ra khỏi lửa, thêm nước cốt chanh và nước mắm."
+      },
+      {
+        "text": "Add chilli, shallot, scallion and mint and toss.",
+        "text_vi": "Cho ớt, hành tím, hành lá và bạc hà vào trộn."
+      },
+      {
+        "text": "Fold in the toasted rice powder.",
+        "text_vi": "Trộn bột gạo rang vào."
+      },
+      {
+        "text": "Finish with cilantro and serve with vegetables.",
+        "text_vi": "Thêm rau mùi và dọn kèm rau sống."
+      }
+    ],
+    "ingredients": [
+      "Ground pork",
+      "Lime",
+      "Fish sauce",
+      "Chili",
+      "Shallot",
+      "Scallion",
+      "Cilantro",
+      "Sticky rice",
+      "Sugar",
+      "Mint"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Sticky rice with mango",
+    "name_vi": "Xôi xoài",
+    "short_detail": "Sweet coconut sticky rice served with ripe mango.",
+    "short_detail_vi": "Xôi nếp cốt dừa ngọt dọn cùng xoài chín.",
+    "steps": [
+      {
+        "text": "Soak the sticky rice for at least four hours.",
+        "text_vi": "Ngâm gạo nếp ít nhất bốn giờ."
+      },
+      {
+        "text": "Steam the rice until glossy and tender.",
+        "text_vi": "Hấp gạo đến khi hạt bóng và mềm."
+      },
+      {
+        "text": "Warm coconut milk with palm sugar and salt.",
+        "text_vi": "Đun nước cốt dừa với đường thốt nốt và muối."
+      },
+      {
+        "text": "Pour most of the coconut sauce over the hot rice and rest it.",
+        "text_vi": "Chan phần lớn sốt dừa lên xôi nóng và để thấm."
+      },
+      {
+        "text": "Slice the mango.",
+        "text_vi": "Thái xoài."
+      },
+      {
+        "text": "Serve the rice with mango and the remaining coconut sauce.",
+        "text_vi": "Dọn xôi với xoài và sốt dừa còn lại."
+      },
+      {
+        "text": "Scatter sesame seeds.",
+        "text_vi": "Rắc mè."
+      }
+    ],
+    "ingredients": [
+      "Sticky rice",
+      "Coconut milk",
+      "Palm sugar",
+      "Mango",
+      "Salt",
+      "Sesame seeds"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Kimchi jjigae",
+    "name_vi": "Kimchi jjigae",
+    "short_detail": "Spicy kimchi stew with pork and tofu.",
+    "short_detail_vi": "Canh kim chi cay với thịt heo và đậu hũ.",
+    "steps": [
+      {
+        "text": "Fry the pork with garlic until it browns.",
+        "text_vi": "Xào thịt heo với tỏi đến khi vàng."
+      },
+      {
+        "text": "Add chopped kimchi and gochugaru and stir.",
+        "text_vi": "Cho kim chi băm và ớt bột vào đảo."
+      },
+      {
+        "text": "Add water and gochujang and bring to a simmer.",
+        "text_vi": "Thêm nước và tương ớt rồi đun sôi nhẹ."
+      },
+      {
+        "text": "Simmer until the kimchi is soft and the broth is rich.",
+        "text_vi": "Hầm đến khi kim chi mềm và nước dùng đậm."
+      },
+      {
+        "text": "Add tofu cubes and cook for five more minutes.",
+        "text_vi": "Cho đậu hũ vào nấu thêm năm phút."
+      },
+      {
+        "text": "Season with soy sauce and scatter scallion.",
+        "text_vi": "Nêm nước tương và rắc hành lá."
+      }
+    ],
+    "ingredients": [
+      "Kimchi",
+      "Pork",
+      "Tofu",
+      "Scallion",
+      "Garlic",
+      "Gochugaru",
+      "Gochujang",
+      "Soy sauce",
+      "Cooking oil"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Bibimbap",
+    "name_vi": "Bibimbap",
+    "short_detail": "Rice bowl with beef, vegetables, egg and gochujang sauce.",
+    "short_detail_vi": "Cơm trộn với bò, rau, trứng và sốt tương ớt.",
+    "steps": [
+      {
+        "text": "Cook the rice and keep it warm.",
+        "text_vi": "Nấu cơm và giữ nóng."
+      },
+      {
+        "text": "Marinate the beef with soy sauce, sugar, garlic and sesame oil.",
+        "text_vi": "Ướp bò với nước tương, đường, tỏi và dầu mè."
+      },
+      {
+        "text": "Stir-fry the beef and set it aside.",
+        "text_vi": "Xào bò rồi để riêng."
+      },
+      {
+        "text": "Blanch the bean sprouts, water spinach and carrot separately.",
+        "text_vi": "Trần giá đỗ, rau muống và cà rốt riêng."
+      },
+      {
+        "text": "Fry an egg sunny side up.",
+        "text_vi": "Chiên trứng ốp la."
+      },
+      {
+        "text": "Arrange the toppings over the rice and add gochujang.",
+        "text_vi": "Xếp các món lên cơm và thêm tương ớt."
+      },
+      {
+        "text": "Mix everything with sesame oil before eating.",
+        "text_vi": "Trộn đều với dầu mè trước khi ăn."
+      }
+    ],
+    "ingredients": [
+      "Rice",
+      "Beef",
+      "Egg",
+      "Carrot",
+      "Bean sprouts",
+      "Water spinach",
+      "Kimchi",
+      "Gochujang",
+      "Sesame oil",
+      "Garlic",
+      "Scallion",
+      "Sugar"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Bulgogi",
+    "name_vi": "Bulgogi",
+    "short_detail": "Thinly sliced beef marinated in soy, sugar and sesame, then grilled.",
+    "short_detail_vi": "Bò thái mỏng ướp nước tương, đường và dầu mè rồi nướng.",
+    "steps": [
+      {
+        "text": "Grate the onion and mix it with soy sauce, sugar, garlic and sesame oil.",
+        "text_vi": "Bào hành tây rồi trộn với nước tương, đường, tỏi và dầu mè."
+      },
+      {
+        "text": "Slice the beef thinly and marinate it for thirty minutes.",
+        "text_vi": "Thái bò mỏng và ướp ba mươi phút."
+      },
+      {
+        "text": "Heat a pan until very hot.",
+        "text_vi": "Đun chảo thật nóng."
+      },
+      {
+        "text": "Cook the beef in a single layer until the edges caramelise.",
+        "text_vi": "Nấu bò thành một lớp đến khi mép cháy cạnh."
+      },
+      {
+        "text": "Turn once and cook until just done.",
+        "text_vi": "Trở một lần và nấu đến vừa chín."
+      },
+      {
+        "text": "Scatter scallion and sesame seeds.",
+        "text_vi": "Rắc hành lá và mè."
+      }
+    ],
+    "ingredients": [
+      "Beef",
+      "Soy sauce",
+      "Sugar",
+      "Sesame oil",
+      "Garlic",
+      "Onion",
+      "Scallion",
+      "Black pepper",
+      "Sesame seeds"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Tteokbokki",
+    "name_vi": "Tteokbokki",
+    "short_detail": "Chewy rice cakes in a sweet and spicy gochujang sauce.",
+    "short_detail_vi": "Bánh gạo dai trong sốt tương ớt ngọt cay.",
+    "steps": [
+      {
+        "text": "Soak the rice cakes in warm water until soft.",
+        "text_vi": "Ngâm bánh gạo trong nước ấm đến khi mềm."
+      },
+      {
+        "text": "Mix gochujang, gochugaru, sugar and garlic with a little water.",
+        "text_vi": "Pha tương ớt, ớt bột, đường và tỏi với chút nước."
+      },
+      {
+        "text": "Bring the sauce to a simmer in a wide pan.",
+        "text_vi": "Đun sốt sôi nhẹ trong chảo rộng."
+      },
+      {
+        "text": "Add the rice cakes and cabbage and cook until the sauce thickens.",
+        "text_vi": "Cho bánh gạo và bắp cải vào nấu đến khi sốt sánh."
+      },
+      {
+        "text": "Add fish sauce and scallion and toss.",
+        "text_vi": "Thêm nước mắm và hành lá rồi đảo."
+      },
+      {
+        "text": "Serve hot with sesame seeds.",
+        "text_vi": "Dọn nóng với mè."
+      }
+    ],
+    "ingredients": [
+      "Korean rice cakes",
+      "Gochujang",
+      "Gochugaru",
+      "Sugar",
+      "Fish sauce",
+      "Scallion",
+      "Garlic",
+      "Cabbage",
+      "Cooking oil",
+      "Sesame seeds"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Japchae",
+    "name_vi": "Japchae",
+    "short_detail": "Sweet potato glass noodles tossed with beef and vegetables.",
+    "short_detail_vi": "Miến dong trộn với bò và rau củ.",
+    "steps": [
+      {
+        "text": "Soak the glass noodles until soft and boil them briefly.",
+        "text_vi": "Ngâm miến đến khi mềm và luộc nhanh."
+      },
+      {
+        "text": "Marinate the beef with soy sauce, sugar and sesame oil.",
+        "text_vi": "Ướp bò với nước tương, đường và dầu mè."
+      },
+      {
+        "text": "Stir-fry the beef, carrot and onion separately.",
+        "text_vi": "Xào bò, cà rốt và hành tây riêng."
+      },
+      {
+        "text": "Mix soy sauce, sugar and sesame oil for the dressing.",
+        "text_vi": "Pha nước tương, đường và dầu mè làm nước trộn."
+      },
+      {
+        "text": "Toss the noodles with the vegetables and beef.",
+        "text_vi": "Trộn miến với rau củ và bò."
+      },
+      {
+        "text": "Finish with scallion and sesame seeds.",
+        "text_vi": "Thêm hành lá và mè."
+      }
+    ],
+    "ingredients": [
+      "Glass noodle",
+      "Beef",
+      "Carrot",
+      "Onion",
+      "Garlic",
+      "Soy sauce",
+      "Sesame oil",
+      "Sugar",
+      "Sesame seeds",
+      "Scallion"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Pajeon",
+    "name_vi": "Pajeon",
+    "short_detail": "Crisp scallion pancake with a soy vinegar dip.",
+    "short_detail_vi": "Bánh hành lá giòn dùng với nước chấm nước tương giấm.",
+    "steps": [
+      {
+        "text": "Mix wheat flour, egg and water into a thin batter.",
+        "text_vi": "Trộn bột mì, trứng và nước thành hỗn hợp loãng."
+      },
+      {
+        "text": "Cut the scallion into long pieces.",
+        "text_vi": "Cắt hành lá thành đoạn dài."
+      },
+      {
+        "text": "Heat oil in a wide pan and lay the scallion flat.",
+        "text_vi": "Đun dầu trong chảo rộng và xếp hành lá phẳng."
+      },
+      {
+        "text": "Pour the batter over the scallion.",
+        "text_vi": "Đổ hỗn hợp bột lên hành."
+      },
+      {
+        "text": "Fry until the base is crisp, then turn it.",
+        "text_vi": "Chiên đến khi mặt dưới giòn rồi trở mặt."
+      },
+      {
+        "text": "Mix soy sauce, rice vinegar and sugar for the dip.",
+        "text_vi": "Pha nước tương, giấm gạo và đường làm nước chấm."
+      },
+      {
+        "text": "Slice the pancake and serve with the dip.",
+        "text_vi": "Cắt bánh và dọn kèm nước chấm."
+      }
+    ],
+    "ingredients": [
+      "Wheat flour",
+      "Egg",
+      "Scallion",
+      "Cooking oil",
+      "Soy sauce",
+      "Rice vinegar",
+      "Sugar",
+      "Sesame seeds"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Kimchi fried rice",
+    "name_vi": "Cơm rang kim chi",
+    "short_detail": "Fried rice with chopped kimchi, egg and a sheet of nori.",
+    "short_detail_vi": "Cơm rang với kim chi băm, trứng và rong biển.",
+    "steps": [
+      {
+        "text": "Chop the kimchi and scallion.",
+        "text_vi": "Băm kim chi và hành lá."
+      },
+      {
+        "text": "Fry the kimchi with gochugaru until fragrant.",
+        "text_vi": "Xào kim chi với ớt bột đến khi thơm."
+      },
+      {
+        "text": "Add cold rice and toss over high heat.",
+        "text_vi": "Cho cơm nguội vào đảo trên lửa lớn."
+      },
+      {
+        "text": "Season with soy sauce and sesame oil.",
+        "text_vi": "Nêm nước tương và dầu mè."
+      },
+      {
+        "text": "Fry an egg and place it on top.",
+        "text_vi": "Chiên trứng và đặt lên trên."
+      },
+      {
+        "text": "Scatter nori and scallion.",
+        "text_vi": "Rắc rong biển và hành lá."
+      }
+    ],
+    "ingredients": [
+      "Rice",
+      "Kimchi",
+      "Egg",
+      "Scallion",
+      "Gochugaru",
+      "Sesame oil",
+      "Soy sauce",
+      "Cooking oil",
+      "Nori"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Doenjang jjigae",
+    "name_vi": "Canh tương đậu",
+    "short_detail": "Soybean paste stew with tofu, cabbage and chilli.",
+    "short_detail_vi": "Canh tương đậu với đậu hũ, bắp cải và ớt.",
+    "steps": [
+      {
+        "text": "Dissolve doenjang in warm water.",
+        "text_vi": "Hòa tương đậu doenjang vào nước ấm."
+      },
+      {
+        "text": "Bring the broth to a simmer with garlic and chilli.",
+        "text_vi": "Đun nước dùng với tỏi và ớt sôi nhẹ."
+      },
+      {
+        "text": "Add cabbage and onion and cook until soft.",
+        "text_vi": "Cho bắp cải và hành tây vào nấu đến khi mềm."
+      },
+      {
+        "text": "Add tofu cubes and simmer for five minutes.",
+        "text_vi": "Cho đậu hũ vào đun năm phút."
+      },
+      {
+        "text": "Season with sesame oil and salt.",
+        "text_vi": "Nêm dầu mè và muối."
+      },
+      {
+        "text": "Scatter scallion and serve with rice.",
+        "text_vi": "Rắc hành lá và dọn kèm cơm."
+      }
+    ],
+    "ingredients": [
+      "Doenjang",
+      "Tofu",
+      "Cabbage",
+      "Onion",
+      "Garlic",
+      "Chili",
+      "Scallion",
+      "Sesame oil",
+      "Salt",
+      "Dashi stock"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Samgyeopsal",
+    "name_vi": "Samgyeopsal",
+    "short_detail": "Grilled pork eaten in cabbage wraps with garlic and kimchi.",
+    "short_detail_vi": "Thịt heo nướng cuốn bắp cải với tỏi và kim chi.",
+    "steps": [
+      {
+        "text": "Slice the pork into thick pieces.",
+        "text_vi": "Thái thịt heo thành miếng dày."
+      },
+      {
+        "text": "Season the pork lightly with salt and pepper.",
+        "text_vi": "Nêm thịt heo nhẹ với muối và tiêu."
+      },
+      {
+        "text": "Grill the pork on a hot plate until both sides are browned.",
+        "text_vi": "Nướng thịt trên bàn nướng nóng đến khi hai mặt vàng."
+      },
+      {
+        "text": "Grill garlic slices and kimchi beside the meat.",
+        "text_vi": "Nướng tỏi lát và kim chi bên cạnh thịt."
+      },
+      {
+        "text": "Mix gochujang and sesame oil into a dipping sauce.",
+        "text_vi": "Pha tương ớt và dầu mè làm sốt chấm."
+      },
+      {
+        "text": "Wrap pork, garlic and kimchi in cabbage leaves.",
+        "text_vi": "Cuốn thịt, tỏi và kim chi trong lá bắp cải."
+      }
+    ],
+    "ingredients": [
+      "Pork",
+      "Garlic",
+      "Kimchi",
+      "Cabbage",
+      "Gochujang",
+      "Sesame oil",
+      "Salt",
+      "Black pepper"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Dakgalbi",
+    "name_vi": "Dakgalbi",
+    "short_detail": "Spicy stir-fried chicken with cabbage, rice cakes and gochujang.",
+    "short_detail_vi": "Gà xào cay với bắp cải, bánh gạo và tương ớt.",
+    "steps": [
+      {
+        "text": "Cut the chicken into bite-sized pieces.",
+        "text_vi": "Cắt gà thành miếng vừa ăn."
+      },
+      {
+        "text": "Mix gochujang, gochugaru, soy sauce, sugar and garlic.",
+        "text_vi": "Pha tương ớt, ớt bột, nước tương, đường và tỏi."
+      },
+      {
+        "text": "Coat the chicken with the sauce and rest it.",
+        "text_vi": "Áo gà với sốt và để thấm."
+      },
+      {
+        "text": "Stir-fry the chicken with onion and cabbage.",
+        "text_vi": "Xào gà với hành tây và bắp cải."
+      },
+      {
+        "text": "Add the rice cakes and a little water.",
+        "text_vi": "Cho bánh gạo và chút nước vào."
+      },
+      {
+        "text": "Cook until the chicken is done and the sauce clings.",
+        "text_vi": "Nấu đến khi gà chín và sốt bám."
+      },
+      {
+        "text": "Finish with sesame oil and scallion.",
+        "text_vi": "Thêm dầu mè và hành lá."
+      }
+    ],
+    "ingredients": [
+      "Chicken",
+      "Cabbage",
+      "Onion",
+      "Korean rice cakes",
+      "Gochujang",
+      "Gochugaru",
+      "Soy sauce",
+      "Sugar",
+      "Garlic",
+      "Sesame oil",
+      "Scallion"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Miso soup",
+    "name_vi": "Súp miso",
+    "short_detail": "Warm dashi broth with miso, tofu and scallion.",
+    "short_detail_vi": "Nước dùng dashi ấm với miso, đậu hũ và hành lá.",
+    "steps": [
+      {
+        "text": "Warm the dashi stock without boiling it.",
+        "text_vi": "Hâm nước dùng dashi nhưng không đun sôi."
+      },
+      {
+        "text": "Whisk the miso with a little hot stock until smooth.",
+        "text_vi": "Khuấy miso với chút nước dùng nóng đến khi mịn."
+      },
+      {
+        "text": "Add tofu cubes and warm them through.",
+        "text_vi": "Cho đậu hũ vào hâm nóng."
+      },
+      {
+        "text": "Stir the miso back into the pot off the heat.",
+        "text_vi": "Tắt lửa rồi khuấy miso vào nồi."
+      },
+      {
+        "text": "Add scallion and small pieces of nori.",
+        "text_vi": "Thêm hành lá và rong biển nhỏ."
+      },
+      {
+        "text": "Serve immediately.",
+        "text_vi": "Dọn ngay."
+      }
+    ],
+    "ingredients": [
+      "Miso",
+      "Dashi stock",
+      "Tofu",
+      "Scallion",
+      "Nori"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Chicken teriyaki",
+    "name_vi": "Gà teriyaki",
+    "short_detail": "Pan-seared chicken glazed with soy, mirin and sugar.",
+    "short_detail_vi": "Gà áp chảo phết sốt nước tương, mirin và đường.",
+    "steps": [
+      {
+        "text": "Mix soy sauce, mirin, sugar and a little water.",
+        "text_vi": "Pha nước tương, mirin, đường và chút nước."
+      },
+      {
+        "text": "Pat the chicken dry and season it lightly.",
+        "text_vi": "Thấm khô gà và nêm nhẹ."
+      },
+      {
+        "text": "Sear the chicken skin-side down in a hot pan.",
+        "text_vi": "Áp chảo mặt da gà trong chảo nóng."
+      },
+      {
+        "text": "Turn it and cook until nearly done.",
+        "text_vi": "Trở mặt và nấu đến gần chín."
+      },
+      {
+        "text": "Pour in the sauce and glaze the chicken, turning it often.",
+        "text_vi": "Đổ sốt vào phết đều gà, trở thường xuyên."
+      },
+      {
+        "text": "Slice and serve with rice, scallion and sesame seeds.",
+        "text_vi": "Thái lát và dọn với cơm, hành lá và mè."
+      }
+    ],
+    "ingredients": [
+      "Chicken",
+      "Soy sauce",
+      "Mirin",
+      "Sugar",
+      "Ginger",
+      "Garlic",
+      "Cooking oil",
+      "Japanese short-grain rice",
+      "Scallion",
+      "Sesame seeds"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Oyakodon",
+    "name_vi": "Oyakodon",
+    "short_detail": "Chicken and egg simmered in a sweet soy broth over rice.",
+    "short_detail_vi": "Gà và trứng om nước tương ngọt rồi chan lên cơm.",
+    "steps": [
+      {
+        "text": "Mix dashi, soy sauce, mirin and sugar in a shallow pan.",
+        "text_vi": "Pha dashi, nước tương, mirin và đường trong chảo nông."
+      },
+      {
+        "text": "Add sliced onion and simmer until soft.",
+        "text_vi": "Cho hành tây thái lát vào đun đến khi mềm."
+      },
+      {
+        "text": "Add chicken pieces and cook through.",
+        "text_vi": "Cho gà vào nấu chín."
+      },
+      {
+        "text": "Beat the eggs lightly.",
+        "text_vi": "Đánh trứng nhẹ."
+      },
+      {
+        "text": "Pour the egg over the chicken and cover until just set.",
+        "text_vi": "Đổ trứng lên gà và đậy nắp đến khi vừa đông."
+      },
+      {
+        "text": "Slide it over a bowl of hot rice.",
+        "text_vi": "Trượt lên bát cơm nóng."
+      },
+      {
+        "text": "Scatter scallion and nori.",
+        "text_vi": "Rắc hành lá và rong biển."
+      }
+    ],
+    "ingredients": [
+      "Chicken",
+      "Egg",
+      "Onion",
+      "Dashi stock",
+      "Soy sauce",
+      "Mirin",
+      "Sugar",
+      "Rice",
+      "Scallion",
+      "Nori"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Katsu curry",
+    "name_vi": "Cà ri katsu",
+    "short_detail": "Breaded pork cutlet with a mild curry sauce and rice.",
+    "short_detail_vi": "Thịt heo tẩm bột chiên với sốt cà ri nhẹ và cơm.",
+    "steps": [
+      {
+        "text": "Mix curry powder, wheat flour and a little oil into a paste.",
+        "text_vi": "Trộn bột cà ri, bột mì và chút dầu thành hỗn hợp."
+      },
+      {
+        "text": "Add water and simmer until the sauce thickens.",
+        "text_vi": "Thêm nước và đun đến khi sốt sánh."
+      },
+      {
+        "text": "Season the pork with salt and pepper.",
+        "text_vi": "Nêm thịt heo với muối và tiêu."
+      },
+      {
+        "text": "Coat the pork in flour, then egg, then panko.",
+        "text_vi": "Áo thịt với bột mì, trứng rồi bột chiên xù."
+      },
+      {
+        "text": "Fry until golden and cooked through, then slice it.",
+        "text_vi": "Chiên đến khi vàng và chín, rồi thái lát."
+      },
+      {
+        "text": "Serve the cutlet over rice with the curry sauce.",
+        "text_vi": "Dọn thịt lên cơm với sốt cà ri."
+      }
+    ],
+    "ingredients": [
+      "Pork",
+      "Panko",
+      "Egg",
+      "Wheat flour",
+      "Curry powder",
+      "Cooking oil",
+      "Japanese short-grain rice",
+      "Salt",
+      "Black pepper"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Tonkatsu",
+    "name_vi": "Tonkatsu",
+    "short_detail": "Crisp panko-coated pork cutlet served with cabbage and sauce.",
+    "short_detail_vi": "Thịt heo chiên xù giòn dọn với bắp cải và sốt.",
+    "steps": [
+      {
+        "text": "Season the pork with salt and pepper.",
+        "text_vi": "Nêm thịt heo với muối và tiêu."
+      },
+      {
+        "text": "Coat it in wheat flour, then beaten egg, then panko.",
+        "text_vi": "Áo thịt với bột mì, trứng đánh rồi bột chiên xù."
+      },
+      {
+        "text": "Press the crumbs on so they stick.",
+        "text_vi": "Ấn bột cho bám chắc."
+      },
+      {
+        "text": "Fry in oil over medium heat until golden.",
+        "text_vi": "Chiên trong dầu lửa vừa đến khi vàng."
+      },
+      {
+        "text": "Rest the cutlet on paper and slice it.",
+        "text_vi": "Để thịt trên giấy thấm dầu và thái lát."
+      },
+      {
+        "text": "Serve with shredded cabbage and a soy dipping sauce.",
+        "text_vi": "Dọn với bắp cải thái sợi và sốt nước tương."
+      }
+    ],
+    "ingredients": [
+      "Pork",
+      "Panko",
+      "Egg",
+      "Wheat flour",
+      "Cabbage",
+      "Cooking oil",
+      "Salt",
+      "Black pepper",
+      "Soy sauce",
+      "Rice vinegar"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Gyudon",
+    "name_vi": "Gyudon",
+    "short_detail": "Simmered beef and onion over a bowl of rice.",
+    "short_detail_vi": "Bò và hành tây om chan lên bát cơm.",
+    "steps": [
+      {
+        "text": "Mix dashi, soy sauce, mirin and sugar.",
+        "text_vi": "Pha dashi, nước tương, mirin và đường."
+      },
+      {
+        "text": "Add sliced onion and simmer until soft.",
+        "text_vi": "Cho hành tây thái lát vào đun mềm."
+      },
+      {
+        "text": "Add thinly sliced beef and cook it gently.",
+        "text_vi": "Cho bò thái mỏng vào nấu nhẹ."
+      },
+      {
+        "text": "Skim the foam from the surface.",
+        "text_vi": "Vớt bọt trên mặt."
+      },
+      {
+        "text": "Spoon the beef and sauce over hot rice.",
+        "text_vi": "Chan bò và sốt lên cơm nóng."
+      },
+      {
+        "text": "Top with scallion and a little nori.",
+        "text_vi": "Thêm hành lá và chút rong biển."
+      }
+    ],
+    "ingredients": [
+      "Beef",
+      "Onion",
+      "Rice",
+      "Dashi stock",
+      "Soy sauce",
+      "Mirin",
+      "Sugar",
+      "Scallion",
+      "Nori"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Udon noodle soup",
+    "name_vi": "Súp mì udon",
+    "short_detail": "Thick udon noodles in a warm dashi and soy broth.",
+    "short_detail_vi": "Mì udon dày trong nước dùng dashi và nước tương nóng.",
+    "steps": [
+      {
+        "text": "Simmer dashi with soy sauce, mirin and a pinch of salt.",
+        "text_vi": "Đun dashi với nước tương, mirin và chút muối."
+      },
+      {
+        "text": "Cook the udon until just tender.",
+        "text_vi": "Luộc udon đến khi vừa mềm."
+      },
+      {
+        "text": "Drain the noodles and put them in bowls.",
+        "text_vi": "Để ráo mì và cho vào bát."
+      },
+      {
+        "text": "Pour the hot broth over the noodles.",
+        "text_vi": "Chan nước dùng nóng lên mì."
+      },
+      {
+        "text": "Add scallion and nori.",
+        "text_vi": "Thêm hành lá và rong biển."
+      },
+      {
+        "text": "Serve immediately.",
+        "text_vi": "Dọn ngay."
+      }
+    ],
+    "ingredients": [
+      "Udon",
+      "Dashi stock",
+      "Soy sauce",
+      "Mirin",
+      "Scallion",
+      "Nori",
+      "Salt"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Soba salad",
+    "name_vi": "Gỏi mì soba",
+    "short_detail": "Chilled soba noodles with cucumber, carrot and a sesame dressing.",
+    "short_detail_vi": "Mì soba lạnh với dưa leo, cà rốt và sốt mè.",
+    "steps": [
+      {
+        "text": "Cook the soba and rinse it under cold water.",
+        "text_vi": "Luộc soba và xả dưới nước lạnh."
+      },
+      {
+        "text": "Cut the cucumber and carrot into thin strips.",
+        "text_vi": "Thái dưa leo và cà rốt thành sợi mỏng."
+      },
+      {
+        "text": "Mix soy sauce, rice vinegar, sesame oil and a little wasabi.",
+        "text_vi": "Pha nước tương, giấm gạo, dầu mè và chút wasabi."
+      },
+      {
+        "text": "Toss the noodles with the vegetables.",
+        "text_vi": "Trộn mì với rau củ."
+      },
+      {
+        "text": "Pour the dressing over and mix well.",
+        "text_vi": "Đổ sốt vào trộn đều."
+      },
+      {
+        "text": "Scatter sesame seeds and nori.",
+        "text_vi": "Rắc mè và rong biển."
+      }
+    ],
+    "ingredients": [
+      "Soba",
+      "Cucumber",
+      "Carrot",
+      "Soy sauce",
+      "Rice vinegar",
+      "Sesame oil",
+      "Wasabi",
+      "Sesame seeds",
+      "Nori",
+      "Scallion"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Onigiri",
+    "name_vi": "Cơm nắm",
+    "short_detail": "Rice balls shaped by hand and wrapped in nori.",
+    "short_detail_vi": "Cơm nắm tay cuộn rong biển.",
+    "steps": [
+      {
+        "text": "Cook the short-grain rice and let it cool until warm.",
+        "text_vi": "Nấu gạo hạt ngắn và để nguội bớt."
+      },
+      {
+        "text": "Mix a little salt with sesame seeds.",
+        "text_vi": "Trộn chút muối với mè."
+      },
+      {
+        "text": "Wet your hands and shape the rice into triangles.",
+        "text_vi": "Làm ướt tay và nắm cơm thành hình tam giác."
+      },
+      {
+        "text": "Press a small hollow and add a filling if you like.",
+        "text_vi": "Ấn một lỗ nhỏ và cho nhân nếu muốn."
+      },
+      {
+        "text": "Wrap each rice ball with a strip of nori.",
+        "text_vi": "Cuộn mỗi nắm cơm với một dải rong biển."
+      },
+      {
+        "text": "Serve at room temperature.",
+        "text_vi": "Dọn ở nhiệt độ phòng."
+      }
+    ],
+    "ingredients": [
+      "Japanese short-grain rice",
+      "Nori",
+      "Salt",
+      "Sesame seeds"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Tamagoyaki",
+    "name_vi": "Trứng cuộn",
+    "short_detail": "Layered rolled omelette with a little soy and sugar.",
+    "short_detail_vi": "Trứng chiên cuộn nhiều lớp với chút nước tương và đường.",
+    "steps": [
+      {
+        "text": "Beat the eggs with soy sauce, mirin and sugar.",
+        "text_vi": "Đánh trứng với nước tương, mirin và đường."
+      },
+      {
+        "text": "Heat a rectangular pan and oil it lightly.",
+        "text_vi": "Đun chảo chữ nhật và phết chút dầu."
+      },
+      {
+        "text": "Pour in a thin layer of egg and let it set.",
+        "text_vi": "Đổ một lớp trứng mỏng và để đông."
+      },
+      {
+        "text": "Roll it to one side and oil the pan again.",
+        "text_vi": "Cuộn sang một bên và phết dầu lại."
+      },
+      {
+        "text": "Add another layer and roll again, repeating until the egg is used up.",
+        "text_vi": "Thêm lớp nữa và cuộn tiếp, lặp lại đến hết trứng."
+      },
+      {
+        "text": "Rest the roll, then slice it.",
+        "text_vi": "Để cuộn nghỉ rồi thái lát."
+      }
+    ],
+    "ingredients": [
+      "Egg",
+      "Soy sauce",
+      "Mirin",
+      "Sugar",
+      "Cooking oil",
+      "Scallion"
+    ],
+    "image": ""
   }
 ]
