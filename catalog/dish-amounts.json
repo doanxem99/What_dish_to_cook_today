@@ -737,7 +737,8 @@
         "Five-spice powder": 3,
         "Sugar": 40,
         "Garlic": 15,
-        "Sesame oil": 10
+        "Sesame oil": 10,
+        "Chinese broccoli": 200
       }
     },
     "Wonton noodle soup": {
@@ -827,7 +828,7 @@
         "Green curry paste": 60,
         "Coconut milk": 800,
         "Chicken": 500,
-        "Eggplant": 300,
+        "Thai eggplant": 300,
         "Bamboo shoots": 150,
         "Fish sauce": 30,
         "Palm sugar": 20,
@@ -842,7 +843,7 @@
         "Red curry paste": 60,
         "Coconut milk": 700,
         "Beef": 600,
-        "Pumpkin": 400,
+        "Potato": 400,
         "Onion": 150,
         "Peanuts": 80,
         "Tamarind": 30,
@@ -897,8 +898,8 @@
     "Som tam": {
       "servings": 3,
       "amounts": {
-        "Cucumber": 300,
-        "Carrot": 200,
+        "Carrot": 100,
+        "Green papaya": 400,
         "Tomato": 150,
         "Lime": 60,
         "Fish sauce": 30,
@@ -935,6 +936,7 @@
         "Shallot": 50,
         "Scallion": 30,
         "Cilantro": 20,
+        "Mint": 20,
         "Sticky rice": 30,
         "Sugar": 5
       }
@@ -1055,7 +1057,7 @@
     "Doenjang jjigae": {
       "servings": 3,
       "amounts": {
-        "Miso": 60,
+        "Doenjang": 60,
         "Tofu": 300,
         "Cabbage": 300,
         "Onion": 150,

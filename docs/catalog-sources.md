@@ -130,22 +130,29 @@ marked `none` in the fdcId column.
 | Wheat flour | USDA SR Legacy | 168894 | Wheat flour, white, all-purpose, enriched, bleached |
 | Mango | USDA SR Legacy | 169910 | Mangos, raw |
 | Curry powder | USDA SR Legacy | 170924 | Spices, curry powder |
+| Potato | USDA SR Legacy | 170026 | Potatoes, flesh and skin, raw |
+| Green papaya | USDA SR Legacy | 169926 | Papayas, raw |
+| Doenjang | Product label | none | Doenjang, label average per 100 g: 190 kcal, protein 12 g, fat 6 g, carbohydrate 20 g, fiber 5 g, sodium 4000 mg |
+| Thai eggplant | Product label | none | Thai eggplant, label average per 100 g: 27 kcal, protein 1 g, fat 0.2 g, carbohydrate 6 g, fiber 3 g, sodium 2 mg |
+| Chinese broccoli | USDA SR Legacy | 169404 | Broccoli, chinese, raw |
+| Mint | USDA SR Legacy | 173475 | Spearmint, fresh |
 
 ### Notes
 
-- Fifteen items have no Foundation or SR Legacy record: the two Thai curry pastes, galangal,
+- Seventeen items have no Foundation or SR Legacy record: the two Thai curry pastes, galangal,
   palm sugar, gochujang, gochugaru, Korean rice cakes, nori, dashi stock, mirin, udon,
-  doubanjiang, five-spice powder, Sichuan pepper and Shaoxing wine. The label average is the
-  only source for them, as with banana blossom in phase 1.
+  doubanjiang, five-spice powder, Sichuan pepper, Shaoxing wine, doenjang and Thai eggplant. The
+  label average is the only source for them, as with banana blossom in phase 1.
 - Soba (168906) and short-grain rice (168931) do not report dietary fiber in SR Legacy; fiber is
   recorded as 0, the same rule used for glutinous rice flour.
 - Rice vinegar uses the distilled vinegar record because SR Legacy has no rice vinegar entry.
 - Wasabi uses record 171831 (prepared wasabi), not the raw root record 168583.
 - Wheat noodles use the dry egg noodle record; udon is a different wheat noodle and uses a label.
 - Mango uses the SR Legacy raw mango record.
-- Massaman curry uses pumpkin because potato is not in the catalog. Som tam uses cucumber and
-  carrot because green papaya is not in the catalog. Doenjang jjigae uses miso because doenjang
-  is not in the catalog. These are the three deliberate recipe substitutions in this phase.
+- Green papaya uses the raw papaya record; USDA has no separate unripe-papaya entry.
+- Mint uses the spearmint record; it is the mint sold for cooking.
+- Massaman curry uses potato, som tam uses green papaya and doenjang jjigae uses doenjang. The
+  earlier substitute versions are gone.
 
 ## Foreign dish sources (phase 3)
 

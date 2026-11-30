@@ -2330,6 +2330,10 @@
       {
         "text": "Rest, then slice and brush with sesame oil.",
         "text_vi": "Để nghỉ, thái lát và phết dầu mè."
+      },
+      {
+        "text": "Blanch the Chinese broccoli and serve it beside the sliced pork.",
+        "text_vi": "Trần cải rổ và dọn bên cạnh thịt thái lát."
       }
     ],
     "ingredients": [
@@ -2340,7 +2344,8 @@
       "Five-spice powder",
       "Sugar",
       "Garlic",
-      "Sesame oil"
+      "Sesame oil",
+      "Chinese broccoli"
     ],
     "image": ""
   },
@@ -2610,8 +2615,8 @@
         "text_vi": "Đổ nước cốt dừa vào và đun sôi nhẹ."
       },
       {
-        "text": "Add the eggplant and bamboo shoots and cook until tender.",
-        "text_vi": "Cho cà tím và măng vào nấu đến khi mềm."
+        "text": "Add the Thai eggplant and bamboo shoots and cook until tender.",
+        "text_vi": "Cho cà tím Thái và măng vào nấu đến khi mềm."
       },
       {
         "text": "Season with fish sauce and palm sugar.",
@@ -2626,7 +2631,7 @@
       "Green curry paste",
       "Coconut milk",
       "Chicken",
-      "Eggplant",
+      "Thai eggplant",
       "Bamboo shoots",
       "Fish sauce",
       "Palm sugar",
@@ -2655,8 +2660,8 @@
         "text_vi": "Đổ nước cốt dừa vào hầm đến khi bò mềm."
       },
       {
-        "text": "Add pumpkin, onion and peanuts.",
-        "text_vi": "Cho bí đỏ, hành tây và đậu phộng vào."
+        "text": "Add potato, onion and peanuts.",
+        "text_vi": "Cho khoai tây, hành tây và đậu phộng vào."
       },
       {
         "text": "Season with tamarind, palm sugar and fish sauce.",
@@ -2671,7 +2676,7 @@
       "Red curry paste",
       "Coconut milk",
       "Beef",
-      "Pumpkin",
+      "Potato",
       "Onion",
       "Peanuts",
       "Tamarind",
@@ -2825,8 +2830,8 @@
         "text_vi": "Cho đường thốt nốt, nước mắm và nước cốt chanh vào trộn."
       },
       {
-        "text": "Add carrot and cucumber cut into thin strips.",
-        "text_vi": "Cho cà rốt và dưa leo thái sợi mỏng vào."
+        "text": "Add green papaya and carrot cut into thin strips.",
+        "text_vi": "Cho đu đủ xanh và cà rốt thái sợi mỏng vào."
       },
       {
         "text": "Pound lightly so the vegetables absorb the dressing.",
@@ -2842,7 +2847,7 @@
       }
     ],
     "ingredients": [
-      "Cucumber",
+      "Green papaya",
       "Carrot",
       "Tomato",
       "Lime",
@@ -2924,8 +2929,8 @@
         "text_vi": "Bắc chảo ra khỏi lửa, thêm nước cốt chanh và nước mắm."
       },
       {
-        "text": "Add chilli, shallot and scallion and toss.",
-        "text_vi": "Cho ớt, hành tím và hành lá vào trộn."
+        "text": "Add chilli, shallot, scallion and mint and toss.",
+        "text_vi": "Cho ớt, hành tím, hành lá và bạc hà vào trộn."
       },
       {
         "text": "Fold in the toasted rice powder.",
@@ -2945,7 +2950,8 @@
       "Scallion",
       "Cilantro",
       "Sticky rice",
-      "Sugar"
+      "Sugar",
+      "Mint"
     ],
     "image": ""
   },
@@ -3321,8 +3327,8 @@
     "short_detail_vi": "Canh tương đậu với đậu hũ, bắp cải và ớt.",
     "steps": [
       {
-        "text": "Dissolve miso in warm water.",
-        "text_vi": "Hòa tương miso vào nước ấm."
+        "text": "Dissolve doenjang in warm water.",
+        "text_vi": "Hòa tương đậu doenjang vào nước ấm."
       },
       {
         "text": "Bring the broth to a simmer with garlic and chilli.",
@@ -3346,7 +3352,7 @@
       }
     ],
     "ingredients": [
-      "Miso",
+      "Doenjang",
       "Tofu",
       "Cabbage",
       "Onion",

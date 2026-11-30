@@ -26,7 +26,7 @@ test('catalog keeps Vietnamese text and file order', () => {
     assert.strictEqual(catalog.ingredients[0].name_vi, 'Thịt bò')
     assert.strictEqual(catalog.ingredients[37].name, 'Rice flour')
     assert.strictEqual(catalog.ingredients[38].name, 'Pork ribs')
-    assert.strictEqual(catalog.ingredients[catalog.ingredients.length - 1].name, 'Curry powder')
+    assert.strictEqual(catalog.ingredients[catalog.ingredients.length - 1].name, 'Mint')
     assert.strictEqual(catalog.dishes[0].name, 'Beef noodle soup')
     assert.strictEqual(catalog.dishes[0].steps[0].text_vi, 'Nướng hành tây và gừng trên lửa đến khi vỏ cháy xém.')
     assert.strictEqual(catalog.dishes[12].name, 'Sizzling rice pancake')

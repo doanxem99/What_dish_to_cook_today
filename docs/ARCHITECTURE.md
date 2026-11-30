@@ -199,7 +199,7 @@ replies finish), `POST /api/admin/ai/users/:id` sets a user's `ai_disabled` and 
 `dish-amounts.json`, `images.json` and `nutrition.json`, merges servings and grams into each dish
 and exposes `loadCatalog()`. The admin reset calls `loadCatalog()`; `validateCatalog()`
 (`validate.js`) exists but is not wired into it, as `docs/KNOWN_ISSUES.md` notes. The API,
-`db_control` and the Windows console still produce the same 95 ingredients and 90 dishes. In the
+`db_control` and the Windows console still produce the same 101 ingredients and 90 dishes. In the
 container the folder is `/catalog`.
 
 ## Authentication

@@ -251,7 +251,7 @@ flutter build web
 
 The site needs users, roles and seeded content. `server/config/database/connection.js` defines
 the collections; `docs/DATA_MODEL.md` explains the fields. `catalog/*.json` is the canonical
-catalog: the admin reset, `db_control init` and the Windows console all produce the same 95
+catalog: the admin reset, `db_control init` and the Windows console all produce the same 101
 ingredients and 90 dishes with nutrition, amounts and images.
 
 The admin reset writes a backup first, then rebuilds the six catalog collections and recreates
