@@ -18,6 +18,29 @@ test('guard refuses a production run', () => {
     assert.ok(result.reasons.some(reason => /production/i.test(reason)));
 });
 
+test('the documented dev escape allows a production-shaped local stack', () => {
+    const result = activity.checkAllowance({
+        env: { ...SAFE_ENV, NODE_ENV: 'production', MONGODB_URI: 'mongodb://mongo:27017/what_dish_to_cook_today', DEMO_ACTIVITY_ESCAPE: 'yes' },
+        argv: ['--confirm']
+    });
+    assert.deepStrictEqual(result, { ok: true, reasons: [] });
+});
+
+test('the escape does not bypass the two explicit switches', () => {
+    const noConfirm = activity.checkAllowance({
+        env: { ...SAFE_ENV, DEMO_ACTIVITY_ESCAPE: 'yes' },
+        argv: []
+    });
+    assert.strictEqual(noConfirm.ok, false);
+    assert.ok(noConfirm.reasons.some(reason => /--confirm/.test(reason)));
+
+    const noFlag = activity.checkAllowance({
+        env: { ...SAFE_ENV, DEMO_ACTIVITY: '', DEMO_ACTIVITY_ESCAPE: 'yes' },
+        argv: ['--confirm']
+    });
+    assert.ok(noFlag.reasons.some(reason => /DEMO_ACTIVITY=yes/.test(reason)));
+});
+
 test('guard refuses without DEMO_ACTIVITY=yes', () => {
     const missing = activity.checkAllowance({ env: { ...SAFE_ENV, DEMO_ACTIVITY: '' }, argv: ['--confirm'] });
     const notYes = activity.checkAllowance({ env: { ...SAFE_ENV, DEMO_ACTIVITY: '1' }, argv: ['--confirm'] });

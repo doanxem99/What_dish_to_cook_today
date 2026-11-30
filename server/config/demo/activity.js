@@ -21,14 +21,18 @@ const databaseNameOf = function(uri) {
 //Every refusal is collected, so the operator sees each unmet gate at once.
 const checkAllowance = function({ env = process.env, argv = [] } = {}) {
     const reasons = [];
-    if (String(env.NODE_ENV || '').trim().toLowerCase() === 'production') {
+    //A local Compose stack is production-shaped and keeps the stock database name.
+    //The escape must still pass the two explicit switches below, so a stray run
+    //cannot happen by accident; it is documented as dev-only.
+    const escaped = String(env.DEMO_ACTIVITY_ESCAPE || '').trim().toLowerCase() === 'yes';
+    if (!escaped && String(env.NODE_ENV || '').trim().toLowerCase() === 'production') {
         reasons.push('NODE_ENV is production; demo activity never runs there');
     }
 
     const databaseName = databaseNameOf(env.MONGODB_URI);
     if (!databaseName) {
         reasons.push('MONGODB_URI is not set or has no database name; point it at a demo or test database');
-    } else if (!/demo|test/i.test(databaseName)) {
+    } else if (!escaped && !/demo|test/i.test(databaseName)) {
         reasons.push(`database "${databaseName}" is not a demo or test database; its name must contain demo or test`);
     }
 

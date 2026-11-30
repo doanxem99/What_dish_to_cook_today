@@ -290,6 +290,17 @@ DEMO_ACTIVITY=yes node --env-file-if-exists=.env scripts/seed-demo-activity.mjs 
   --confirm --clean
 ```
 
+A local Compose stack is production-shaped (`NODE_ENV=production`, stock database name). The guard
+refuses it by design; for the local demo only, add `DEMO_ACTIVITY_ESCAPE=yes`. The two explicit
+switches (`DEMO_ACTIVITY=yes` and `--confirm`) still apply, and the flag is never used in a real
+deployment:
+
+```bash
+docker compose exec -T -e NODE_ENV=development -e DEMO_ACTIVITY=yes \
+  -e DEMO_ACTIVITY_ESCAPE=yes server \
+  node scripts/seed-demo-activity.mjs --confirm --base-url http://localhost:3000
+```
+
 `--clean` removes only the five `demo_` accounts, their votes and their comments. It recounts each
 affected post's `points` and `comments`, then recomputes `best_post_id` for every affected dish.
 
