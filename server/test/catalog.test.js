@@ -14,10 +14,10 @@ const mutate = function(change)
     return validateCatalog(catalog)
 }
 
-test('catalog holds 38 ingredients and 13 dishes', () => {
+test('catalog holds at least 60 ingredients and 13 dishes', () => {
     const catalog = loadCatalog()
-    assert.strictEqual(catalog.ingredients.length, 38)
-    assert.strictEqual(catalog.dishes.length, 13)
+    assert.ok(catalog.ingredients.length >= 60, `only ${catalog.ingredients.length} ingredients`)
+    assert.ok(catalog.dishes.length >= 13, `only ${catalog.dishes.length} dishes`)
 })
 
 test('catalog keeps Vietnamese text and file order', () => {
@@ -25,6 +25,8 @@ test('catalog keeps Vietnamese text and file order', () => {
     assert.strictEqual(catalog.ingredients[0].name, 'Beef')
     assert.strictEqual(catalog.ingredients[0].name_vi, 'Thịt bò')
     assert.strictEqual(catalog.ingredients[37].name, 'Rice flour')
+    assert.strictEqual(catalog.ingredients[38].name, 'Pork ribs')
+    assert.strictEqual(catalog.ingredients[catalog.ingredients.length - 1].name, 'Oyster sauce')
     assert.strictEqual(catalog.dishes[0].name, 'Beef noodle soup')
     assert.strictEqual(catalog.dishes[0].steps[0].text_vi, 'Nướng hành tây và gừng trên lửa đến khi vỏ cháy xém.')
     assert.strictEqual(catalog.dishes[12].name, 'Sizzling rice pancake')
@@ -119,11 +121,11 @@ test('validateCatalog reports a missing image file', () => {
     assert.ok(problems.some(row => /image file is missing: public\/pictures\/dishes\/no-such-file\.jpg/i.test(row)))
 })
 
-test('validateCatalog reports a wrong count', () => {
+test('validateCatalog reports a count below the floor', () => {
     const problems = mutate(catalog => {
-        catalog.ingredients.pop()
+        catalog.ingredients.splice(59)
     })
-    assert.ok(problems.some(row => /ingredient count is 37, expected 38/i.test(row)))
+    assert.ok(problems.some(row => /ingredient count is 59, expected at least 60/i.test(row)))
 })
 
 test('validateCatalog reports nutrition copies that diverge', () => {

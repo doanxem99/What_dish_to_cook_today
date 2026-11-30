@@ -243,8 +243,9 @@ test('restore ignores user, audit_log and admin_job even when present', async ()
     assert.strictEqual((await collections.AdminJob.findById(job._id)).status, 'done');
 });
 
-test('reset leaves accounts and admin rows untouched and repopulates 38/13', async () => {
+test('reset leaves accounts and admin rows untouched and repopulates the catalog', async () => {
     const { role, user } = await seedAccount();
+    const catalog = require('../config/catalog').loadCatalog();
     await collections.AuditLog.create({ action: 'catalog.reset', created_at: CREATED });
     await collections.AdminJob.create({ type: 'reset', status: 'queued', created_at: CREATED });
     await collections.Setting.create({ key: 'maintenance', enabled: false, updated_at: CREATED });
@@ -254,10 +255,10 @@ test('reset leaves accounts and admin rows untouched and repopulates 38/13', asy
     const detail = await catalogReset.resetCatalog({ id: user._id, name: 'boss' });
 
     assert.match(detail, /backup-\d{8}-\d{6}/);
-    assert.strictEqual(await collections.Ingredient.countDocuments({}), 38);
-    assert.strictEqual(await collections.IngredientPost.countDocuments({}), 38);
-    assert.strictEqual(await collections.Dish.countDocuments({}), 13);
-    assert.strictEqual(await collections.DishPost.countDocuments({}), 13);
+    assert.strictEqual(await collections.Ingredient.countDocuments({}), catalog.ingredients.length);
+    assert.strictEqual(await collections.IngredientPost.countDocuments({}), catalog.ingredients.length);
+    assert.strictEqual(await collections.Dish.countDocuments({}), catalog.dishes.length);
+    assert.strictEqual(await collections.DishPost.countDocuments({}), catalog.dishes.length);
     assert.strictEqual(await collections.Vote.countDocuments({}), 0);
     assert.strictEqual(await collections.Comment.countDocuments({}), 0);
     assert.strictEqual((await collections.Ingredient.find({ name: 'Stale row' })).length, 0);

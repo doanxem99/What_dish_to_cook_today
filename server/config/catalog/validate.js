@@ -3,8 +3,8 @@ const path = require('path')
 
 const serverRoot = path.join(__dirname, '..', '..')
 const NUTRIENTS = ['calories', 'protein', 'fat', 'carbs', 'fiber', 'sodium']
-const EXPECTED_INGREDIENTS = 38
-const EXPECTED_DISHES = 13
+const MIN_INGREDIENTS = 60
+const MIN_DISHES = 13
 
 const duplicateNames = function(rows)
 {
@@ -37,11 +37,11 @@ const validateCatalog = function(catalog)
     const dishes = catalog.dishes || []
     const known = new Set(ingredients.map(row => row.name))
 
-    if (ingredients.length !== EXPECTED_INGREDIENTS) {
-        problems.push(`ingredient count is ${ingredients.length}, expected ${EXPECTED_INGREDIENTS}`)
+    if (ingredients.length < MIN_INGREDIENTS) {
+        problems.push(`ingredient count is ${ingredients.length}, expected at least ${MIN_INGREDIENTS}`)
     }
-    if (dishes.length !== EXPECTED_DISHES) {
-        problems.push(`dish count is ${dishes.length}, expected ${EXPECTED_DISHES}`)
+    if (dishes.length < MIN_DISHES) {
+        problems.push(`dish count is ${dishes.length}, expected at least ${MIN_DISHES}`)
     }
     for (const name of duplicateNames(ingredients)) {
         problems.push(`duplicate ingredient name: ${name}`)

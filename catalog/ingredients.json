@@ -720,5 +720,499 @@
       }
     },
     "image": ""
+  },
+  {
+    "name": "Pork ribs",
+    "name_vi": "Sườn heo",
+    "type": "Food",
+    "short_detail": "Bone-in ribs for grilling, braising and soup.",
+    "short_detail_vi": "Sườn còn xương để nướng, kho và nấu canh.",
+    "nutrition": {
+      "description": "Pork, fresh, spareribs, separable lean and fat, raw",
+      "per_100g": {
+        "calories": 277,
+        "protein": 15.5,
+        "fat": 23.4,
+        "carbs": 0,
+        "fiber": 0,
+        "sodium": 81
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Ground pork",
+    "name_vi": "Thịt heo xay",
+    "type": "Food",
+    "short_detail": "Minced pork for fillings, meatballs and stir-fries.",
+    "short_detail_vi": "Thịt heo băm cho nhân, thịt viên và món xào.",
+    "nutrition": {
+      "description": "Pork, ground, raw",
+      "per_100g": {
+        "calories": 228,
+        "protein": 17.8,
+        "fat": 17.5,
+        "carbs": 0,
+        "fiber": 0,
+        "sodium": 54
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Duck",
+    "name_vi": "Thịt vịt",
+    "type": "Food",
+    "short_detail": "Waterfowl meat used in roasted and braised dishes.",
+    "short_detail_vi": "Thịt gia cầm nước dùng cho món quay và kho.",
+    "nutrition": {
+      "description": "Duck, domesticated, meat only, raw",
+      "per_100g": {
+        "calories": 135,
+        "protein": 18.3,
+        "fat": 6,
+        "carbs": 0.9,
+        "fiber": 0,
+        "sodium": 74
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Squid",
+    "name_vi": "Mực",
+    "type": "Food",
+    "short_detail": "Sea mollusc for grilling, stir-fries and soups.",
+    "short_detail_vi": "Mực biển để nướng, xào và nấu canh.",
+    "nutrition": {
+      "description": "Mollusks, squid, mixed species, raw",
+      "per_100g": {
+        "calories": 92,
+        "protein": 15.6,
+        "fat": 1.4,
+        "carbs": 3.1,
+        "fiber": 0,
+        "sodium": 44
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Crab",
+    "name_vi": "Cua",
+    "type": "Food",
+    "short_detail": "Shellfish cooked in soups and tamarind hotpot.",
+    "short_detail_vi": "Hải sản có mai nấu canh và lẩu me.",
+    "nutrition": {
+      "description": "Crustaceans, crab, blue, raw",
+      "per_100g": {
+        "calories": 87,
+        "protein": 18.1,
+        "fat": 1.1,
+        "carbs": 0,
+        "fiber": 0,
+        "sodium": 293
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Clams",
+    "name_vi": "Nghêu",
+    "type": "Food",
+    "short_detail": "Bivalve for steamed, grilled and sour-soup dishes.",
+    "short_detail_vi": "Hai mảnh vỏ để hấp, nướng và nấu canh chua.",
+    "nutrition": {
+      "description": "Mollusks, clam, mixed species, raw",
+      "per_100g": {
+        "calories": 86,
+        "protein": 14.7,
+        "fat": 1,
+        "carbs": 3.6,
+        "fiber": 0,
+        "sodium": 601
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Tofu",
+    "name_vi": "Đậu hũ",
+    "type": "Food",
+    "short_detail": "Soybean curd used in fried and braised dishes.",
+    "short_detail_vi": "Đậu nành kết lại dùng chiên và kho.",
+    "nutrition": {
+      "description": "Tofu, raw, firm, prepared with calcium sulfate",
+      "per_100g": {
+        "calories": 144,
+        "protein": 17.3,
+        "fat": 8.7,
+        "carbs": 2.8,
+        "fiber": 2.3,
+        "sodium": 14
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Eggplant",
+    "name_vi": "Cà tím",
+    "type": "Food",
+    "short_detail": "Purple vegetable for grilling and clay-pot dishes.",
+    "short_detail_vi": "Quả tím để nướng và kho tộ.",
+    "nutrition": {
+      "description": "Eggplant, raw",
+      "per_100g": {
+        "calories": 25,
+        "protein": 1,
+        "fat": 0.2,
+        "carbs": 5.9,
+        "fiber": 3,
+        "sodium": 2
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Bitter melon",
+    "name_vi": "Khổ qua",
+    "type": "Food",
+    "short_detail": "Bitter gourd stuffed with pork and steamed.",
+    "short_detail_vi": "Quả đắng nhồi thịt heo rồi hấp.",
+    "nutrition": {
+      "description": "Balsam-pear (bitter gourd), pods, raw",
+      "per_100g": {
+        "calories": 17,
+        "protein": 1,
+        "fat": 0.2,
+        "carbs": 3.7,
+        "fiber": 2.8,
+        "sodium": 5
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Bottle gourd",
+    "name_vi": "Bầu",
+    "type": "Food",
+    "short_detail": "Mild gourd for soups with shrimp or pork.",
+    "short_detail_vi": "Quả nhạt nấu canh với tôm hoặc thịt heo.",
+    "nutrition": {
+      "description": "Gourd, white-flowered (calabash), raw",
+      "per_100g": {
+        "calories": 14,
+        "protein": 0.6,
+        "fat": 0,
+        "carbs": 3.4,
+        "fiber": 0.5,
+        "sodium": 2
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Pumpkin",
+    "name_vi": "Bí đỏ",
+    "type": "Food",
+    "short_detail": "Sweet orange squash for soups and sweet dishes.",
+    "short_detail_vi": "Bí ngọt màu cam cho canh và món ngọt.",
+    "nutrition": {
+      "description": "Pumpkin, raw",
+      "per_100g": {
+        "calories": 26,
+        "protein": 1,
+        "fat": 0.1,
+        "carbs": 6.5,
+        "fiber": 0.5,
+        "sodium": 1
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Cabbage",
+    "name_vi": "Bắp cải",
+    "type": "Food",
+    "short_detail": "Leafy head used in salads, rolls and stir-fries.",
+    "short_detail_vi": "Bắp lá dùng cho gỏi, cuốn và xào.",
+    "nutrition": {
+      "description": "Cabbage, raw",
+      "per_100g": {
+        "calories": 25,
+        "protein": 1.3,
+        "fat": 0.1,
+        "carbs": 5.8,
+        "fiber": 2.5,
+        "sodium": 18
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Banana blossom",
+    "name_vi": "Bắp chuối",
+    "type": "Food",
+    "short_detail": "Banana flower eaten raw in salads or cooked in soup.",
+    "short_detail_vi": "Hoa chuối ăn sống trong gỏi hoặc nấu canh.",
+    "nutrition": {
+      "description": "Nature's Charm canned banana blossom in brine",
+      "per_100g": {
+        "calories": 22,
+        "protein": 1.5,
+        "fat": 0.5,
+        "carbs": 3.8,
+        "fiber": 3.3,
+        "sodium": 320
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Lotus root",
+    "name_vi": "Ngó sen",
+    "type": "Food",
+    "short_detail": "Crunchy root stem for salads and soup.",
+    "short_detail_vi": "Thân rễ giòn cho gỏi và canh.",
+    "nutrition": {
+      "description": "Lotus root, raw",
+      "per_100g": {
+        "calories": 74,
+        "protein": 2.6,
+        "fat": 0.1,
+        "carbs": 17.2,
+        "fiber": 4.9,
+        "sodium": 40
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Bamboo shoots",
+    "name_vi": "Măng",
+    "type": "Food",
+    "short_detail": "Young bamboo shoots boiled before stir-frying or soup.",
+    "short_detail_vi": "Măng non luộc trước khi xào hoặc nấu canh.",
+    "nutrition": {
+      "description": "Bamboo shoots, raw",
+      "per_100g": {
+        "calories": 27,
+        "protein": 2.6,
+        "fat": 0.3,
+        "carbs": 5.2,
+        "fiber": 2.2,
+        "sodium": 4
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Wood ear mushroom",
+    "name_vi": "Mộc nhĩ",
+    "type": "Food",
+    "short_detail": "Dried fungus rehydrated for stir-fries and fillings.",
+    "short_detail_vi": "Nấm khô ngâm nở cho món xào và nhân.",
+    "nutrition": {
+      "description": "Fungi, Cloud ears, dried",
+      "per_100g": {
+        "calories": 284,
+        "protein": 9.3,
+        "fat": 0.7,
+        "carbs": 73,
+        "fiber": 70.1,
+        "sodium": 35
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Straw mushroom",
+    "name_vi": "Nấm rơm",
+    "type": "Food",
+    "short_detail": "Small mushroom for soups, stir-fries and clay-pot dishes.",
+    "short_detail_vi": "Nấm nhỏ cho canh, xào và món kho tộ.",
+    "nutrition": {
+      "description": "Mushrooms, straw, canned, drained solids",
+      "per_100g": {
+        "calories": 32,
+        "protein": 3.8,
+        "fat": 0.7,
+        "carbs": 4.6,
+        "fiber": 2.5,
+        "sodium": 384
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Glass noodle",
+    "name_vi": "Miến",
+    "type": "Food",
+    "short_detail": "Dried mung-bean threads used in soups and rolls.",
+    "short_detail_vi": "Sợi miến khô từ đậu xanh cho canh và món cuốn.",
+    "nutrition": {
+      "description": "Noodles, chinese, cellophane or long rice (mung beans), dehydrated",
+      "per_100g": {
+        "calories": 351,
+        "protein": 0.2,
+        "fat": 0.1,
+        "carbs": 86.1,
+        "fiber": 0.5,
+        "sodium": 10
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Sticky rice",
+    "name_vi": "Gạo nếp",
+    "type": "Food",
+    "short_detail": "Glutinous rice for sweet dishes and stuffed cakes.",
+    "short_detail_vi": "Gạo dẻo cho món ngọt và bánh có nhân.",
+    "nutrition": {
+      "description": "Rice, white, glutinous, unenriched, uncooked",
+      "per_100g": {
+        "calories": 370,
+        "protein": 6.8,
+        "fat": 0.6,
+        "carbs": 81.7,
+        "fiber": 2.8,
+        "sodium": 7
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Glutinous rice flour",
+    "name_vi": "Bột nếp",
+    "type": "Food",
+    "short_detail": "Flour from sticky rice for cakes and dumplings.",
+    "short_detail_vi": "Bột từ gạo nếp cho bánh và món viên.",
+    "nutrition": {
+      "description": "Flour, rice, glutinous",
+      "per_100g": {
+        "calories": 358,
+        "protein": 6.7,
+        "fat": 1.2,
+        "carbs": 80.1,
+        "fiber": 0,
+        "sodium": 6
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Sesame seeds",
+    "name_vi": "Mè",
+    "type": "Spice",
+    "short_detail": "Small seeds toasted for aroma and garnish.",
+    "short_detail_vi": "Hạt nhỏ rang thơm để rắc.",
+    "nutrition": {
+      "description": "Seeds, sesame seeds, whole, dried",
+      "per_100g": {
+        "calories": 573,
+        "protein": 17.7,
+        "fat": 49.7,
+        "carbs": 23.5,
+        "fiber": 11.8,
+        "sodium": 11
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Peanuts",
+    "name_vi": "Đậu phộng",
+    "type": "Food",
+    "short_detail": "Roasted nuts used in salads and sweet soup.",
+    "short_detail_vi": "Hạt rang dùng trong gỏi và chè.",
+    "nutrition": {
+      "description": "Peanuts, all types, raw",
+      "per_100g": {
+        "calories": 567,
+        "protein": 25.8,
+        "fat": 49.2,
+        "carbs": 16.1,
+        "fiber": 8.5,
+        "sodium": 18
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Shallot",
+    "name_vi": "Hành tím",
+    "type": "Spice",
+    "short_detail": "Small onion used raw in salads and fried as topping.",
+    "short_detail_vi": "Hành nhỏ ăn sống trong gỏi và phi để rắc.",
+    "nutrition": {
+      "description": "Shallots, raw",
+      "per_100g": {
+        "calories": 72,
+        "protein": 2.5,
+        "fat": 0.1,
+        "carbs": 16.8,
+        "fiber": 3.2,
+        "sodium": 12
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Chili",
+    "name_vi": "Ớt",
+    "type": "Spice",
+    "short_detail": "Hot pepper for heat and dipping sauce.",
+    "short_detail_vi": "Quả cay để tạo vị nóng và nước chấm.",
+    "nutrition": {
+      "description": "Peppers, hot chili, red, raw",
+      "per_100g": {
+        "calories": 40,
+        "protein": 1.9,
+        "fat": 0.4,
+        "carbs": 8.8,
+        "fiber": 1.5,
+        "sodium": 9
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Lime",
+    "name_vi": "Chanh",
+    "type": "Fruit",
+    "short_detail": "Sour citrus for juice, dipping sauce and marinades.",
+    "short_detail_vi": "Trái chua để vắt nước, pha nước chấm và ướp.",
+    "nutrition": {
+      "description": "Limes, raw",
+      "per_100g": {
+        "calories": 30,
+        "protein": 0.7,
+        "fat": 0.2,
+        "carbs": 10.5,
+        "fiber": 2.8,
+        "sodium": 2
+      }
+    },
+    "image": ""
+  },
+  {
+    "name": "Oyster sauce",
+    "name_vi": "Dầu hào",
+    "type": "Spice",
+    "short_detail": "Salty-sweet sauce for stir-fries and braises.",
+    "short_detail_vi": "Nước sốt mặn ngọt cho món xào và kho.",
+    "nutrition": {
+      "description": "Sauce, oyster, ready-to-serve",
+      "per_100g": {
+        "calories": 51,
+        "protein": 1.4,
+        "fat": 0.3,
+        "carbs": 10.9,
+        "fiber": 0.3,
+        "sodium": 2733
+      }
+    },
+    "image": ""
   }
 ]
