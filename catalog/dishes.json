@@ -479,5 +479,1600 @@
       "Scallion"
     ],
     "image": "public/pictures/dishes/banh-xeo.jpg"
+  },
+  {
+    "name": "Hue beef noodle soup",
+    "name_vi": "Bún bò Huế",
+    "short_detail": "Spicy beef and pork noodle soup from Hue, scented with lemongrass and chilli.",
+    "short_detail_vi": "Bún bò Huế cay nồng, thơm sả và ớt, ăn cùng bún sợi to.",
+    "steps": [
+      {
+        "text": "Simmer beef and pork ribs with lemongrass, ginger and onion for two hours.",
+        "text_vi": "Hầm thịt bò và sườn heo với sả, gừng và hành tây trong hai giờ."
+      },
+      {
+        "text": "Skim the foam and season the broth with fish sauce, sugar and salt.",
+        "text_vi": "Vớt bọt và nêm nước dùng với nước mắm, đường và muối."
+      },
+      {
+        "text": "Pound chilli with garlic and fry it in oil for the chilli oil.",
+        "text_vi": "Giã ớt với tỏi rồi phi trong dầu để làm dầu ớt."
+      },
+      {
+        "text": "Cook the rice vermicelli and divide it into bowls.",
+        "text_vi": "Luộc bún và chia vào các bát."
+      },
+      {
+        "text": "Ladle the hot broth over the noodles and add sliced beef and ribs.",
+        "text_vi": "Chan nước dùng nóng lên bún rồi xếp thịt bò và sườn."
+      },
+      {
+        "text": "Finish with scallion, chilli oil and a squeeze of lime.",
+        "text_vi": "Rắc hành lá, dầu ớt và vắt thêm chanh."
+      }
+    ],
+    "ingredients": [
+      "Beef",
+      "Pork ribs",
+      "Rice vermicelli",
+      "Lemongrass",
+      "Ginger",
+      "Onion",
+      "Garlic",
+      "Fish sauce",
+      "Sugar",
+      "Salt",
+      "Chili",
+      "Scallion"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Hoi An braised pork noodles",
+    "name_vi": "Cao lầu",
+    "short_detail": "Hoi An rice noodles with soy-braised pork, herbs and crisp bean sprouts.",
+    "short_detail_vi": "Cao lầu Hội An với thịt heo kho nước tương, rau thơm và giá đỗ.",
+    "steps": [
+      {
+        "text": "Cut pork into thick slices and marinate with soy sauce, garlic and sugar.",
+        "text_vi": "Thái thịt heo miếng dày và ướp với nước tương, tỏi và đường."
+      },
+      {
+        "text": "Braise the pork with star anise and water until tender and glossy.",
+        "text_vi": "Kho thịt với hoa hồi và nước đến khi mềm và bóng."
+      },
+      {
+        "text": "Cook the rice noodles and drain them.",
+        "text_vi": "Luộc bánh phở và để ráo."
+      },
+      {
+        "text": "Warm oil and toss the bean sprouts for a few seconds.",
+        "text_vi": "Đun dầu và đảo giá đỗ vài giây."
+      },
+      {
+        "text": "Layer noodles, pork, sprouts and cilantro in bowls.",
+        "text_vi": "Xếp bún, thịt, giá đỗ và rau mùi vào bát."
+      },
+      {
+        "text": "Spoon the braising sauce over and serve.",
+        "text_vi": "Rưới nước kho lên trên và dọn."
+      }
+    ],
+    "ingredients": [
+      "Pork",
+      "Rice noodle",
+      "Soy sauce",
+      "Garlic",
+      "Star anise",
+      "Sugar",
+      "Bean sprouts",
+      "Cilantro",
+      "Scallion",
+      "Cooking oil",
+      "Salt"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Quang noodles",
+    "name_vi": "Mì Quảng",
+    "short_detail": "Turmeric rice noodles with shrimp, pork, peanuts and a little broth.",
+    "short_detail_vi": "Mì Quảng vàng nghệ với tôm, thịt heo, đậu phộng và chút nước dùng.",
+    "steps": [
+      {
+        "text": "Marinate shrimp and pork with fish sauce, garlic and shallot.",
+        "text_vi": "Ướp tôm và thịt heo với nước mắm, tỏi và hành tím."
+      },
+      {
+        "text": "Fry the topping until the pork browns and the shrimp curls.",
+        "text_vi": "Xào nhân đến khi thịt vàng và tôm chín cong."
+      },
+      {
+        "text": "Add turmeric to the pan and stir to coat.",
+        "text_vi": "Cho nghệ vào chảo và đảo đều."
+      },
+      {
+        "text": "Cook the rice noodles and put them in bowls.",
+        "text_vi": "Luộc bánh phở và cho vào bát."
+      },
+      {
+        "text": "Spoon the topping over, add a little hot water and scatter peanuts and scallion.",
+        "text_vi": "Cho nhân lên, thêm chút nước nóng rồi rắc đậu phộng và hành lá."
+      }
+    ],
+    "ingredients": [
+      "Rice noodle",
+      "Turmeric",
+      "Shrimp",
+      "Pork",
+      "Fish sauce",
+      "Garlic",
+      "Shallot",
+      "Peanuts",
+      "Scallion",
+      "Cooking oil"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Crab noodle soup",
+    "name_vi": "Bún riêu cua",
+    "short_detail": "Tomato and crab noodle soup with a light sour broth.",
+    "short_detail_vi": "Bún riêu cua nấu cà chua, nước dùng chua nhẹ.",
+    "steps": [
+      {
+        "text": "Pound the crab meat with shallot and a little salt.",
+        "text_vi": "Giã thịt cua với hành tím và chút muối."
+      },
+      {
+        "text": "Fry tomato with garlic until it softens and releases juice.",
+        "text_vi": "Xào cà chua với tỏi đến khi mềm và ra nước."
+      },
+      {
+        "text": "Add water, the crab mixture and fish sauce and bring to a simmer.",
+        "text_vi": "Thêm nước, hỗn hợp cua và nước mắm rồi đun sôi nhẹ."
+      },
+      {
+        "text": "Skim the surface and add tofu cubes.",
+        "text_vi": "Vớt bọt và cho đậu hũ vào."
+      },
+      {
+        "text": "Cook the rice vermicelli and ladle the soup over it.",
+        "text_vi": "Luộc bún và chan canh lên."
+      },
+      {
+        "text": "Top with scallion and serve with lime.",
+        "text_vi": "Rắc hành lá và dọn kèm chanh."
+      }
+    ],
+    "ingredients": [
+      "Crab",
+      "Tomato",
+      "Rice vermicelli",
+      "Fish sauce",
+      "Shallot",
+      "Garlic",
+      "Cooking oil",
+      "Salt",
+      "Scallion",
+      "Tofu",
+      "Lime"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Phnom Penh noodles",
+    "name_vi": "Hủ tiếu Nam Vang",
+    "short_detail": "Clear pork and shrimp noodle soup with egg and fried garlic.",
+    "short_detail_vi": "Hủ tiếu Nam Vang với thịt heo, tôm, trứng và tỏi phi.",
+    "steps": [
+      {
+        "text": "Simmer pork with garlic and salt for forty minutes, then slice it.",
+        "text_vi": "Hầm thịt heo với tỏi và muối bốn mươi phút rồi thái lát."
+      },
+      {
+        "text": "Cook the shrimp in the same broth until pink.",
+        "text_vi": "Luộc tôm trong nước dùng đó đến khi chín hồng."
+      },
+      {
+        "text": "Season the broth with soy sauce and sugar.",
+        "text_vi": "Nêm nước dùng với nước tương và đường."
+      },
+      {
+        "text": "Fry sliced garlic in oil until golden and set it aside.",
+        "text_vi": "Phi tỏi lát trong dầu đến khi vàng rồi để riêng."
+      },
+      {
+        "text": "Cook the rice noodles and arrange pork, shrimp, egg and scallion over them.",
+        "text_vi": "Luộc bánh phở và xếp thịt, tôm, trứng và hành lá lên."
+      },
+      {
+        "text": "Pour the hot broth on top and add cilantro and fried garlic.",
+        "text_vi": "Chan nước dùng nóng lên rồi thêm rau mùi và tỏi phi."
+      }
+    ],
+    "ingredients": [
+      "Rice noodle",
+      "Pork",
+      "Shrimp",
+      "Egg",
+      "Garlic",
+      "Soy sauce",
+      "Sugar",
+      "Salt",
+      "Scallion",
+      "Cilantro",
+      "Cooking oil"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Turmeric fish with noodles",
+    "name_vi": "Chả cá Lã Vọng",
+    "short_detail": "Hanoi turmeric fish fried at the table with vermicelli and peanuts.",
+    "short_detail_vi": "Chả cá Lã Vọng chiên nghệ, ăn cùng bún, đậu phộng và rau mùi.",
+    "steps": [
+      {
+        "text": "Cut fish into thick pieces and marinate with turmeric, fish sauce, garlic and sugar.",
+        "text_vi": "Thái cá miếng dày và ướp với nghệ, nước mắm, tỏi và đường."
+      },
+      {
+        "text": "Rest the fish for thirty minutes.",
+        "text_vi": "Để cá nghỉ ba mươi phút."
+      },
+      {
+        "text": "Fry the fish in hot oil until the edges crisp.",
+        "text_vi": "Chiên cá trong dầu nóng đến khi mép giòn."
+      },
+      {
+        "text": "Warm the rice vermicelli and chop the cilantro.",
+        "text_vi": "Hâm bún và thái rau mùi."
+      },
+      {
+        "text": "Serve the fish with noodles, peanuts, cilantro and a lime dip.",
+        "text_vi": "Dọn cá với bún, đậu phộng, rau mùi và nước chấm chanh."
+      }
+    ],
+    "ingredients": [
+      "Fish",
+      "Turmeric",
+      "Fish sauce",
+      "Garlic",
+      "Rice vermicelli",
+      "Peanuts",
+      "Cilantro",
+      "Cooking oil",
+      "Sugar",
+      "Lime"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Steamed rice rolls",
+    "name_vi": "Bánh cuốn",
+    "short_detail": "Thin steamed rice sheets filled with pork and wood ear mushroom.",
+    "short_detail_vi": "Bánh cuốn mỏng hấp chín, nhân thịt heo và mộc nhĩ.",
+    "steps": [
+      {
+        "text": "Soak the wood ear mushroom, then chop it with shallot.",
+        "text_vi": "Ngâm mộc nhĩ rồi băm cùng hành tím."
+      },
+      {
+        "text": "Fry ground pork with the mushroom, fish sauce and pepper.",
+        "text_vi": "Xào thịt heo xay với mộc nhĩ, nước mắm và tiêu."
+      },
+      {
+        "text": "Mix rice flour with water and a pinch of salt into a thin batter.",
+        "text_vi": "Trộn bột gạo với nước và chút muối thành hỗn hợp loãng."
+      },
+      {
+        "text": "Steam a thin layer of batter, then add the filling and roll it.",
+        "text_vi": "Hấp một lớp bột mỏng rồi cho nhân vào và cuốn lại."
+      },
+      {
+        "text": "Brush the rolls with oil and scatter fried shallot and scallion.",
+        "text_vi": "Phết dầu lên bánh và rắc hành phi, hành lá."
+      }
+    ],
+    "ingredients": [
+      "Rice flour",
+      "Ground pork",
+      "Wood ear mushroom",
+      "Shallot",
+      "Fish sauce",
+      "Cooking oil",
+      "Scallion",
+      "Salt",
+      "Black pepper"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Mung bean sticky rice",
+    "name_vi": "Xôi xéo",
+    "short_detail": "Sticky rice with mashed mung bean and fried shallot.",
+    "short_detail_vi": "Xôi xéo dẻo với đậu xanh tán nhuyễn và hành phi.",
+    "steps": [
+      {
+        "text": "Soak the sticky rice for four hours, then drain it.",
+        "text_vi": "Ngâm gạo nếp bốn giờ rồi để ráo."
+      },
+      {
+        "text": "Steam the rice in a cloth-lined steamer until glossy.",
+        "text_vi": "Hấp gạo trong chõ lót vải đến khi hạt dẻo bóng."
+      },
+      {
+        "text": "Cook the mung beans until soft and mash them with a little salt.",
+        "text_vi": "Nấu đậu xanh đến khi mềm rồi tán nhuyễn với chút muối."
+      },
+      {
+        "text": "Fry sliced shallot in oil until golden and crisp.",
+        "text_vi": "Phi hành tím thái lát trong dầu đến khi vàng giòn."
+      },
+      {
+        "text": "Top each portion of rice with mung bean and fried shallot.",
+        "text_vi": "Rắc đậu xanh và hành phi lên từng phần xôi."
+      }
+    ],
+    "ingredients": [
+      "Sticky rice",
+      "Mung bean",
+      "Shallot",
+      "Cooking oil",
+      "Salt"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Clam rice",
+    "name_vi": "Cơm hến",
+    "short_detail": "Hue clam rice with peanuts, chilli and a sour fish-sauce dressing.",
+    "short_detail_vi": "Cơm hến xứ Huế với đậu phộng, ớt và nước mắm chua.",
+    "steps": [
+      {
+        "text": "Boil the clams until they open, then take out the meat and keep the broth.",
+        "text_vi": "Luộc nghêu đến khi mở vỏ, lấy thịt và giữ nước luộc."
+      },
+      {
+        "text": "Rinse the clam meat and mix it with lemongrass, chilli and fish sauce.",
+        "text_vi": "Rửa thịt nghêu và trộn với sả, ớt và nước mắm."
+      },
+      {
+        "text": "Cook the rice and let it cool slightly.",
+        "text_vi": "Nấu cơm và để nguội bớt."
+      },
+      {
+        "text": "Fry shallot in oil until fragrant and crisp.",
+        "text_vi": "Phi hành tím trong dầu đến khi thơm và giòn."
+      },
+      {
+        "text": "Spoon rice into bowls, add clams, peanuts, fried shallot and cilantro.",
+        "text_vi": "Múc cơm ra bát, thêm nghêu, đậu phộng, hành phi và rau mùi."
+      },
+      {
+        "text": "Pour a little clam broth and lime dressing over each bowl.",
+        "text_vi": "Rưới chút nước nghêu và nước chấm chanh lên mỗi bát."
+      }
+    ],
+    "ingredients": [
+      "Clams",
+      "Rice",
+      "Lemongrass",
+      "Chili",
+      "Fish sauce",
+      "Peanuts",
+      "Shallot",
+      "Cooking oil",
+      "Cilantro",
+      "Lime"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Hoi An chicken rice",
+    "name_vi": "Cơm gà Hội An",
+    "short_detail": "Yellow rice cooked with chicken broth, served with shredded chicken and herbs.",
+    "short_detail_vi": "Cơm gà Hội An nấu nước dùng gà, ăn cùng gà xé và rau thơm.",
+    "steps": [
+      {
+        "text": "Poach the chicken with ginger, onion and salt, then shred the meat.",
+        "text_vi": "Luộc gà với gừng, hành tây và muối rồi xé thịt."
+      },
+      {
+        "text": "Keep the poaching broth and skim it.",
+        "text_vi": "Giữ nước luộc gà và vớt bọt."
+      },
+      {
+        "text": "Fry garlic and turmeric, then add rice and toss.",
+        "text_vi": "Phi tỏi và nghệ rồi cho gạo vào đảo."
+      },
+      {
+        "text": "Cook the rice in the chicken broth until tender.",
+        "text_vi": "Nấu cơm bằng nước luộc gà đến khi chín mềm."
+      },
+      {
+        "text": "Mix lime, chilli, fish sauce and a little broth for the dressing.",
+        "text_vi": "Pha chanh, ớt, nước mắm và chút nước dùng làm nước chấm."
+      },
+      {
+        "text": "Serve the rice with chicken, scallion and the dressing.",
+        "text_vi": "Dọn cơm với gà, hành lá và nước chấm."
+      }
+    ],
+    "ingredients": [
+      "Chicken",
+      "Rice",
+      "Turmeric",
+      "Garlic",
+      "Ginger",
+      "Fish sauce",
+      "Lime",
+      "Chili",
+      "Scallion",
+      "Cooking oil",
+      "Onion"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Ginger braised chicken",
+    "name_vi": "Gà kho gừng",
+    "short_detail": "Chicken braised with plenty of ginger, fish sauce and pepper.",
+    "short_detail_vi": "Gà kho gừng đậm vị nước mắm và tiêu.",
+    "steps": [
+      {
+        "text": "Chop the chicken into bite-sized pieces.",
+        "text_vi": "Chặt gà thành miếng vừa ăn."
+      },
+      {
+        "text": "Fry shallot, garlic and julienned ginger until fragrant.",
+        "text_vi": "Phi hành tím, tỏi và gừng thái sợi đến khi thơm."
+      },
+      {
+        "text": "Add the chicken and turn it in the pan until it colours.",
+        "text_vi": "Cho gà vào và đảo đến khi săn màu."
+      },
+      {
+        "text": "Season with fish sauce, sugar and pepper, then add a little water.",
+        "text_vi": "Nêm nước mắm, đường và tiêu rồi thêm chút nước."
+      },
+      {
+        "text": "Cover and braise until the sauce thickens and coats the chicken.",
+        "text_vi": "Đậy nắp kho đến khi sốt sánh bám gà."
+      }
+    ],
+    "ingredients": [
+      "Chicken",
+      "Ginger",
+      "Garlic",
+      "Fish sauce",
+      "Sugar",
+      "Black pepper",
+      "Cooking oil",
+      "Shallot"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Braised pork with eggs",
+    "name_vi": "Thịt kho trứng",
+    "short_detail": "Pork and eggs simmered in a sweet-salty coconut caramel.",
+    "short_detail_vi": "Thịt kho trứng rim nước dừa, vị mặn ngọt.",
+    "steps": [
+      {
+        "text": "Cut pork into chunks and boil the eggs, then peel them.",
+        "text_vi": "Thái thịt heo thành miếng và luộc trứng rồi bóc vỏ."
+      },
+      {
+        "text": "Caramelise sugar in a pot with a little oil.",
+        "text_vi": "Thắng đường trong nồi với chút dầu."
+      },
+      {
+        "text": "Add pork and turn it in the caramel.",
+        "text_vi": "Cho thịt vào đảo đều với nước màu."
+      },
+      {
+        "text": "Pour in coconut milk, fish sauce and water, then add shallot and garlic.",
+        "text_vi": "Đổ nước cốt dừa, nước mắm và nước vào, thêm hành tím và tỏi."
+      },
+      {
+        "text": "Simmer gently for one hour.",
+        "text_vi": "Kho liu riu một giờ."
+      },
+      {
+        "text": "Add the eggs and cook until the sauce is thick and glossy.",
+        "text_vi": "Cho trứng vào kho đến khi sốt sánh và bóng."
+      }
+    ],
+    "ingredients": [
+      "Pork",
+      "Egg",
+      "Fish sauce",
+      "Sugar",
+      "Coconut milk",
+      "Garlic",
+      "Shallot",
+      "Black pepper",
+      "Salt"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Stuffed bitter melon soup",
+    "name_vi": "Canh khổ qua nhồi thịt",
+    "short_detail": "Bitter melon stuffed with pork and mushroom in a clear broth.",
+    "short_detail_vi": "Canh khổ qua nhồi thịt heo và mộc nhĩ, nước dùng trong.",
+    "steps": [
+      {
+        "text": "Soak the wood ear mushroom and chop it finely.",
+        "text_vi": "Ngâm mộc nhĩ và băm nhỏ."
+      },
+      {
+        "text": "Mix ground pork with mushroom, shallot, fish sauce and pepper.",
+        "text_vi": "Trộn thịt heo xay với mộc nhĩ, hành tím, nước mắm và tiêu."
+      },
+      {
+        "text": "Cut the bitter melon into rings, remove the seeds and stuff them.",
+        "text_vi": "Cắt khổ qua thành khoanh, bỏ hạt rồi nhồi nhân."
+      },
+      {
+        "text": "Bring water to a simmer and lower in the stuffed rings.",
+        "text_vi": "Đun nước sôi nhẹ rồi thả các khoanh khổ qua vào."
+      },
+      {
+        "text": "Cook until the melon softens and the pork is done.",
+        "text_vi": "Nấu đến khi khổ qua mềm và thịt chín."
+      },
+      {
+        "text": "Season with fish sauce and salt, then scatter scallion.",
+        "text_vi": "Nêm nước mắm và muối rồi rắc hành lá."
+      }
+    ],
+    "ingredients": [
+      "Bitter melon",
+      "Ground pork",
+      "Wood ear mushroom",
+      "Shallot",
+      "Fish sauce",
+      "Black pepper",
+      "Salt",
+      "Scallion"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Bottle gourd shrimp soup",
+    "name_vi": "Canh bầu nấu tôm",
+    "short_detail": "Light soup of bottle gourd and shrimp, finished with scallion.",
+    "short_detail_vi": "Canh bầu nấu tôm thanh mát, rắc hành lá.",
+    "steps": [
+      {
+        "text": "Peel the bottle gourd and cut it into thin slices.",
+        "text_vi": "Gọt vỏ bầu và thái lát mỏng."
+      },
+      {
+        "text": "Fry shallot and shrimp in a little oil until the shrimp colour.",
+        "text_vi": "Phi hành tím và xào tôm với chút dầu đến khi tôm đổi màu."
+      },
+      {
+        "text": "Add water and bring it to a boil.",
+        "text_vi": "Thêm nước và đun sôi."
+      },
+      {
+        "text": "Add the gourd and cook until it turns translucent.",
+        "text_vi": "Cho bầu vào nấu đến khi trong."
+      },
+      {
+        "text": "Season with fish sauce and pepper and finish with scallion.",
+        "text_vi": "Nêm nước mắm và tiêu rồi rắc hành lá."
+      }
+    ],
+    "ingredients": [
+      "Bottle gourd",
+      "Shrimp",
+      "Fish sauce",
+      "Shallot",
+      "Scallion",
+      "Black pepper"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Pumpkin and pork soup",
+    "name_vi": "Canh bí đỏ",
+    "short_detail": "Sweet pumpkin soup with pork ribs and a clear broth.",
+    "short_detail_vi": "Canh bí đỏ nấu sườn heo, vị ngọt tự nhiên.",
+    "steps": [
+      {
+        "text": "Blanch the pork ribs, then rinse them.",
+        "text_vi": "Trần sườn heo rồi rửa sạch."
+      },
+      {
+        "text": "Simmer the ribs in water with shallot until partly tender.",
+        "text_vi": "Hầm sườn với nước và hành tím đến khi hơi mềm."
+      },
+      {
+        "text": "Peel the pumpkin and cut it into chunks.",
+        "text_vi": "Gọt vỏ bí đỏ và cắt miếng."
+      },
+      {
+        "text": "Add the pumpkin and cook until it softens.",
+        "text_vi": "Cho bí đỏ vào nấu đến khi mềm."
+      },
+      {
+        "text": "Season with fish sauce and salt and scatter scallion.",
+        "text_vi": "Nêm nước mắm và muối rồi rắc hành lá."
+      }
+    ],
+    "ingredients": [
+      "Pumpkin",
+      "Pork ribs",
+      "Fish sauce",
+      "Shallot",
+      "Scallion",
+      "Salt"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Cabbage and pork soup",
+    "name_vi": "Canh cải",
+    "short_detail": "Everyday clear soup with cabbage and pork ribs.",
+    "short_detail_vi": "Canh cải nấu sườn heo, món canh hằng ngày.",
+    "steps": [
+      {
+        "text": "Blanch the pork ribs and rinse off the foam.",
+        "text_vi": "Trần sườn heo và rửa sạch bọt."
+      },
+      {
+        "text": "Simmer the ribs with shallot for forty minutes.",
+        "text_vi": "Hầm sườn với hành tím bốn mươi phút."
+      },
+      {
+        "text": "Cut the cabbage into bite-sized pieces and wash it.",
+        "text_vi": "Cắt bắp cải miếng vừa ăn và rửa sạch."
+      },
+      {
+        "text": "Add the cabbage and cook for a few minutes until just tender.",
+        "text_vi": "Cho bắp cải vào nấu vài phút đến khi vừa mềm."
+      },
+      {
+        "text": "Season with fish sauce and salt and add scallion.",
+        "text_vi": "Nêm nước mắm và muối rồi thêm hành lá."
+      }
+    ],
+    "ingredients": [
+      "Cabbage",
+      "Pork ribs",
+      "Fish sauce",
+      "Shallot",
+      "Salt",
+      "Scallion"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Sour shrimp soup",
+    "name_vi": "Canh chua tôm",
+    "short_detail": "Mekong sour soup with shrimp, pineapple, tomato and okra.",
+    "short_detail_vi": "Canh chua tôm miền Tây với dứa, cà chua và đậu bắp.",
+    "steps": [
+      {
+        "text": "Soak the tamarind in warm water and strain the pulp.",
+        "text_vi": "Ngâm me với nước ấm rồi lọc lấy nước."
+      },
+      {
+        "text": "Bring the tamarind water to a simmer with garlic.",
+        "text_vi": "Đun nước me sôi nhẹ với tỏi."
+      },
+      {
+        "text": "Add tomato and pineapple and cook until they soften.",
+        "text_vi": "Cho cà chua và dứa vào nấu đến khi mềm."
+      },
+      {
+        "text": "Add shrimp and cook until pink.",
+        "text_vi": "Cho tôm vào nấu đến khi chín hồng."
+      },
+      {
+        "text": "Season with fish sauce and sugar.",
+        "text_vi": "Nêm nước mắm và đường."
+      },
+      {
+        "text": "Add okra and bean sprouts at the end and serve.",
+        "text_vi": "Cho đậu bắp và giá đỗ vào cuối rồi dọn."
+      }
+    ],
+    "ingredients": [
+      "Shrimp",
+      "Tamarind",
+      "Tomato",
+      "Pineapple",
+      "Okra",
+      "Bean sprouts",
+      "Fish sauce",
+      "Sugar",
+      "Garlic",
+      "Chili"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Lemongrass fried fish",
+    "name_vi": "Cá chiên sả",
+    "short_detail": "Fish pan-fried with lemongrass, turmeric and fish sauce.",
+    "short_detail_vi": "Cá chiên sả nghệ, vỏ ngoài vàng giòn.",
+    "steps": [
+      {
+        "text": "Score the fish and rub it with turmeric, fish sauce and pepper.",
+        "text_vi": "Khứa cá rồi xát với nghệ, nước mắm và tiêu."
+      },
+      {
+        "text": "Pound lemongrass and garlic into a rough paste.",
+        "text_vi": "Giã sả và tỏi thành hỗn hợp thô."
+      },
+      {
+        "text": "Press the paste onto both sides of the fish.",
+        "text_vi": "Xát hỗn hợp lên hai mặt cá."
+      },
+      {
+        "text": "Heat oil in a wide pan and fry the fish on one side.",
+        "text_vi": "Đun dầu trong chảo rộng và chiên một mặt cá."
+      },
+      {
+        "text": "Turn it carefully and fry until the skin is crisp and the flesh is cooked.",
+        "text_vi": "Trở nhẹ và chiên đến khi da giòn, thịt chín."
+      },
+      {
+        "text": "Rest on paper and serve with lime.",
+        "text_vi": "Để lên giấy thấm dầu và dọn kèm chanh."
+      }
+    ],
+    "ingredients": [
+      "Fish",
+      "Lemongrass",
+      "Fish sauce",
+      "Garlic",
+      "Turmeric",
+      "Cooking oil",
+      "Black pepper",
+      "Sugar"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Steamed fish with ginger",
+    "name_vi": "Cá hấp gừng",
+    "short_detail": "Whole fish steamed with ginger and scallion, finished with hot oil.",
+    "short_detail_vi": "Cá hấp gừng hành, chan dầu nóng.",
+    "steps": [
+      {
+        "text": "Clean the fish and make two shallow cuts on each side.",
+        "text_vi": "Làm sạch cá và khứa hai đường nông mỗi bên."
+      },
+      {
+        "text": "Lay ginger slices inside the fish and on the plate.",
+        "text_vi": "Xếp gừng lát vào bụng cá và dưới đĩa."
+      },
+      {
+        "text": "Steam over high heat until the flesh flakes.",
+        "text_vi": "Hấp lửa lớn đến khi thịt cá tách dễ."
+      },
+      {
+        "text": "Pour off the water that collects on the plate.",
+        "text_vi": "Đổ bỏ nước đọng trên đĩa."
+      },
+      {
+        "text": "Top with shredded scallion and cilantro.",
+        "text_vi": "Rắc hành lá thái sợi và rau mùi lên."
+      },
+      {
+        "text": "Heat oil with fish sauce and pour it over the fish.",
+        "text_vi": "Đun dầu với nước mắm rồi chan lên cá."
+      }
+    ],
+    "ingredients": [
+      "Fish",
+      "Ginger",
+      "Scallion",
+      "Fish sauce",
+      "Cooking oil",
+      "Cilantro",
+      "Chili"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Caramelised shrimp",
+    "name_vi": "Tôm ram",
+    "short_detail": "Shrimp cooked down in fish sauce and sugar until sticky.",
+    "short_detail_vi": "Tôm ram nước mắm đường đến khi sánh.",
+    "steps": [
+      {
+        "text": "Trim the shrimp and pat them dry.",
+        "text_vi": "Cắt râu tôm và thấm khô."
+      },
+      {
+        "text": "Fry garlic and shallot in oil until fragrant.",
+        "text_vi": "Phi tỏi và hành tím trong dầu đến khi thơm."
+      },
+      {
+        "text": "Add the shrimp and toss until they turn pink.",
+        "text_vi": "Cho tôm vào đảo đến khi chín hồng."
+      },
+      {
+        "text": "Add fish sauce, sugar and pepper and lower the heat.",
+        "text_vi": "Thêm nước mắm, đường và tiêu rồi hạ lửa."
+      },
+      {
+        "text": "Cook until the sauce clings to the shrimp.",
+        "text_vi": "Rim đến khi sốt bám vào tôm."
+      }
+    ],
+    "ingredients": [
+      "Shrimp",
+      "Fish sauce",
+      "Sugar",
+      "Garlic",
+      "Shallot",
+      "Cooking oil",
+      "Black pepper"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Squid with lemongrass chilli",
+    "name_vi": "Mực xào sa tế",
+    "short_detail": "Squid stir-fried with lemongrass, chilli and onion.",
+    "short_detail_vi": "Mực xào sả ớt với hành tây.",
+    "steps": [
+      {
+        "text": "Clean the squid and cut it into rings.",
+        "text_vi": "Làm sạch mực và cắt thành khoanh."
+      },
+      {
+        "text": "Pound lemongrass, garlic and chilli into a paste.",
+        "text_vi": "Giã sả, tỏi và ớt thành hỗn hợp."
+      },
+      {
+        "text": "Heat oil and fry the paste until it smells strong.",
+        "text_vi": "Đun dầu và phi hỗn hợp đến khi dậy mùi."
+      },
+      {
+        "text": "Add squid and toss over high heat for one minute.",
+        "text_vi": "Cho mực vào đảo lửa lớn một phút."
+      },
+      {
+        "text": "Add onion, fish sauce and sugar and toss until the squid is just cooked.",
+        "text_vi": "Thêm hành tây, nước mắm và đường, đảo đến khi mực vừa chín."
+      },
+      {
+        "text": "Finish with scallion and serve at once.",
+        "text_vi": "Rắc hành lá và dọn ngay."
+      }
+    ],
+    "ingredients": [
+      "Squid",
+      "Lemongrass",
+      "Chili",
+      "Garlic",
+      "Fish sauce",
+      "Sugar",
+      "Cooking oil",
+      "Onion",
+      "Scallion"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Steamed clams with lemongrass",
+    "name_vi": "Nghêu hấp sả",
+    "short_detail": "Clams steamed with lemongrass, chilli and lime.",
+    "short_detail_vi": "Nghêu hấp sả thơm, chấm muối tiêu chanh.",
+    "steps": [
+      {
+        "text": "Soak the clams in salted water for an hour, then scrub them.",
+        "text_vi": "Ngâm nghêu trong nước muối một giờ rồi cọ sạch."
+      },
+      {
+        "text": "Crush the lemongrass and slice the chilli.",
+        "text_vi": "Đập sả và thái ớt."
+      },
+      {
+        "text": "Put clams, lemongrass and chilli in a wide pot.",
+        "text_vi": "Cho nghêu, sả và ớt vào nồi rộng."
+      },
+      {
+        "text": "Add a little water, cover and steam until the shells open.",
+        "text_vi": "Thêm chút nước, đậy nắp và hấp đến khi vỏ mở."
+      },
+      {
+        "text": "Discard clams that stay shut.",
+        "text_vi": "Bỏ những con nghêu không mở."
+      },
+      {
+        "text": "Serve with a dip of lime, fish sauce and garlic.",
+        "text_vi": "Dọn kèm nước chấm chanh, nước mắm và tỏi."
+      }
+    ],
+    "ingredients": [
+      "Clams",
+      "Lemongrass",
+      "Garlic",
+      "Chili",
+      "Fish sauce",
+      "Lime",
+      "Cilantro"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Shaking beef",
+    "name_vi": "Bò lúc lắc",
+    "short_detail": "Cubes of beef seared quickly with garlic and served with lime pepper dip.",
+    "short_detail_vi": "Bò lúc lắc xào lửa lớn, chấm muối tiêu chanh.",
+    "steps": [
+      {
+        "text": "Cut beef into cubes and marinate with soy sauce, oyster sauce and sugar.",
+        "text_vi": "Thái thịt bò thành khối và ướp với nước tương, dầu hào và đường."
+      },
+      {
+        "text": "Heat a pan until very hot and add oil.",
+        "text_vi": "Đun chảo thật nóng rồi cho dầu vào."
+      },
+      {
+        "text": "Add garlic and beef and shake the pan to sear all sides.",
+        "text_vi": "Cho tỏi và thịt bò vào, lắc chảo để thịt săn đều."
+      },
+      {
+        "text": "Add onion and toss for a few seconds.",
+        "text_vi": "Cho hành tây vào đảo vài giây."
+      },
+      {
+        "text": "Mix lime juice, salt and black pepper for the dip.",
+        "text_vi": "Pha nước cốt chanh, muối và tiêu làm nước chấm."
+      },
+      {
+        "text": "Serve the beef with tomato and the dip.",
+        "text_vi": "Dọn thịt bò với cà chua và nước chấm."
+      }
+    ],
+    "ingredients": [
+      "Beef",
+      "Garlic",
+      "Soy sauce",
+      "Oyster sauce",
+      "Sugar",
+      "Black pepper",
+      "Cooking oil",
+      "Onion",
+      "Tomato",
+      "Lime"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Beef with garlic and onion",
+    "name_vi": "Bò xào cần tỏi",
+    "short_detail": "Quick beef stir-fry with garlic, onion and oyster sauce.",
+    "short_detail_vi": "Bò xào tỏi hành với dầu hào.",
+    "steps": [
+      {
+        "text": "Slice beef thinly against the grain.",
+        "text_vi": "Thái thịt bò mỏng ngang thớ."
+      },
+      {
+        "text": "Marinate it with soy sauce, oyster sauce and pepper.",
+        "text_vi": "Ướp với nước tương, dầu hào và tiêu."
+      },
+      {
+        "text": "Heat oil and fry garlic until golden.",
+        "text_vi": "Đun dầu và phi tỏi đến khi vàng."
+      },
+      {
+        "text": "Add beef and spread it out to sear.",
+        "text_vi": "Cho thịt bò vào dàn đều để săn."
+      },
+      {
+        "text": "Add onion and toss until the beef is just cooked.",
+        "text_vi": "Cho hành tây vào đảo đến khi thịt vừa chín."
+      },
+      {
+        "text": "Scatter scallion and serve with rice.",
+        "text_vi": "Rắc hành lá và dọn cùng cơm."
+      }
+    ],
+    "ingredients": [
+      "Beef",
+      "Garlic",
+      "Onion",
+      "Soy sauce",
+      "Oyster sauce",
+      "Cooking oil",
+      "Black pepper",
+      "Scallion"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Sweet and sour pork ribs",
+    "name_vi": "Sườn xào chua ngọt",
+    "short_detail": "Pork ribs tossed in a tomato and pineapple sweet-sour sauce.",
+    "short_detail_vi": "Sườn xào chua ngọt với cà chua và dứa.",
+    "steps": [
+      {
+        "text": "Chop the ribs into short pieces and blanch them.",
+        "text_vi": "Chặt sườn thành miếng ngắn và trần qua."
+      },
+      {
+        "text": "Fry garlic and shallot, then add the ribs and brown them.",
+        "text_vi": "Phi tỏi và hành tím rồi cho sườn vào xào săn."
+      },
+      {
+        "text": "Add tomato and pineapple and cook until soft.",
+        "text_vi": "Cho cà chua và dứa vào nấu đến khi mềm."
+      },
+      {
+        "text": "Season with fish sauce and sugar and add a little water.",
+        "text_vi": "Nêm nước mắm và đường rồi thêm chút nước."
+      },
+      {
+        "text": "Cover and simmer until the ribs are tender and the sauce thickens.",
+        "text_vi": "Đậy nắp nấu đến khi sườn mềm và sốt sánh."
+      },
+      {
+        "text": "Finish with scallion.",
+        "text_vi": "Rắc hành lá."
+      }
+    ],
+    "ingredients": [
+      "Pork ribs",
+      "Tomato",
+      "Pineapple",
+      "Garlic",
+      "Shallot",
+      "Fish sauce",
+      "Sugar",
+      "Cooking oil",
+      "Scallion"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Tofu in tomato sauce",
+    "name_vi": "Đậu hũ sốt cà",
+    "short_detail": "Fried tofu simmered in a simple tomato and scallion sauce.",
+    "short_detail_vi": "Đậu hũ chiên sốt cà chua hành lá.",
+    "steps": [
+      {
+        "text": "Cut tofu into squares and pat them dry.",
+        "text_vi": "Cắt đậu hũ thành miếng vuông và thấm khô."
+      },
+      {
+        "text": "Fry the tofu in oil until golden on both sides.",
+        "text_vi": "Chiên đậu hũ trong dầu đến khi vàng hai mặt."
+      },
+      {
+        "text": "Fry garlic and shallot, then add chopped tomato.",
+        "text_vi": "Phi tỏi và hành tím rồi cho cà chua băm vào."
+      },
+      {
+        "text": "Cook the tomato until it breaks down.",
+        "text_vi": "Nấu cà chua đến khi nhuyễn."
+      },
+      {
+        "text": "Add fish sauce, sugar and a little water.",
+        "text_vi": "Thêm nước mắm, đường và chút nước."
+      },
+      {
+        "text": "Return the tofu to the pan and simmer for ten minutes.",
+        "text_vi": "Cho đậu hũ lại vào chảo và kho mười phút."
+      },
+      {
+        "text": "Scatter scallion and pepper before serving.",
+        "text_vi": "Rắc hành lá và tiêu trước khi dọn."
+      }
+    ],
+    "ingredients": [
+      "Tofu",
+      "Tomato",
+      "Garlic",
+      "Shallot",
+      "Fish sauce",
+      "Sugar",
+      "Cooking oil",
+      "Scallion",
+      "Black pepper"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Grilled eggplant with scallion oil",
+    "name_vi": "Cà tím nướng mỡ hành",
+    "short_detail": "Charred eggplant topped with hot scallion oil and peanuts.",
+    "short_detail_vi": "Cà tím nướng chan mỡ hành, rắc đậu phộng.",
+    "steps": [
+      {
+        "text": "Grill the eggplants over a flame until the skin blackens and the flesh softens.",
+        "text_vi": "Nướng cà tím trên lửa đến khi vỏ cháy và thịt mềm."
+      },
+      {
+        "text": "Cool them, peel the skin and split the flesh open.",
+        "text_vi": "Để nguội, bóc vỏ và xẻ thịt ra."
+      },
+      {
+        "text": "Heat oil and pour it over chopped scallion to make scallion oil.",
+        "text_vi": "Đun dầu rồi chan lên hành lá băm để làm mỡ hành."
+      },
+      {
+        "text": "Mix fish sauce, lime, garlic, chilli and sugar into a dip.",
+        "text_vi": "Pha nước mắm, chanh, tỏi, ớt và đường làm nước chấm."
+      },
+      {
+        "text": "Spoon scallion oil over the eggplant and scatter peanuts.",
+        "text_vi": "Chan mỡ hành lên cà tím và rắc đậu phộng."
+      },
+      {
+        "text": "Serve with the dip.",
+        "text_vi": "Dọn kèm nước chấm."
+      }
+    ],
+    "ingredients": [
+      "Eggplant",
+      "Scallion",
+      "Cooking oil",
+      "Fish sauce",
+      "Garlic",
+      "Chili",
+      "Lime",
+      "Peanuts"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Banana blossom salad",
+    "name_vi": "Nộm hoa chuối",
+    "short_detail": "Crunchy banana blossom salad with peanuts and a lime dressing.",
+    "short_detail_vi": "Nộm hoa chuối giòn với đậu phộng và nước chấm chanh.",
+    "steps": [
+      {
+        "text": "Shred the banana blossom and soak it in lime water to stop it browning.",
+        "text_vi": "Thái hoa chuối sợi và ngâm nước chanh để không thâm."
+      },
+      {
+        "text": "Drain it well and squeeze out the excess water.",
+        "text_vi": "Để ráo và vắt bớt nước."
+      },
+      {
+        "text": "Julienne the carrot and soak it in the dressing for ten minutes.",
+        "text_vi": "Cà rốt thái sợi và ngâm nước trộn mười phút."
+      },
+      {
+        "text": "Mix lime, sugar, fish sauce, garlic and chilli.",
+        "text_vi": "Pha chanh, đường, nước mắm, tỏi và ớt."
+      },
+      {
+        "text": "Toss the banana blossom with the carrot and dressing.",
+        "text_vi": "Trộn hoa chuối với cà rốt và nước trộn."
+      },
+      {
+        "text": "Top with peanuts, fried shallot and cilantro.",
+        "text_vi": "Rắc đậu phộng, hành phi và rau mùi lên."
+      }
+    ],
+    "ingredients": [
+      "Banana blossom",
+      "Peanuts",
+      "Lime",
+      "Sugar",
+      "Fish sauce",
+      "Chili",
+      "Garlic",
+      "Carrot",
+      "Cilantro",
+      "Shallot",
+      "Cooking oil"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Lotus root salad",
+    "name_vi": "Gỏi ngó sen",
+    "short_detail": "Lotus root salad with shrimp, pork, peanuts and herbs.",
+    "short_detail_vi": "Gỏi ngó sen với tôm, thịt heo, đậu phộng và rau thơm.",
+    "steps": [
+      {
+        "text": "Boil the shrimp and pork, then slice them thinly.",
+        "text_vi": "Luộc tôm và thịt heo rồi thái mỏng."
+      },
+      {
+        "text": "Cut the lotus root into thin strips and soak it in lime water.",
+        "text_vi": "Cắt ngó sen thành sợi mỏng và ngâm nước chanh."
+      },
+      {
+        "text": "Blanch the lotus root for one minute and cool it.",
+        "text_vi": "Trần ngó sen một phút rồi để nguội."
+      },
+      {
+        "text": "Mix lime, sugar, fish sauce, garlic and chilli.",
+        "text_vi": "Pha chanh, đường, nước mắm, tỏi và ớt."
+      },
+      {
+        "text": "Toss lotus root, carrot, shrimp and pork with the dressing.",
+        "text_vi": "Trộn ngó sen, cà rốt, tôm và thịt với nước trộn."
+      },
+      {
+        "text": "Top with peanuts and cilantro.",
+        "text_vi": "Rắc đậu phộng và rau mùi lên."
+      }
+    ],
+    "ingredients": [
+      "Lotus root",
+      "Carrot",
+      "Shrimp",
+      "Pork",
+      "Peanuts",
+      "Lime",
+      "Sugar",
+      "Fish sauce",
+      "Chili",
+      "Garlic",
+      "Cilantro"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Sesame mung bean balls",
+    "name_vi": "Bánh rán",
+    "short_detail": "Fried glutinous rice balls with a sweet mung bean centre and sesame crust.",
+    "short_detail_vi": "Bánh rán nhân đậu xanh, lăn mè rồi chiên.",
+    "steps": [
+      {
+        "text": "Steam the mung beans, mash them and sweeten with sugar.",
+        "text_vi": "Hấp đậu xanh, tán nhuyễn và trộn đường."
+      },
+      {
+        "text": "Mix glutinous rice flour with water and a pinch of salt into a soft dough.",
+        "text_vi": "Trộn bột nếp với nước và chút muối thành bột mềm."
+      },
+      {
+        "text": "Roll the dough into balls, flatten them and add a spoon of mung bean.",
+        "text_vi": "Nặn bột thành viên, ấn dẹt và cho một thìa đậu xanh vào."
+      },
+      {
+        "text": "Seal the balls and roll them in sesame seeds.",
+        "text_vi": "Gói kín và lăn qua mè."
+      },
+      {
+        "text": "Fry in oil over medium heat until golden and crisp.",
+        "text_vi": "Chiên trong dầu lửa vừa đến khi vàng giòn."
+      }
+    ],
+    "ingredients": [
+      "Glutinous rice flour",
+      "Mung bean",
+      "Sugar",
+      "Sesame seeds",
+      "Cooking oil",
+      "Salt"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Chicken congee",
+    "name_vi": "Cháo gà",
+    "short_detail": "Soft rice porridge with chicken, ginger and scallion.",
+    "short_detail_vi": "Cháo gà nấu gừng, rắc hành lá và rau mùi.",
+    "steps": [
+      {
+        "text": "Poach the chicken with ginger and onion, then shred the meat.",
+        "text_vi": "Luộc gà với gừng và hành tây rồi xé thịt."
+      },
+      {
+        "text": "Keep the poaching broth.",
+        "text_vi": "Giữ lại nước luộc gà."
+      },
+      {
+        "text": "Rinse the rice and add it to the broth.",
+        "text_vi": "Vo gạo và cho vào nước dùng."
+      },
+      {
+        "text": "Simmer, stirring now and then, until the rice breaks down.",
+        "text_vi": "Nấu nhỏ lửa, thỉnh thoảng khuấy, đến khi gạo nở mềm."
+      },
+      {
+        "text": "Season with fish sauce, salt and pepper.",
+        "text_vi": "Nêm nước mắm, muối và tiêu."
+      },
+      {
+        "text": "Add the chicken and scatter scallion and cilantro.",
+        "text_vi": "Cho gà vào rồi rắc hành lá và rau mùi."
+      }
+    ],
+    "ingredients": [
+      "Chicken",
+      "Rice",
+      "Ginger",
+      "Fish sauce",
+      "Salt",
+      "Scallion",
+      "Cilantro",
+      "Black pepper",
+      "Onion"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Hanoi chicken noodle soup",
+    "name_vi": "Bún thang",
+    "short_detail": "Delicate Hanoi noodle soup with chicken, egg and scallion.",
+    "short_detail_vi": "Bún thang Hà Nội thanh nhẹ với gà, trứng và hành lá.",
+    "steps": [
+      {
+        "text": "Simmer chicken with ginger and shallot for forty minutes.",
+        "text_vi": "Hầm gà với gừng và hành tím bốn mươi phút."
+      },
+      {
+        "text": "Strain the broth and season it with fish sauce and salt.",
+        "text_vi": "Lọc nước dùng và nêm nước mắm, muối."
+      },
+      {
+        "text": "Beat the egg and fry it into a thin omelette, then slice it.",
+        "text_vi": "Đánh trứng, chiên thành trứng mỏng rồi thái sợi."
+      },
+      {
+        "text": "Cook the rice vermicelli and divide it into bowls.",
+        "text_vi": "Luộc bún và chia vào bát."
+      },
+      {
+        "text": "Arrange chicken, omelette and scallion over the noodles.",
+        "text_vi": "Xếp gà, trứng và hành lá lên bún."
+      },
+      {
+        "text": "Pour the hot broth over and finish with cilantro and pepper.",
+        "text_vi": "Chan nước dùng nóng lên rồi thêm rau mùi và tiêu."
+      }
+    ],
+    "ingredients": [
+      "Chicken",
+      "Egg",
+      "Rice vermicelli",
+      "Fish sauce",
+      "Shallot",
+      "Scallion",
+      "Cilantro",
+      "Black pepper",
+      "Salt",
+      "Ginger"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Chicken pho",
+    "name_vi": "Phở gà",
+    "short_detail": "Clear chicken broth with rice noodles, ginger and star anise.",
+    "short_detail_vi": "Phở gà nước dùng trong, thơm gừng và hoa hồi.",
+    "steps": [
+      {
+        "text": "Char the onion and ginger until the skins blacken.",
+        "text_vi": "Nướng hành tây và gừng đến khi vỏ cháy xém."
+      },
+      {
+        "text": "Simmer the chicken with the charred aromatics and star anise for one hour.",
+        "text_vi": "Hầm gà với hành gừng nướng và hoa hồi một giờ."
+      },
+      {
+        "text": "Skim the broth and season it with fish sauce and salt.",
+        "text_vi": "Vớt bọt và nêm nước dùng với nước mắm và muối."
+      },
+      {
+        "text": "Remove the chicken, cool it and slice it.",
+        "text_vi": "Vớt gà ra, để nguội và thái lát."
+      },
+      {
+        "text": "Blanch the rice noodles and put them in bowls.",
+        "text_vi": "Trần bánh phở và cho vào bát."
+      },
+      {
+        "text": "Add chicken and scallion, then pour the hot broth over.",
+        "text_vi": "Xếp gà và hành lá rồi chan nước dùng nóng."
+      },
+      {
+        "text": "Serve with lime, chilli and cilantro.",
+        "text_vi": "Dọn kèm chanh, ớt và rau mùi."
+      }
+    ],
+    "ingredients": [
+      "Chicken",
+      "Rice noodle",
+      "Ginger",
+      "Onion",
+      "Star anise",
+      "Fish sauce",
+      "Salt",
+      "Scallion",
+      "Cilantro",
+      "Lime",
+      "Chili"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Chicken glass noodle soup",
+    "name_vi": "Miến gà",
+    "short_detail": "Light chicken soup with glass noodles and ginger.",
+    "short_detail_vi": "Miến gà nước dùng nhẹ, thơm gừng.",
+    "steps": [
+      {
+        "text": "Simmer chicken with ginger and shallot until cooked, then shred it.",
+        "text_vi": "Hầm gà với gừng và hành tím đến khi chín rồi xé thịt."
+      },
+      {
+        "text": "Strain the broth and season with fish sauce, salt and pepper.",
+        "text_vi": "Lọc nước dùng và nêm nước mắm, muối, tiêu."
+      },
+      {
+        "text": "Soak the glass noodles until soft.",
+        "text_vi": "Ngâm miến đến khi mềm."
+      },
+      {
+        "text": "Blanch the noodles and divide them into bowls.",
+        "text_vi": "Trần miến và chia vào bát."
+      },
+      {
+        "text": "Add chicken and scallion, then pour the hot broth over.",
+        "text_vi": "Xếp gà và hành lá rồi chan nước dùng nóng."
+      },
+      {
+        "text": "Finish with cilantro.",
+        "text_vi": "Thêm rau mùi."
+      }
+    ],
+    "ingredients": [
+      "Chicken",
+      "Glass noodle",
+      "Ginger",
+      "Fish sauce",
+      "Shallot",
+      "Scallion",
+      "Cilantro",
+      "Black pepper",
+      "Salt"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Fish cake noodle soup",
+    "name_vi": "Bún chả cá",
+    "short_detail": "Nha Trang fish cake soup with tomato, pineapple and vermicelli.",
+    "short_detail_vi": "Bún chả cá Nha Trang với cà chua, dứa và bún.",
+    "steps": [
+      {
+        "text": "Mince the fish with garlic, fish sauce and sugar, then shape it into cakes.",
+        "text_vi": "Băm cá với tỏi, nước mắm và đường rồi nặn thành miếng."
+      },
+      {
+        "text": "Fry the fish cakes until golden and slice them.",
+        "text_vi": "Chiên chả cá đến khi vàng rồi thái lát."
+      },
+      {
+        "text": "Fry shallot and tomato, then add water and pineapple.",
+        "text_vi": "Phi hành tím và cà chua rồi thêm nước và dứa."
+      },
+      {
+        "text": "Simmer the broth until the tomato softens.",
+        "text_vi": "Nấu nước dùng đến khi cà chua mềm."
+      },
+      {
+        "text": "Season with fish sauce and sugar.",
+        "text_vi": "Nêm nước mắm và đường."
+      },
+      {
+        "text": "Cook the vermicelli, add the fish cakes and pour the broth over.",
+        "text_vi": "Luộc bún, thêm chả cá và chan nước dùng lên."
+      }
+    ],
+    "ingredients": [
+      "Fish",
+      "Rice vermicelli",
+      "Tomato",
+      "Pineapple",
+      "Fish sauce",
+      "Shallot",
+      "Garlic",
+      "Cooking oil",
+      "Cilantro",
+      "Sugar"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Steamed rice cups",
+    "name_vi": "Bánh bèo",
+    "short_detail": "Small steamed rice cakes topped with shrimp and scallion oil.",
+    "short_detail_vi": "Bánh bèo hấp chín, rắc tôm chấy và mỡ hành.",
+    "steps": [
+      {
+        "text": "Mix rice flour with water and a pinch of salt into a thin batter.",
+        "text_vi": "Trộn bột gạo với nước và chút muối thành hỗn hợp loãng."
+      },
+      {
+        "text": "Pour the batter into small cups and steam until set.",
+        "text_vi": "Đổ bột vào chén nhỏ và hấp đến khi đông."
+      },
+      {
+        "text": "Cook the shrimp with fish sauce and sugar, then crush it.",
+        "text_vi": "Xào tôm với nước mắm và đường rồi giã nhỏ."
+      },
+      {
+        "text": "Heat oil and pour it over chopped scallion.",
+        "text_vi": "Đun dầu và chan lên hành lá băm."
+      },
+      {
+        "text": "Top each cake with shrimp, scallion oil and chilli.",
+        "text_vi": "Rắc tôm, mỡ hành và ớt lên từng bánh."
+      },
+      {
+        "text": "Serve with a lime and fish sauce dip.",
+        "text_vi": "Dọn kèm nước chấm chanh và nước mắm."
+      }
+    ],
+    "ingredients": [
+      "Rice flour",
+      "Shrimp",
+      "Scallion",
+      "Cooking oil",
+      "Fish sauce",
+      "Sugar",
+      "Chili",
+      "Garlic",
+      "Lime"
+    ],
+    "image": ""
+  },
+  {
+    "name": "Fried spring rolls",
+    "name_vi": "Nem rán",
+    "short_detail": "Crisp fried rolls with pork, mushroom and glass noodle.",
+    "short_detail_vi": "Nem rán giòn nhân thịt heo, mộc nhĩ và miến.",
+    "steps": [
+      {
+        "text": "Soak the wood ear mushroom and glass noodle, then chop them.",
+        "text_vi": "Ngâm mộc nhĩ và miến rồi băm nhỏ."
+      },
+      {
+        "text": "Mix ground pork, mushroom, noodle, egg, carrot and shallot.",
+        "text_vi": "Trộn thịt heo xay, mộc nhĩ, miến, trứng, cà rốt và hành tím."
+      },
+      {
+        "text": "Season with fish sauce, garlic and pepper.",
+        "text_vi": "Nêm nước mắm, tỏi và tiêu."
+      },
+      {
+        "text": "Soften the rice paper and roll small tight cylinders.",
+        "text_vi": "Làm mềm bánh tráng và cuốn thành cuộn nhỏ chặt tay."
+      },
+      {
+        "text": "Fry in oil over medium heat until golden and crisp.",
+        "text_vi": "Chiên trong dầu lửa vừa đến khi vàng giòn."
+      },
+      {
+        "text": "Drain and serve with a lime and fish sauce dip.",
+        "text_vi": "Vớt ra để ráo và dọn kèm nước chấm chanh nước mắm."
+      }
+    ],
+    "ingredients": [
+      "Ground pork",
+      "Rice paper",
+      "Wood ear mushroom",
+      "Glass noodle",
+      "Egg",
+      "Carrot",
+      "Shallot",
+      "Garlic",
+      "Fish sauce",
+      "Black pepper",
+      "Cooking oil"
+    ],
+    "image": ""
   }
 ]

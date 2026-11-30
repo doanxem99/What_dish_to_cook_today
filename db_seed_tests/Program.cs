@@ -44,7 +44,7 @@ namespace db_seed_tests
         private static void CheckCatalog(CatalogData catalog)
         {
             Check("catalog has at least 60 ingredients", catalog.Ingredients.Count >= 60);
-            Check("catalog has at least 13 dishes", catalog.Dishes.Count >= 13);
+            Check("catalog has at least 50 dishes", catalog.Dishes.Count >= 50);
             Check("catalog has nutrition for every ingredient",
                 catalog.Nutrition.ElementCount == catalog.Ingredients.Count);
 

@@ -14,10 +14,10 @@ const mutate = function(change)
     return validateCatalog(catalog)
 }
 
-test('catalog holds at least 60 ingredients and 13 dishes', () => {
+test('catalog holds at least 60 ingredients and 50 dishes', () => {
     const catalog = loadCatalog()
     assert.ok(catalog.ingredients.length >= 60, `only ${catalog.ingredients.length} ingredients`)
-    assert.ok(catalog.dishes.length >= 13, `only ${catalog.dishes.length} dishes`)
+    assert.ok(catalog.dishes.length >= 50, `only ${catalog.dishes.length} dishes`)
 })
 
 test('catalog keeps Vietnamese text and file order', () => {
@@ -124,8 +124,10 @@ test('validateCatalog reports a missing image file', () => {
 test('validateCatalog reports a count below the floor', () => {
     const problems = mutate(catalog => {
         catalog.ingredients.splice(59)
+        catalog.dishes.splice(49)
     })
     assert.ok(problems.some(row => /ingredient count is 59, expected at least 60/i.test(row)))
+    assert.ok(problems.some(row => /dish count is 49, expected at least 50/i.test(row)))
 })
 
 test('validateCatalog reports nutrition copies that diverge', () => {
