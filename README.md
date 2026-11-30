@@ -268,6 +268,39 @@ admin page lists only that pattern inside `BACKUP_DIR`, so copy an archive made 
 `BACKUP_DIR` (`server/backups` locally, `/app/backups` in Compose) before restoring it from
 `/admin`; an explicit `--out` keeps the name the operator chose.
 
+## Demo activity
+
+The public site can show a lived-in catalog without touching real accounts. The seeder signs up five
+accounts (`demo_a` to `demo_e`, password `DemoPass123!`), signs each one in, then adds 40 votes and
+15 comments to existing dish posts. A fixed seed chooses the posts, so a fresh run always produces
+the same activity. Seeding talks to the running API only; `--clean` reads MongoDB directly.
+
+```bash
+cd server
+# The server and MongoDB must already be running. MONGODB_URI must name a demo or test database
+# and must be the same database the server at --base-url uses.
+DEMO_ACTIVITY=yes node --env-file-if-exists=.env scripts/seed-demo-activity.mjs \
+  --confirm --base-url http://localhost:3000
+```
+
+Remove it again:
+
+```bash
+DEMO_ACTIVITY=yes node --env-file-if-exists=.env scripts/seed-demo-activity.mjs \
+  --confirm --clean
+```
+
+`--clean` removes only the five `demo_` accounts, their votes and their comments. It recounts each
+affected post's `points` and `comments`, then recomputes `best_post_id` for every affected dish.
+
+Both modes refuse to run unless `DEMO_ACTIVITY=yes` and `--confirm` are present. They also refuse
+when `NODE_ENV=production`, or when the `MONGODB_URI` database name does not contain `demo` or
+`test`. The command exits with code 2 and prints every unmet gate. Never run it against production
+data.
+
+The seeder is not idempotent: a second seed would toggle the existing votes off. Run `--clean` before
+seeding again.
+
 ## Offline repair kit
 
 `db_control` is the command line repair kit. It needs only MongoDB; the API server may be down.

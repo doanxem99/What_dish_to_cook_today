@@ -137,3 +137,6 @@ can be picked up without re-reading the codebase.
     `POST /api/admin/reset` loads and validates the catalog before it sets maintenance or drops
     a collection, but `shared/Catalog.cs` still fails on its own parse. A malformed file still
     fails the C# tools before they write.
+- **A catalog reset drops demo activity.** The reset rebuilds `dish_post`, `vote` and `comment`,
+  so the seeded votes and comments disappear while the five `demo_` accounts survive. Run the
+  seeder with `--clean` first, then without, after a reset.
