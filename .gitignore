@@ -37,6 +37,9 @@ build/
 .flutter-plugins-dependencies
 .idea/
 
+# Local agent working files
+.superpowers/
+
 # Local app logs
 **/Temporary/AppLog.txt
 server/config/debug/data/

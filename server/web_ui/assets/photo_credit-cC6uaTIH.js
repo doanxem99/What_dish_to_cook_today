@@ -1,0 +1,1 @@
+function e(e,t){return t?e(`dish.photoCredit`,{author:t.artist,license:t.license}):``}export{e as t};
