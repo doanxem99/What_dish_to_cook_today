@@ -13,6 +13,8 @@ test('slugify folds Vietnamese diacritics', () => {
 
 test('licence allowlist rejects non-commercial and no-derivative', () => {
     assert.strictEqual(isAllowedLicence('CC BY-SA 4.0'), true)
+    assert.strictEqual(isAllowedLicence('CC BY-SA 4.0 de'), true)
+    assert.strictEqual(isAllowedLicence('CC BY 2.0 kr'), true)
     assert.strictEqual(isAllowedLicence('CC0 1.0'), true)
     assert.strictEqual(isAllowedLicence('Public domain'), true)
     assert.strictEqual(isAllowedLicence('by 2.0'), true)
@@ -20,7 +22,10 @@ test('licence allowlist rejects non-commercial and no-derivative', () => {
     assert.strictEqual(isAllowedLicence('by-nc 2.0'), false)
     assert.strictEqual(isAllowedLicence('by-nc-nd 2.0'), false)
     assert.strictEqual(isAllowedLicence('by-nc-sa 2.0'), false)
+    assert.strictEqual(isAllowedLicence('CC BY 2.0 NoDerivs'), false)
+    assert.strictEqual(isAllowedLicence('CC BY 2.0 no derivatives'), false)
     assert.strictEqual(isAllowedLicence('Fair use'), false)
+    assert.strictEqual(isAllowedLicence('GFDL'), false)
     assert.strictEqual(isAllowedLicence('unknown'), false)
     assert.strictEqual(isAllowedLicence(''), false)
 })
@@ -60,14 +65,19 @@ test('every stored image has an allowed licence and a matching credit row', () =
         ['dish', catalog.dishes, catalog.images.dishes],
         ['ingredient', catalog.ingredients, catalog.images.ingredients]
     ]) {
+        const names = new Set(rows.map(row => row.name))
+        for (const [name, credit] of Object.entries(credits)) {
+            assert.ok(names.has(name), `${kind} credit "${name}" has no catalog row`)
+            assert.ok(fs.existsSync(path.join(serverRoot, credit.file)), `${kind} credit "${name}" file is missing`)
+            assert.strictEqual(isAllowedLicence(credit.license), true, `${kind} credit "${name}" uses ${credit.license}`)
+            assert.match(credit.source, /^https:\/\//)
+            assert.ok(credit.artist && credit.artist !== 'unknown', `${kind} credit "${name}" has no author`)
+        }
         for (const row of rows.filter(item => item.image)) {
             const credit = credits[row.name]
             assert.ok(credit, `${kind} "${row.name}" has a photo but no credit row`)
             assert.strictEqual(credit.file, row.image, `${kind} "${row.name}" credit points at another file`)
             assert.ok(fs.existsSync(path.join(serverRoot, credit.file)), `${kind} "${row.name}" file is missing`)
-            assert.strictEqual(isAllowedLicence(credit.license), true, `${kind} "${row.name}" uses ${credit.license}`)
-            assert.match(credit.source, /^https:\/\//)
-            assert.ok(credit.artist && credit.artist !== 'unknown', `${kind} "${row.name}" has no author`)
         }
     }
 })

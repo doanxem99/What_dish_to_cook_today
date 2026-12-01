@@ -22,10 +22,10 @@ const isAllowedLicence = function(licence)
     if (!text) {
         return false
     }
-    if (/nc|nd|fair use|non-free|all rights|unknown/.test(text)) {
+    if (/nc|nd|deriv|fair use|non-free|all rights|unknown/.test(text)) {
         return false
     }
-    return /^(cc0|public domain|pd|by(-sa)?( \d+(\.\d+)?)?( [a-z-]+)?|cc by(-sa)?( \d+(\.\d+)?)?( [a-z-]+)?|cc0 \d+(\.\d+)?)$/.test(text)
+    return /^(cc0|public domain|pd|by(-sa)?( \d+(\.\d+)?)?( [a-z]{2})?|cc by(-sa)?( \d+(\.\d+)?)?( [a-z]{2})?|cc0 \d+(\.\d+)?)$/.test(text)
 }
 
 //Commons reports "by-sa 2.0", Openverse "by-sa 2.0"; one form in the catalog.

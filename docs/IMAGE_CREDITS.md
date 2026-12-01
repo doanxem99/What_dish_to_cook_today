@@ -150,7 +150,6 @@ Licences that forbid commercial reuse or modification (NC, ND) are not accepted.
 | Nori | public/pictures/ingredients/nori.jpg | CC BY-SA 3.0 | Alice Wiegand, (Lyzzy) | https://commons.wikimedia.org/wiki/File:Nori.jpg | https://commons.wikimedia.org/wiki/File:Nori.jpg |
 | Okra | public/pictures/ingredients/okra.jpg | by 2.0 | starpause kid | https://www.flickr.com/photos/58972197@N00/8337003442 |  |
 | Onion | public/pictures/ingredients/onion.jpg | CC BY-SA 3.0 | Colin | https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg | https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg |
-| Orange | public/pictures/ingredients/Orange.jpg | Public domain | unknown | https://commons.wikimedia.org/wiki/File:Ambersweet_oranges.jpg |  |
 | Oyster sauce | public/pictures/ingredients/oyster-sauce.jpg | CC BY-SA 3.0 | Gossipguy | https://commons.wikimedia.org/wiki/File:OysterSauce2.jpg | https://en.wikipedia.org/wiki/Oyster_sauce |
 | Palm sugar | public/pictures/ingredients/palm-sugar.jpg | CC BY 3.0 | Badagnani | https://commons.wikimedia.org/wiki/File:Palmsugar.jpg | https://en.wikipedia.org/wiki/Palm_sugar |
 | Panko | public/pictures/ingredients/panko.png | CC BY-SA 4.0 | Aminmousavi.panko | https://commons.wikimedia.org/wiki/File:Panko-japanese.png | https://commons.wikimedia.org/wiki/File%3APanko-japanese.png |

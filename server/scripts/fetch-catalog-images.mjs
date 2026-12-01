@@ -329,9 +329,14 @@ for (const kind of kinds) {
         }
         let found
         try {
-            found = fileTitle
-                ? { info: await commonsInfo(fileTitle.replace(/^File:/, '')), article: `https://commons.wikimedia.org/wiki/${encodeURIComponent(fileTitle.replace(/ /g, '_'))}`, term: fileTitle }
-                : await resolve(entry, kind)
+            if (fileTitle) {
+                const info = await commonsInfo(fileTitle.replace(/^File:/, ''))
+                found = info
+                    ? { info, article: `https://commons.wikimedia.org/wiki/${encodeURIComponent(fileTitle.replace(/ /g, '_'))}`, term: fileTitle }
+                    : { rejected: `file "${fileTitle}" is not on Commons` }
+            } else {
+                found = await resolve(entry, kind)
+            }
         } catch (error) {
             console.log(`REJECT ${entry.name} request failed: ${error.message}`)
             missed += 1

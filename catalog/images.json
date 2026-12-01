@@ -989,14 +989,6 @@
       "artist": "Hannahdownes",
       "article": "https://en.wikipedia.org/wiki/White_rice"
     },
-    "Orange": {
-      "slug": "orange",
-      "term": "orange fruit",
-      "file": "public/pictures/ingredients/Orange.jpg",
-      "source": "https://commons.wikimedia.org/wiki/File:Ambersweet_oranges.jpg",
-      "license": "Public domain",
-      "artist": "unknown"
-    },
     "Rice noodle": {
       "slug": "rice-noodle",
       "term": "Rice noodle",
