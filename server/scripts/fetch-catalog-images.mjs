@@ -262,10 +262,8 @@ const download = async (info, filePath, previousPath) => {
     //the photo that is already in place.
     await fs.writeFile(temporary, buffer)
     await fs.rename(temporary, target)
-    if (previousPath && previousPath !== target) {
-        await fs.rm(previousPath, { force: true })
-    }
-    return { target, extension, bytes: buffer.length }
+    const stale = previousPath && previousPath !== target ? previousPath : null
+    return { target, extension, bytes: buffer.length, stale }
 }
 
 const readJson = async name => JSON.parse(await fs.readFile(path.join(catalogDir, name), 'utf8'))
@@ -321,6 +319,7 @@ if (docOnly) {
     process.exit(0)
 }
 const taken = usedSlugs(images)
+const stalePaths = []
 let worked = 0
 let missed = 0
 
@@ -404,6 +403,9 @@ for (const kind of kinds) {
             source: info.descriptionurl, licence, artist, article: found.article
         })
         taken.add(slug)
+        if (saved.stale) {
+            stalePaths.push(saved.stale)
+        }
         worked += 1
         console.log(`OK ${entry.name} ${licence} ${found.article} ${Math.round(saved.bytes / 1024)} KB`)
         await sleep(DELAY_MS)
@@ -414,6 +416,11 @@ if (!dryRun) {
     await writeJson('dishes.json', catalog.dishes)
     await writeJson('ingredients.json', catalog.ingredients)
     await writeJson('images.json', images)
+    //Delete replaced photos only after the JSON that stops pointing at them is
+    //on disk: an interrupt leaves an orphan file, never a broken credit.
+    for (const stale of stalePaths) {
+        await fs.rm(stale, { force: true })
+    }
     await writeCreditsDoc(images)
 }
 console.log(`Done: ${worked} fetched, ${missed} left on the placeholder`)
