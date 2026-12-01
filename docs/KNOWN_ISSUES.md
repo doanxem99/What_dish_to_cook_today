@@ -5,18 +5,25 @@ can be picked up without re-reading the codebase.
 
 ## Correctness
 
-1. **Flutter display blocks are parsed but never drawn.** 
-   `flutter_web_dev/lib/classes/data/dish_detail.dart` fills `displayBlocks`, but
-   `dish_detail_page.dart` renders only name, short detail and ingredients. A dish with
-   paragraphs and images shows none of them. Add a widget that walks `displayBlocks`.
-2. **Comments have a backend but no working UI yet.**
-   `web_ui/src/components/comment_section.vue` is still a textarea with two dead buttons; the API
-   routes exist (`GET/POST/DELETE /api/dish/profile/comment*`). Plan 2 of the UI design wires it.
-3. **Votes have a backend but no UI yet.** `POST /api/dish/profile/vote/:dish_post_id` exists;
-   nothing in either client calls it. Plan 2 adds the control to dish detail.
-4. **Search box in the Vue navbar is still decorative.**
-   `web_ui/src/components/navbar.vue` has an input with no model or handler, although
-   `dish_server_action.searchDish` and the server routes now work. Plan 2 wires it.
+1. **Flutter display blocks are drawn on the routed screen.**
+   `flutter_web_dev/lib/screens/dish_detail_screen.dart:502` walks `post.blocks`, `:503` renders a
+   `text` block and `:518` renders an `image` block. The unrouted `lib/pages/` tree, whose
+   `dish_detail_page.dart` stopped at the name, detail and ingredients, had no inbound reference;
+   `lib/pages/dish_detail_page/` was deleted in the Phase 4 cleanup. Its `lib/pages/` siblings are
+   still unreferenced and were left in place.
+2. **Comments work in both clients.** `web_ui/src/views/dish_detail_view.vue:298` renders the
+   form and `:124` submits to `POST /api/dish/profile/comment/:id` (`:129`); the list follows at
+   `:315` and each own row deletes through `deleteComment` (`:137`). Flutter matches: the field is at
+   `flutter_web_dev/lib/screens/dish_detail_screen.dart:548` and `_submitComment` (`:183`) posts
+   the same route. The dead `web_ui/src/components/comment_section.vue` stub is deleted.
+3. **Votes work in both clients.** `web_ui/src/views/dish_detail_view.vue:215` binds the button to
+   `toggleVote` (`:147`), which posts `/api/dish/profile/vote/:id` (`:151`) and refreshes the
+   count. Flutter posts the same route from `_vote`
+   (`flutter_web_dev/lib/screens/dish_detail_screen.dart:285`), wired at `:409`.
+4. **The navbar search reaches the server.** `web_ui/src/components/navbar.vue:27` pushes
+   `/dishes?q=`, and `web_ui/src/views/dishes_view.vue:99` runs
+   `GET /api/dish/search/keyword/:q`. The unused `dish_server_action.searchDish` wrapper was
+   removed; `flutter_web_dev/lib/screens/dishes_screen.dart:73` calls the same endpoint directly.
 5. **Views count every read.** `getDishPostDetail` increments `views` even when the page is the
    editor loading the same post, so editing inflates views.
 
