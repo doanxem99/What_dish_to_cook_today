@@ -3,7 +3,7 @@ const assert = require('node:assert')
 const fs = require('node:fs')
 const path = require('node:path')
 const { slugify, isAllowedLicence, normaliseLicence, creditRow } = require('../config/catalog/images')
-const { loadCatalog } = require('../config/catalog')
+const { loadCatalog, imageCredit } = require('../config/catalog')
 
 test('slugify folds Vietnamese diacritics', () => {
     assert.strictEqual(slugify('Bún bò Huế'), 'bun-bo-hue')
@@ -56,6 +56,15 @@ test('creditRow refuses a missing source or artist', () => {
     assert.throws(() => creditRow({ ...input, artist: '  ' }), /artist/)
     assert.throws(() => creditRow({ ...input, file: '' }), /file/)
     assert.throws(() => creditRow({ ...input, article: '' }), /article/)
+})
+
+test('imageCredit returns the credit for a known photo and null otherwise', () => {
+    const credit = imageCredit('dish', 'Hue beef noodle soup')
+    assert.strictEqual(credit.license, 'CC BY 3.0')
+    assert.strictEqual(credit.artist, 'Kham Tran - www.khamtran.com')
+    assert.match(credit.source, /^https:\/\/commons\.wikimedia\.org\//)
+    assert.strictEqual(imageCredit('dish', 'A user dish with no photo'), null)
+    assert.strictEqual(imageCredit('ingredient', 'Dashi stock'), null)
 })
 
 test('every stored image has an allowed licence and a matching credit row', () => {

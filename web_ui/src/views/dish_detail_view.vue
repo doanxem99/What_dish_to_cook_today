@@ -5,6 +5,7 @@ import { useI18n } from '../i18n'
 import { useAuthStore } from '../assets/store/auth_store'
 import { usePantryStore } from '../assets/store/pantry_store'
 import serverInfo from '../assets/js/server_info.js'
+import { creditLine } from '../assets/js/photo_credit.js'
 
 export default {
   data() {
@@ -47,6 +48,7 @@ export default {
   mounted() { this.load() },
   methods: {
     image(path) { return serverInfo.getImage(path, 'dish') },
+    photoCredit(credit) { return creditLine(this.t, credit) },
     blockText(block) {
       return this.locale === 'vi' && block.text_vi ? block.text_vi : block.text
     },
@@ -238,12 +240,17 @@ export default {
             >{{ t('common.edit') }}</router-link>
           </div>
         </div>
-        <img
-          v-if="post.profile_image"
-          class="mt-4 w-full max-h-64 object-cover rounded"
-          :src="image(post.profile_image)"
-          alt=""
-        />
+        <figure v-if="post.profile_image" class="mt-4">
+          <img
+            class="w-full max-h-64 object-cover rounded"
+            :src="image(post.profile_image)"
+            alt=""
+          />
+          <figcaption v-if="post.image_credit" class="text-xs mt-1" style="color: var(--board-dim)">
+            {{ photoCredit(post.image_credit) }}
+            <a class="link" :href="post.image_credit.source" target="_blank" rel="noopener noreferrer">{{ t('dish.photoSource') }}</a>
+          </figcaption>
+        </figure>
         <div v-if="post.images && post.images.length" class="flex gap-2 mt-3 overflow-x-auto">
           <img
             v-for="(path, index) in post.images"

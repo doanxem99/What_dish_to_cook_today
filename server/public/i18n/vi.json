@@ -67,6 +67,8 @@
   "dish.yourVersion": "Bạn đã viết một phiên bản của món này.",
   "dish.showYours": "Mở phiên bản của bạn",
   "dish.notFound": "Món này không còn tồn tại.",
+  "dish.photoCredit": "Ảnh: {author} · {license}",
+  "dish.photoSource": "Nguồn",
   "edit.newDish": "Món mới",
   "edit.nameEn": "Tên (tiếng Anh)",
   "edit.nameVi": "Tên (tiếng Việt)",

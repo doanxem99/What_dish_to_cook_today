@@ -3,6 +3,7 @@ import { api } from '../api'
 import { useI18n } from '../i18n'
 import { useAuthStore } from '../assets/store/auth_store'
 import serverInfo from '../assets/js/server_info.js'
+import { creditLine } from '../assets/js/photo_credit.js'
 
 export default {
   data() {
@@ -20,6 +21,7 @@ export default {
   mounted() { this.load() },
   methods: {
     image(path) { return serverInfo.getImage(path, 'ingredient') },
+    photoCredit(credit) { return creditLine(this.t, credit) },
     blockText(block) {
       return this.locale === 'vi' && block.text_vi ? block.text_vi : block.text
     },
@@ -66,7 +68,13 @@ export default {
       </p>
 
       <div class="ingredient-hero mt-4">
-        <img v-if="post && post.profile_image" :src="image(post.profile_image)" alt="" />
+        <figure v-if="post && post.profile_image">
+          <img :src="image(post.profile_image)" alt="" />
+          <figcaption v-if="post.image_credit" class="text-xs mt-1" style="color: var(--board-dim)">
+            {{ photoCredit(post.image_credit) }}
+            <a class="link" :href="post.image_credit.source" target="_blank" rel="noopener noreferrer">{{ t('dish.photoSource') }}</a>
+          </figcaption>
+        </figure>
         <div>
           <div v-if="ingredient.nutrition && ingredient.nutrition.per_100g" class="ruled p-4">
             <h2 class="eyebrow">{{ t('edit.nutrition') }} (100 g)</h2>

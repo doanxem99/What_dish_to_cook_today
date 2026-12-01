@@ -42,4 +42,29 @@ const loadCatalog = function()
     }
 }
 
-module.exports = { loadCatalog, validateCatalog }
+//Images are read once per process: credit lookups run on every detail request.
+let imagesCache = null
+const loadImages = function()
+{
+    if (!imagesCache) {
+        imagesCache = readJson('images.json')
+    }
+    return imagesCache
+}
+
+//Credit for one catalog photo, or null when the entry has none (user uploads, placeholders).
+const imageCredit = function(kind, name)
+{
+    const group = kind === 'ingredient' ? 'ingredients' : 'dishes'
+    const entry = loadImages()[group][name]
+    if (!entry) {
+        return null
+    }
+    return {
+        artist: entry.artist,
+        license: entry.license,
+        source: entry.source
+    }
+}
+
+module.exports = { loadCatalog, validateCatalog, imageCredit }
