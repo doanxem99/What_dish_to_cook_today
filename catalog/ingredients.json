@@ -16,7 +16,7 @@
         "sodium": 66
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/beef.jpg"
   },
   {
     "name": "Pork",
@@ -54,7 +54,7 @@
         "sodium": 45
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/chicken.jpg"
   },
   {
     "name": "Fish",
@@ -149,7 +149,7 @@
         "sodium": 9
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/rice-noodle.jpg"
   },
   {
     "name": "Rice vermicelli",
@@ -567,7 +567,7 @@
         "sodium": 7851
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/fish-sauce.jpg"
   },
   {
     "name": "Soy sauce",
@@ -605,7 +605,7 @@
         "sodium": 1
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/sugar.jpg"
   },
   {
     "name": "Salt",
@@ -719,7 +719,7 @@
         "sodium": 0
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/rice-flour.jpg"
   },
   {
     "name": "Pork ribs",
@@ -738,7 +738,7 @@
         "sodium": 81
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/pork-ribs.jpg"
   },
   {
     "name": "Ground pork",
@@ -757,7 +757,7 @@
         "sodium": 54
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/ground-pork.jpg"
   },
   {
     "name": "Duck",
@@ -776,7 +776,7 @@
         "sodium": 74
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/duck.jpg"
   },
   {
     "name": "Squid",
@@ -795,7 +795,7 @@
         "sodium": 44
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/squid.jpg"
   },
   {
     "name": "Crab",
@@ -814,7 +814,7 @@
         "sodium": 293
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/crab.jpg"
   },
   {
     "name": "Clams",
@@ -833,7 +833,7 @@
         "sodium": 601
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/clams.jpg"
   },
   {
     "name": "Tofu",
@@ -852,7 +852,7 @@
         "sodium": 14
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/tofu.jpg"
   },
   {
     "name": "Eggplant",
@@ -871,7 +871,7 @@
         "sodium": 2
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/eggplant.jpg"
   },
   {
     "name": "Bitter melon",
@@ -890,7 +890,7 @@
         "sodium": 5
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/bitter-melon.jpg"
   },
   {
     "name": "Bottle gourd",
@@ -909,7 +909,7 @@
         "sodium": 2
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/bottle-gourd.jpg"
   },
   {
     "name": "Pumpkin",
@@ -928,7 +928,7 @@
         "sodium": 1
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/pumpkin.jpg"
   },
   {
     "name": "Cabbage",
@@ -947,7 +947,7 @@
         "sodium": 18
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/cabbage.jpg"
   },
   {
     "name": "Banana blossom",
@@ -966,7 +966,7 @@
         "sodium": 320
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/banana-blossom.jpg"
   },
   {
     "name": "Lotus root",
@@ -985,7 +985,7 @@
         "sodium": 40
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/lotus-root.jpg"
   },
   {
     "name": "Bamboo shoots",
@@ -1004,7 +1004,7 @@
         "sodium": 4
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/bamboo-shoots.jpg"
   },
   {
     "name": "Wood ear mushroom",
@@ -1023,7 +1023,7 @@
         "sodium": 35
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/wood-ear-mushroom.jpg"
   },
   {
     "name": "Straw mushroom",
@@ -1042,7 +1042,7 @@
         "sodium": 384
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/straw-mushroom.jpg"
   },
   {
     "name": "Glass noodle",
@@ -1061,7 +1061,7 @@
         "sodium": 10
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/glass-noodle.jpg"
   },
   {
     "name": "Sticky rice",
@@ -1080,7 +1080,7 @@
         "sodium": 7
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/sticky-rice.jpg"
   },
   {
     "name": "Glutinous rice flour",
@@ -1099,7 +1099,7 @@
         "sodium": 6
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/glutinous-rice-flour.jpg"
   },
   {
     "name": "Sesame seeds",
@@ -1118,7 +1118,7 @@
         "sodium": 11
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/sesame-seeds.jpg"
   },
   {
     "name": "Peanuts",
@@ -1137,7 +1137,7 @@
         "sodium": 18
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/peanuts.jpg"
   },
   {
     "name": "Shallot",
@@ -1156,7 +1156,7 @@
         "sodium": 12
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/shallot.jpg"
   },
   {
     "name": "Chili",
@@ -1175,7 +1175,7 @@
         "sodium": 9
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/chili.jpg"
   },
   {
     "name": "Lime",
@@ -1194,7 +1194,7 @@
         "sodium": 2
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/lime.jpg"
   },
   {
     "name": "Oyster sauce",
@@ -1213,7 +1213,7 @@
         "sodium": 2733
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/oyster-sauce.jpg"
   },
   {
     "name": "Bok choy",
@@ -1232,7 +1232,7 @@
         "sodium": 65
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/bok-choy.jpg"
   },
   {
     "name": "Shaoxing wine",
@@ -1251,7 +1251,7 @@
         "sodium": 600
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/shaoxing-wine.jpg"
   },
   {
     "name": "Five-spice powder",
@@ -1270,7 +1270,7 @@
         "sodium": 40
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/five-spice-powder.jpg"
   },
   {
     "name": "Sichuan pepper",
@@ -1289,7 +1289,7 @@
         "sodium": 20
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/sichuan-pepper.jpg"
   },
   {
     "name": "Wonton wrappers",
@@ -1308,7 +1308,7 @@
         "sodium": 572
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/wonton-wrappers.jpg"
   },
   {
     "name": "Wheat noodles",
@@ -1327,7 +1327,7 @@
         "sodium": 21
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/wheat-noodles.jpg"
   },
   {
     "name": "Cornstarch",
@@ -1346,7 +1346,7 @@
         "sodium": 9
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/cornstarch.jpg"
   },
   {
     "name": "Sesame oil",
@@ -1365,7 +1365,7 @@
         "sodium": 0
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/sesame-oil.png"
   },
   {
     "name": "Hoisin sauce",
@@ -1384,7 +1384,7 @@
         "sodium": 1615
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/hoisin-sauce.jpg"
   },
   {
     "name": "Red curry paste",
@@ -1403,7 +1403,7 @@
         "sodium": 3500
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/red-curry-paste.jpg"
   },
   {
     "name": "Green curry paste",
@@ -1422,7 +1422,7 @@
         "sodium": 3800
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/green-curry-paste.jpg"
   },
   {
     "name": "Galangal",
@@ -1441,7 +1441,7 @@
         "sodium": 5
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/galangal.png"
   },
   {
     "name": "Palm sugar",
@@ -1460,7 +1460,7 @@
         "sodium": 30
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/palm-sugar.jpg"
   },
   {
     "name": "Kimchi",
@@ -1479,7 +1479,7 @@
         "sodium": 498
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/kimchi.jpg"
   },
   {
     "name": "Gochujang",
@@ -1498,7 +1498,7 @@
         "sodium": 3500
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/gochujang.jpg"
   },
   {
     "name": "Gochugaru",
@@ -1517,7 +1517,7 @@
         "sodium": 50
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/gochugaru.jpg"
   },
   {
     "name": "Korean rice cakes",
@@ -1536,7 +1536,7 @@
         "sodium": 10
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/korean-rice-cakes.jpg"
   },
   {
     "name": "Nori",
@@ -1555,7 +1555,7 @@
         "sodium": 1100
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/nori.jpg"
   },
   {
     "name": "Miso",
@@ -1574,7 +1574,7 @@
         "sodium": 3728
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/miso.jpg"
   },
   {
     "name": "Dashi stock",
@@ -1612,7 +1612,7 @@
         "sodium": 732
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/panko.png"
   },
   {
     "name": "Mirin",
@@ -1631,7 +1631,7 @@
         "sodium": 10
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/mirin.jpg"
   },
   {
     "name": "Udon",
@@ -1650,7 +1650,7 @@
         "sodium": 200
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/udon.jpg"
   },
   {
     "name": "Soba",
@@ -1669,7 +1669,7 @@
         "sodium": 792
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/soba.jpg"
   },
   {
     "name": "Japanese short-grain rice",
@@ -1707,7 +1707,7 @@
         "sodium": 3390
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/wasabi.jpg"
   },
   {
     "name": "Doubanjiang",
@@ -1726,7 +1726,7 @@
         "sodium": 6500
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/doubanjiang.jpg"
   },
   {
     "name": "Rice vinegar",
@@ -1745,7 +1745,7 @@
         "sodium": 2
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/rice-vinegar.jpg"
   },
   {
     "name": "Wheat flour",
@@ -1764,7 +1764,7 @@
         "sodium": 2
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/wheat-flour.jpg"
   },
   {
     "name": "Mango",
@@ -1783,7 +1783,7 @@
         "sodium": 1
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/mango.jpg"
   },
   {
     "name": "Curry powder",
@@ -1802,7 +1802,7 @@
         "sodium": 52
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/curry-powder.jpg"
   },
   {
     "name": "Potato",
@@ -1821,7 +1821,7 @@
         "sodium": 6
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/potato.jpg"
   },
   {
     "name": "Green papaya",
@@ -1859,7 +1859,7 @@
         "sodium": 4000
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/doenjang.jpg"
   },
   {
     "name": "Thai eggplant",
@@ -1878,7 +1878,7 @@
         "sodium": 2
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/thai-eggplant.jpg"
   },
   {
     "name": "Chinese broccoli",
@@ -1897,7 +1897,7 @@
         "sodium": 7
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/chinese-broccoli.jpg"
   },
   {
     "name": "Mint",
@@ -1916,6 +1916,6 @@
         "sodium": 30
       }
     },
-    "image": ""
+    "image": "public/pictures/ingredients/mint.jpg"
   }
 ]

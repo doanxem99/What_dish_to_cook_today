@@ -97,35 +97,101 @@ Licences that forbid commercial reuse or modification (NC, ND) are not accepted.
 | Entry | File | Licence | Author | Source | Article |
 |---|---|---|---|---|---|
 | Baguette | public/pictures/ingredients/baguette.jpg | by 2.0 | Berries.com | https://www.flickr.com/photos/126560659@N06/16613095884 |  |
+| Bamboo shoots | public/pictures/ingredients/bamboo-shoots.jpg | CC BY-SA 2.5 | Haragayato | https://commons.wikimedia.org/wiki/File:Bamboo_sprout2.JPG | https://en.wikipedia.org/wiki/Bamboo_shoot |
+| Banana blossom | public/pictures/ingredients/banana-blossom.jpg | CC BY 4.0 | ImagePerson | https://commons.wikimedia.org/wiki/File:Banana_blossom_pod.jpg | https://commons.wikimedia.org/wiki/File%3ABanana_blossom_pod.jpg |
 | Bean sprouts | public/pictures/ingredients/bean-sprouts.jpg | by-sa 2.0 | conskeptical | https://www.flickr.com/photos/32751486@N00/2343262086 |  |
+| Beef | public/pictures/ingredients/beef.jpg | CC BY-SA 4.0 | Halima Waziri | https://commons.wikimedia.org/wiki/File:Raw_beef.jpg | https://commons.wikimedia.org/wiki/File%3ARaw_beef.jpg |
+| Bitter melon | public/pictures/ingredients/bitter-melon.jpg | CC BY 3.0 | Challiyan at Malayalam Wikipedia | https://commons.wikimedia.org/wiki/File:Bittergourd.jpg | https://vi.wikipedia.org/wiki/Kh%E1%BB%95_qua |
 | Black pepper | public/pictures/ingredients/black-pepper.jpg | by 2.0 | jeffreyw | https://www.flickr.com/photos/7927684@N03/7104077479 |  |
+| Bok choy | public/pictures/ingredients/bok-choy.jpg | CC BY 2.0 | spurekar | https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg | https://en.wikipedia.org/wiki/Bok_choy |
+| Bottle gourd | public/pictures/ingredients/bottle-gourd.jpg | CC BY 2.0 | Yoko Nekonomania | https://commons.wikimedia.org/wiki/File:Bottle_Gourd_-_Flickr_-_nekonomania.jpg | https://commons.wikimedia.org/wiki/File%3ABottle_Gourd_-_Flickr_-_nekonomania.jpg |
+| Cabbage | public/pictures/ingredients/cabbage.jpg | Public domain | Bill Tarpenning | https://commons.wikimedia.org/wiki/File:Cabbage.jpg | https://vi.wikipedia.org/wiki/C%E1%BA%A3i_b%E1%BA%AFp |
 | Carrot | public/pictures/ingredients/carrot.jpg | by 2.0 | Nisha A | https://www.flickr.com/photos/87718306@N00/2336528175 |  |
+| Chicken | public/pictures/ingredients/chicken.jpg | CC BY-SA 3.0 | Bhaskaranaidu | https://commons.wikimedia.org/wiki/File:Raw_chicken.jpg | https://commons.wikimedia.org/wiki/File%3ARaw_chicken.jpg |
+| Chili | public/pictures/ingredients/chili.jpg | CC BY-SA 4.0 | Rotadefterim | https://commons.wikimedia.org/wiki/File:Man_turns_drying_chili_peppers,_Turkey.jpg | https://commons.wikimedia.org/wiki/File:Man_turns_drying_chili_peppers,_Turkey.jpg |
+| Chinese broccoli | public/pictures/ingredients/chinese-broccoli.jpg | CC BY-SA 4.0 | Nthaci | https://commons.wikimedia.org/wiki/File:Gai_lan.jpg | https://commons.wikimedia.org/wiki/File%3AGai_lan.jpg |
 | Cilantro | public/pictures/ingredients/cilantro.jpg | by 2.0 | nyaa_birdies_perch | https://www.flickr.com/photos/94862897@N00/2605744986 |  |
+| Clams | public/pictures/ingredients/clams.jpg | CC BY-SA 4.0 | Pratishkhedekar | https://commons.wikimedia.org/wiki/File:Clams,_Mumbai_seafood_02.jpg | https://commons.wikimedia.org/wiki/File:Clams,_Mumbai_seafood_02.jpg |
 | Coconut milk | public/pictures/ingredients/coconut-milk.jpg | by 2.0 | John Revo Puno | https://www.flickr.com/photos/80081066@N08/8288386803 |  |
-| Cooking oil | public/pictures/ingredients/cooking-oil.jpg | by-nc-sa 2.0 | MissionControl | https://www.flickr.com/photos/41894169961@N01/2138987790 |  |
+| Cooking oil | public/pictures/ingredients/cooking-oil.jpg | CC BY-SA 2.0 | Adam Engelhart | https://commons.wikimedia.org/wiki/File:Peanut_oil_bottle.jpg | https://commons.wikimedia.org/wiki/File%3APeanut_oil_bottle.jpg |
+| Cornstarch | public/pictures/ingredients/cornstarch.jpg | CC BY-SA 3.0 | Picasa author kalaya | https://commons.wikimedia.org/wiki/File:Cornstarch_mixed_with_water.jpg | https://commons.wikimedia.org/wiki/File:Cornstarch_mixed_with_water.jpg |
+| Crab | public/pictures/ingredients/crab.jpg | CC BY-SA 3.0 | Brocken Inaglory | https://commons.wikimedia.org/wiki/File:Crab_Carpilius_convexus.jpg | https://commons.wikimedia.org/wiki/File:Crab_Carpilius_convexus.jpg |
 | Cucumber | public/pictures/ingredients/cucumber.jpg | by-sa 2.0 | David Davies | https://www.flickr.com/photos/44124390461@N01/4782586685 |  |
+| Curry powder | public/pictures/ingredients/curry-powder.jpg | CC BY-SA 3.0 | Thomas Steiner | https://commons.wikimedia.org/wiki/File:Curry_powder_in_the_spice-bazaar_in_Istanbul.jpg | https://en.wikipedia.org/wiki/Curry_powder |
 | Daikon | public/pictures/ingredients/daikon.jpg | by-sa 2.0 | avlxyz | https://www.flickr.com/photos/10559879@N00/2553660622 |  |
-| Egg | public/pictures/ingredients/egg.jpg | by-nc 2.0 | Shirelae | https://www.flickr.com/photos/65802246@N02/25775557610 |  |
-| Fish | public/pictures/ingredients/fish.jpg | by-nc-nd 2.0 | gerrypopplestone | https://www.flickr.com/photos/50058453@N00/49004530898 |  |
+| Doenjang | public/pictures/ingredients/doenjang.jpg | CC BY-SA 2.0 kr | 국립국어원 | https://commons.wikimedia.org/wiki/File:Doenjang_(cropped).jpg | https://commons.wikimedia.org/wiki/File:Doenjang_(cropped).jpg |
+| Doubanjiang | public/pictures/ingredients/doubanjiang.jpg | CC BY 3.0 | Badagnani | https://commons.wikimedia.org/wiki/File:Doubanjiang.jpg | https://commons.wikimedia.org/wiki/File:Doubanjiang.jpg |
+| Duck | public/pictures/ingredients/duck.jpg | CC BY-SA 4.0 | FASTILY | https://commons.wikimedia.org/wiki/File:Duck_meat_1_2017-03-13.jpg | https://commons.wikimedia.org/wiki/File:Duck_meat_1_2017-03-13.jpg |
+| Egg | public/pictures/ingredients/egg.jpg | CC BY-SA 4.0 | Krzysztof Golik | https://commons.wikimedia.org/wiki/File:Egg_cartons_with_chicken_eggs_01.jpg | https://commons.wikimedia.org/wiki/File%3AEgg_cartons_with_chicken_eggs_01.jpg |
+| Eggplant | public/pictures/ingredients/eggplant.jpg | CC BY-SA 3.0 | Bùi Thụy Đào Nguyên | https://commons.wikimedia.org/wiki/File:L%C3%A1_v%C3%A0_qu%E1%BA%A3_c%C3%A0_t%C3%ADm.jpg | https://vi.wikipedia.org/wiki/C%C3%A0_t%C3%ADm |
+| Fish | public/pictures/ingredients/fish.jpg | CC BY-SA 4.0 | PattayaPatrol | https://commons.wikimedia.org/wiki/File:DSC_9979_Fresh_whole_fish_displayed_on_a_decorative_plate_at_a_market_tagged_with_a_price_marker.jpg | https://commons.wikimedia.org/wiki/File:DSC_9979_Fresh_whole_fish_displayed_on_a_decorative_plate_at_a_market_tagged_with_a_price_marker.jpg |
+| Fish sauce | public/pictures/ingredients/fish-sauce.jpg | CC BY-SA 4.0 | Assassas77 | https://commons.wikimedia.org/wiki/File:Sauce_de_poisson.jpg | https://en.wikipedia.org/wiki/Fish_sauce |
+| Five-spice powder | public/pictures/ingredients/five-spice-powder.jpg | Public domain | w:en:User:Leadehua | https://commons.wikimedia.org/wiki/File:Five_spice_powder.jpg | https://en.wikipedia.org/wiki/Five-spice_powder |
+| Galangal | public/pictures/ingredients/galangal.png | Public domain | Piano non troppo (talk) | https://commons.wikimedia.org/wiki/File:Galangal_ready_for_preparation.png | https://commons.wikimedia.org/wiki/File:Galangal_ready_for_preparation.png |
 | Garlic | public/pictures/ingredients/garlic.jpg | cc0 1.0 | Image Catalog | https://www.flickr.com/photos/132795455@N08/17665945114 |  |
 | Ginger | public/pictures/ingredients/ginger.jpg | by-sa 2.0 | Kjokkenutstyr.net | https://www.flickr.com/photos/146966953@N02/37310945730 |  |
-| Lemongrass | public/pictures/ingredients/lemongrass.jpg | by-nc-sa 2.0 | Thai Food Blog | https://www.flickr.com/photos/9810339@N06/9226562649 |  |
-| Mung bean | public/pictures/ingredients/mung-bean.jpg | by-nc-nd 2.0 | World Bank Photo Collection | https://www.flickr.com/photos/10816734@N03/10476005835 |  |
+| Glass noodle | public/pictures/ingredients/glass-noodle.jpg | CC BY 4.0 | 토리랑 | https://commons.wikimedia.org/wiki/File:Cooked_dangmyeon.jpg | https://en.wikipedia.org/wiki/Glass_noodles |
+| Glutinous rice flour | public/pictures/ingredients/glutinous-rice-flour.jpg | CC BY-SA 2.0 kr | 국립국어원 | https://commons.wikimedia.org/wiki/File:Chapssal_(glutinous_rice).jpg | https://en.wikipedia.org/wiki/Glutinous_rice |
+| Gochugaru | public/pictures/ingredients/gochugaru.jpg | CC BY 2.0 | Stacy Spensley | https://commons.wikimedia.org/wiki/File:Gochugaru.jpg | https://commons.wikimedia.org/wiki/File%3AGochugaru.jpg |
+| Gochujang | public/pictures/ingredients/gochujang.jpg | CC BY-SA 2.0 | johl | https://commons.wikimedia.org/wiki/File:Kimchi_and_Gochujang_by_johl.jpg | https://commons.wikimedia.org/wiki/File:Kimchi_and_Gochujang_by_johl.jpg |
+| Green curry paste | public/pictures/ingredients/green-curry-paste.jpg | CC BY-SA 3.0 | Takeaway | https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_and_roti.jpg | https://en.wikipedia.org/wiki/Green_curry |
+| Ground pork | public/pictures/ingredients/ground-pork.jpg | CC0 | Fumikas Sagisavas | https://commons.wikimedia.org/wiki/File:Pork_mince.jpg | https://commons.wikimedia.org/wiki/File%3APork_mince.jpg |
+| Hoisin sauce | public/pictures/ingredients/hoisin-sauce.jpg | CC BY-SA 2.0 | allen watkin from London, UK | https://commons.wikimedia.org/wiki/File:Hoisin_sauce_1.jpg | https://en.wikipedia.org/wiki/Hoisin_sauce |
+| Kimchi | public/pictures/ingredients/kimchi.jpg | CC BY-SA 4.0 | AhmadElq | https://commons.wikimedia.org/wiki/File:Korean_Kimchi.jpg | https://commons.wikimedia.org/wiki/File:Korean_Kimchi.jpg |
+| Korean rice cakes | public/pictures/ingredients/korean-rice-cakes.jpg | CC BY 2.0 | Hyeon-Jeong Suk | https://commons.wikimedia.org/wiki/File:Pink_seolgitteok_cake.jpg | https://en.wikipedia.org/wiki/Rice_cake |
+| Lemongrass | public/pictures/ingredients/lemongrass.jpg | CC BY-SA 4.0 | Stephanie cheks | https://commons.wikimedia.org/wiki/File:Cymbopogon_citratus_(_Lemon_grass).jpg | https://commons.wikimedia.org/wiki/File%3ACymbopogon_citratus_(_Lemon_grass).jpg |
+| Lime | public/pictures/ingredients/lime.jpg | CC BY-SA 4.0 | Ivar Leidus | https://commons.wikimedia.org/wiki/File:Lime_-_whole_and_halved.jpg | https://commons.wikimedia.org/wiki/File:Lime_-_whole_and_halved.jpg |
+| Lotus root | public/pictures/ingredients/lotus-root.jpg | CC BY-SA 2.0 | FotoosRobin | https://commons.wikimedia.org/wiki/File:Lotus_root.jpg | https://commons.wikimedia.org/wiki/File%3ALotus_root.jpg |
+| Mango | public/pictures/ingredients/mango.jpg | CC BY-SA 4.0 | Ivar Leidus | https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg | https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg |
+| Mint | public/pictures/ingredients/mint.jpg | CC BY-SA 4.0 | Commonists | https://commons.wikimedia.org/wiki/File:Mint_leaves_(Mentha_spicata).jpg | https://commons.wikimedia.org/wiki/File:Mint_leaves_(Mentha_spicata).jpg |
+| Mirin | public/pictures/ingredients/mirin.jpg | CC BY 3.0 | Badagnani | https://commons.wikimedia.org/wiki/File:Mirinbowl.jpg | https://commons.wikimedia.org/wiki/File:Mirinbowl.jpg |
+| Miso | public/pictures/ingredients/miso.jpg | CC0 | https://publicdomainq.net/miso-0018849/ | https://commons.wikimedia.org/wiki/File:Miso_001.jpg | https://commons.wikimedia.org/wiki/File%3AMiso_001.jpg |
+| Mung bean | public/pictures/ingredients/mung-bean.jpg | CC BY-SA 4.0 | Ivar Leidus | https://commons.wikimedia.org/wiki/File:Mung_beans_(Vigna_radiata).jpg | https://en.wikipedia.org/wiki/Mung_bean |
+| Nori | public/pictures/ingredients/nori.jpg | CC BY-SA 3.0 | Alice Wiegand, (Lyzzy) | https://commons.wikimedia.org/wiki/File:Nori.jpg | https://commons.wikimedia.org/wiki/File:Nori.jpg |
 | Okra | public/pictures/ingredients/okra.jpg | by 2.0 | starpause kid | https://www.flickr.com/photos/58972197@N00/8337003442 |  |
-| Onion | public/pictures/ingredients/onion.jpg | by-nc-nd 2.0 | nebarnix | https://www.flickr.com/photos/70259473@N00/401698498 |  |
+| Onion | public/pictures/ingredients/onion.jpg | CC BY-SA 3.0 | Colin | https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg | https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg |
 | Orange | public/pictures/ingredients/Orange.jpg | Public domain | unknown | https://commons.wikimedia.org/wiki/File:Ambersweet_oranges.jpg |  |
+| Oyster sauce | public/pictures/ingredients/oyster-sauce.jpg | CC BY-SA 3.0 | Gossipguy | https://commons.wikimedia.org/wiki/File:OysterSauce2.jpg | https://en.wikipedia.org/wiki/Oyster_sauce |
+| Palm sugar | public/pictures/ingredients/palm-sugar.jpg | CC BY 3.0 | Badagnani | https://commons.wikimedia.org/wiki/File:Palmsugar.jpg | https://en.wikipedia.org/wiki/Palm_sugar |
+| Panko | public/pictures/ingredients/panko.png | CC BY-SA 4.0 | Aminmousavi.panko | https://commons.wikimedia.org/wiki/File:Panko-japanese.png | https://commons.wikimedia.org/wiki/File%3APanko-japanese.png |
+| Peanuts | public/pictures/ingredients/peanuts.jpg | CC BY-SA 4.0 | Ivar Leidus | https://commons.wikimedia.org/wiki/File:Peanuts_(Arachis_hypogaea)_-_in_shell,_shell_cracked_open,_shelled,_peeled.jpg | https://commons.wikimedia.org/wiki/File:Peanuts_(Arachis_hypogaea)_-_in_shell,_shell_cracked_open,_shelled,_peeled.jpg |
 | Pineapple | public/pictures/ingredients/pineapple.jpg | by 2.0 | Horia Varlan | https://www.flickr.com/photos/10361931@N06/4273119593 |  |
 | Pork | public/pictures/ingredients/pork.jpg | by 2.0 | sporkist | https://www.flickr.com/photos/17879025@N00/2863740526 |  |
-| Rice | public/pictures/ingredients/rice.jpg | by-nc-nd 2.0 | Allan Reyes | https://www.flickr.com/photos/11949088@N00/256189794 |  |
+| Pork ribs | public/pictures/ingredients/pork-ribs.jpg | CC BY-SA 3.0 | Gunawan Kartapranata | https://commons.wikimedia.org/wiki/File:Balinese_Roasted_Pork_Ribs_-_Iga_Babi_Panggang_Bali.JPG | https://en.wikipedia.org/wiki/Pork_ribs |
+| Potato | public/pictures/ingredients/potato.jpg | CC BY-SA 4.0 | Bff | https://commons.wikimedia.org/wiki/File:Solanum_tuberosum_Red_Scarlett20170523_7825.jpg | https://commons.wikimedia.org/wiki/File%3ASolanum_tuberosum_Red_Scarlett20170523_7825.jpg |
+| Pumpkin | public/pictures/ingredients/pumpkin.jpg | CC BY 4.0 | Missvain | https://commons.wikimedia.org/wiki/File:Pumpkins_at_Whole_Foods_in_Sonoma,_California_-_September_2022_-_Sarah_Stierch.jpg | https://commons.wikimedia.org/wiki/File%3APumpkins_at_Whole_Foods_in_Sonoma%2C_California_-_September_2022_-_Sarah_Stierch.jpg |
+| Red curry paste | public/pictures/ingredients/red-curry-paste.jpg | CC BY-SA 3.0 | Takeaway | https://commons.wikimedia.org/wiki/File:Kaeng_phet_mu.jpg | https://en.wikipedia.org/wiki/Red_curry |
+| Rice | public/pictures/ingredients/rice.jpg | CC BY-SA 4.0 | Hannahdownes | https://commons.wikimedia.org/wiki/File:Half_a_cup_of_rice._Brown_rice_is_the_best_choice.JPG | https://en.wikipedia.org/wiki/White_rice |
+| Rice flour | public/pictures/ingredients/rice-flour.jpg | CC BY-SA 2.0 | FotoosVanRobin | https://commons.wikimedia.org/wiki/File:Two_kinds_of_rice_flour.jpg | https://en.wikipedia.org/wiki/Rice_flour |
+| Rice noodle | public/pictures/ingredients/rice-noodle.jpg | CC BY-SA 3.0 | Popo le Chien | https://commons.wikimedia.org/wiki/File:Rice_vermicelli.jpg | https://en.wikipedia.org/wiki/Rice_noodles |
 | Rice paper | public/pictures/ingredients/rice-paper.jpg | by-sa 2.0 | Charles Haynes | https://www.flickr.com/photos/87232391@N00/4265578875 |  |
 | Rice vermicelli | public/pictures/ingredients/rice-vermicelli.jpg | by-sa 2.0 | avlxyz | https://www.flickr.com/photos/10559879@N00/649376068 |  |
+| Rice vinegar | public/pictures/ingredients/rice-vinegar.jpg | CC0 | Sotaque | https://commons.wikimedia.org/wiki/File:Rice_vinegar.jpg | https://en.wikipedia.org/wiki/Rice_vinegar |
 | Salt | public/pictures/ingredients/salt.jpg | by 2.0 | TheBoth | https://www.flickr.com/photos/7503706@N06/6979209436 |  |
-| Scallion | public/pictures/ingredients/scallion.jpg | by-nc-sa 2.0 | Phoebe Lim | https://www.flickr.com/photos/71837271@N00/15341909442 |  |
-| Shrimp | public/pictures/ingredients/shrimp.jpg | by-nc 2.0 | babe_kl | https://www.flickr.com/photos/14183017@N00/9460728738 |  |
-| Soy sauce | public/pictures/ingredients/soy-sauce.jpg | by-nc-sa 2.0 | UweBKK (α 77 on ) | https://www.flickr.com/photos/8136604@N05/18056838002 |  |
-| Star anise | public/pictures/ingredients/star-anise.jpg | by-nc 2.0 | avlxyz | https://www.flickr.com/photos/10559879@N00/17536890849 |  |
-| Tamarind | public/pictures/ingredients/tamarind.jpg | by-nc-nd 2.0 | su-lin | https://www.flickr.com/photos/15157510@N00/2524023775 |  |
-| Thai basil | public/pictures/ingredients/thai-basil.jpg | by-nc 2.0 | Jeremy Brooks | https://www.flickr.com/photos/85853333@N00/4217459477 |  |
-| Tomato | public/pictures/ingredients/tomato.jpg | by-nc 2.0 | Chiot's Run | https://www.flickr.com/photos/34912142@N03/4863202821 |  |
+| Scallion | public/pictures/ingredients/scallion.jpg | CC0 | Daderot | https://commons.wikimedia.org/wiki/File:Scallions_-_Massachusetts.jpg | https://commons.wikimedia.org/wiki/File%3AScallions_-_Massachusetts.jpg |
+| Sesame oil | public/pictures/ingredients/sesame-oil.png | Public domain | Itineranttrader | https://commons.wikimedia.org/wiki/File:SesameSeedOil.png | https://en.wikipedia.org/wiki/Sesame_oil |
+| Sesame seeds | public/pictures/ingredients/sesame-seeds.jpg | CC BY-SA 3.0 | Sanjay ach | https://commons.wikimedia.org/wiki/File:Sa_white_sesame_seeds.jpg | https://commons.wikimedia.org/wiki/File:Sa_white_sesame_seeds.jpg |
+| Shallot | public/pictures/ingredients/shallot.jpg | Public domain | No machine-readable author provided. Charles P. assumed (based on copyright claims). | https://commons.wikimedia.org/wiki/File:Shallots_-_sliced_and_whole.jpg | https://commons.wikimedia.org/wiki/File%3AShallots_-_sliced_and_whole.jpg |
+| Shaoxing wine | public/pictures/ingredients/shaoxing-wine.jpg | CC BY-SA 2.0 | Janine Cheung | https://commons.wikimedia.org/wiki/File:ShaoxingwinefromXianHengInn.jpg | https://en.wikipedia.org/wiki/Shaoxing_wine |
+| Shrimp | public/pictures/ingredients/shrimp.jpg | CC0 | Fumikas Sagisavas | https://commons.wikimedia.org/wiki/File:Raw_shrimp.jpg | https://commons.wikimedia.org/wiki/File%3ARaw_shrimp.jpg |
+| Sichuan pepper | public/pictures/ingredients/sichuan-pepper.jpg | CC BY-SA 4.0 | Matt K | https://commons.wikimedia.org/wiki/File:Sichuan_pepper.jpg | https://en.wikipedia.org/wiki/Sichuan_pepper |
+| Soba | public/pictures/ingredients/soba.jpg | CC BY-SA 2.0 | FotoosVanRobin | https://commons.wikimedia.org/wiki/File:Dried_soba_noodles_by_FotoosVanRobin.jpg | https://commons.wikimedia.org/wiki/File%3ADried_soba_noodles_by_FotoosVanRobin.jpg |
+| Soy sauce | public/pictures/ingredients/soy-sauce.jpg | CC BY-SA 2.0 kr | 국립국어원 | https://commons.wikimedia.org/wiki/File:Soy_sauce_2.jpg | https://en.wikipedia.org/wiki/Soy_sauce |
+| Squid | public/pictures/ingredients/squid.jpg | CC BY 4.0 | Vee Satayamas | https://commons.wikimedia.org/wiki/File:Raw_squid.jpg | https://commons.wikimedia.org/wiki/File%3ARaw_squid.jpg |
+| Star anise | public/pictures/ingredients/star-anise.jpg | CC BY-SA 4.0 | Sanjay Acharya | https://commons.wikimedia.org/wiki/File:Dried_Star_Anise_Fruit_Seeds.jpg | https://commons.wikimedia.org/wiki/File:Dried_Star_Anise_Fruit_Seeds.jpg |
+| Sticky rice | public/pictures/ingredients/sticky-rice.jpg | CC BY-SA 4.0 | SarKaLay စာကလေး | https://commons.wikimedia.org/wiki/File:Sticky_Rice_(85950).jpg | https://commons.wikimedia.org/wiki/File:Sticky_Rice_(85950).jpg |
+| Straw mushroom | public/pictures/ingredients/straw-mushroom.jpg | Public domain | Chong Fat | https://commons.wikimedia.org/wiki/File:StrawMushroom.jpg | https://vi.wikipedia.org/wiki/N%E1%BA%A5m_r%C6%A1m |
+| Sugar | public/pictures/ingredients/sugar.jpg | CC BY-SA 3.0 | Lauri Andler (Phantom) | https://commons.wikimedia.org/wiki/File:Sugar_2xmacro.jpg | https://commons.wikimedia.org/wiki/File%3ASugar_2xmacro.jpg |
+| Tamarind | public/pictures/ingredients/tamarind.jpg | CC BY-SA 4.0 | Ivar Leidus | https://commons.wikimedia.org/wiki/File:Tamarind_fruits_(Tamarindus_indica_%27Si_Thong%27).jpg | https://commons.wikimedia.org/wiki/File:Tamarind_fruits_(Tamarindus_indica_%27Si_Thong%27).jpg |
+| Thai basil | public/pictures/ingredients/thai-basil.jpg | CC BY-SA 3.0 | user:Risacher | https://commons.wikimedia.org/wiki/File:Thai_basil_with_flowers.jpg | https://commons.wikimedia.org/wiki/File%3AThai_basil_with_flowers.jpg |
+| Thai eggplant | public/pictures/ingredients/thai-eggplant.jpg | CC0 | Daderot | https://commons.wikimedia.org/wiki/File:Thai_eggplants_-_Heart_of_the_City_Farmers%27_Market_-_San_Francisco.jpg | https://commons.wikimedia.org/wiki/File%3AThai_eggplants_-_Heart_of_the_City_Farmers'_Market_-_San_Francisco.jpg |
+| Tofu | public/pictures/ingredients/tofu.jpg | CC BY-SA 3.0 | DryPot | https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG | https://vi.wikipedia.org/wiki/%C4%90%E1%BA%ADu_ph%E1%BB%A5 |
+| Tomato | public/pictures/ingredients/tomato.jpg | CC BY 4.0 | George Chernilevsky | https://commons.wikimedia.org/wiki/File:Tomato_plant_2026_G2.jpg | https://commons.wikimedia.org/wiki/File:Tomato_plant_2026_G2.jpg |
 | Turmeric | public/pictures/ingredients/turmeric.jpg | by 2.0 | formulatehealth | https://www.flickr.com/photos/189590028@N07/50397215321 |  |
+| Udon | public/pictures/ingredients/udon.jpg | CC BY 2.0 | udono | https://commons.wikimedia.org/wiki/File:Udon_by_udono.jpg | https://commons.wikimedia.org/wiki/File:Udon_by_udono.jpg |
+| Wasabi | public/pictures/ingredients/wasabi.jpg | CC BY-SA 3.0 | Qwert1234 | https://commons.wikimedia.org/wiki/File:Wasabia_japonica_4.JPG | https://commons.wikimedia.org/wiki/File:Wasabia_japonica_4.JPG |
 | Water spinach | public/pictures/ingredients/water-spinach.jpg | by-sa 2.0 | avlxyz | https://www.flickr.com/photos/10559879@N00/4687454915 |  |
+| Wheat flour | public/pictures/ingredients/wheat-flour.jpg | CC BY-SA 4.0 | هارون يحيى | https://commons.wikimedia.org/wiki/File:Wheat-flour.jpg | https://commons.wikimedia.org/wiki/File:Wheat-flour.jpg |
+| Wheat noodles | public/pictures/ingredients/wheat-noodles.jpg | CC0 | Alabama Extension | https://commons.wikimedia.org/wiki/File:Uncooked_Noodles_in_Bowl.jpg | https://commons.wikimedia.org/wiki/File%3AUncooked_Noodles_in_Bowl.jpg |
+| Wonton wrappers | public/pictures/ingredients/wonton-wrappers.jpg | CC BY-SA 4.0 | Sumit Surai | https://commons.wikimedia.org/wiki/File:Pork_Steamed_Wontons.jpg | https://vi.wikipedia.org/wiki/Ho%C3%A0nh_th%C3%A1nh |
+| Wood ear mushroom | public/pictures/ingredients/wood-ear-mushroom.jpg | CC BY-SA 3.0 | 트리오구 | https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_-_a_ear.jpg | https://en.wikipedia.org/wiki/Wood_ear |

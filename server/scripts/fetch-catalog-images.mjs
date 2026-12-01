@@ -54,7 +54,23 @@ const QUERY_OVERRIDES = {
     'Scallion pancakes': ['Cong you bing', 'scallion pancake'],
     'Hot and sour soup': ['Hot and sour soup', 'Suan la tang'],
     'Udon noodle soup': ['Udon noodle soup', 'udon'],
-    'Fish cake noodle soup': ['Bún chả cá']
+    'Fish cake noodle soup': ['Bún chả cá'],
+    'Beef': ['raw beef steak', 'beef meat'],
+    'Pork': ['raw pork meat', 'pork meat'],
+    'Chicken': ['raw chicken meat', 'chicken meat'],
+    'Fish': ['fresh whole fish market', 'fish market'],
+    'Duck': ['raw duck meat', 'duck meat'],
+    'Egg': ['chicken eggs'],
+    'Rice': ['white rice grains'],
+    'Sugar': ['white sugar'],
+    'Salt': ['sea salt'],
+    'Cooking oil': ['cooking oil bottle'],
+    'Thai eggplant': ['Thai eggplant'],
+    'Green papaya': ['green papaya'],
+    'Wheat noodles': ['dried noodles', 'wheat noodles'],
+    'Dashi stock': ['dashi stock', 'dashi'],
+    'Japanese short-grain rice': ['Japanese rice grains', 'white rice grains'],
+    'Potato': ['potato tubers', 'potatoes']
 }
 
 const args = process.argv.slice(2)
