@@ -68,6 +68,13 @@ test('imageCredit returns the credit for a known photo and null otherwise', () =
     assert.strictEqual(imageCredit('ingredient', 'Dashi stock', 'public/gallery/ingredients/1/1/0.png'), null)
 })
 
+test('a leading slash on the stored path still matches the catalog photo', () => {
+    const credit = imageCredit('dish', 'Hue beef noodle soup', '/public/pictures/dishes/bun-bo-hue.jpg')
+    assert.strictEqual(credit.license, 'CC BY 3.0')
+    assert.strictEqual(credit.artist, 'Kham Tran - www.khamtran.com')
+    assert.strictEqual(imageCredit('dish', 'Hue beef noodle soup', '/public/gallery/dishes/1/1/0.png'), null)
+})
+
 test('every stored image has an allowed licence and a matching credit row', () => {
     const serverRoot = path.join(__dirname, '..', '..', 'server')
     const catalog = loadCatalog()
