@@ -5,6 +5,10 @@ const serverRoot = path.join(__dirname, '..', '..')
 const NUTRIENTS = ['calories', 'protein', 'fat', 'carbs', 'fiber', 'sodium']
 const MIN_INGREDIENTS = 85
 const MIN_DISHES = 90
+//Every entry must keep a photo once it has one; a lower count means a file or
+//credit row was dropped. Placeholders are allowed, silence is not.
+const MIN_INGREDIENT_IMAGES = 98
+const MIN_DISH_IMAGES = 83
 
 const duplicateNames = function(rows)
 {
@@ -111,6 +115,15 @@ const validateCatalog = function(catalog)
             }
         }
         checkImage(problems, `dish "${dish.name}"`, dish.image)
+    }
+
+    const ingredientPhotos = ingredients.filter(row => row.image).length
+    if (ingredientPhotos < MIN_INGREDIENT_IMAGES) {
+        problems.push(`ingredient photos are ${ingredientPhotos}, expected at least ${MIN_INGREDIENT_IMAGES}`)
+    }
+    const dishPhotos = dishes.filter(row => row.image).length
+    if (dishPhotos < MIN_DISH_IMAGES) {
+        problems.push(`dish photos are ${dishPhotos}, expected at least ${MIN_DISH_IMAGES}`)
     }
 
     return problems

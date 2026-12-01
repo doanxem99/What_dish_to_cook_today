@@ -131,6 +131,16 @@ test('validateCatalog reports a count below the floor', () => {
     assert.ok(problems.some(row => /dish count is 89, expected at least 90/i.test(row)))
 })
 
+test('validateCatalog reports photo counts below the floor', () => {
+    const problems = mutate(catalog => {
+        catalog.ingredients[0].image = ''
+        catalog.dishes[0].image = ''
+    })
+    assert.ok(problems.length > 0)
+    assert.ok(problems.some(row => /ingredient photos are 97, expected at least 98/i.test(row)))
+    assert.ok(problems.some(row => /dish photos are 82, expected at least 83/i.test(row)))
+})
+
 test('validateCatalog reports nutrition copies that diverge', () => {
     const problems = mutate(catalog => {
         catalog.nutrition.Beef.per_100g.calories = 1

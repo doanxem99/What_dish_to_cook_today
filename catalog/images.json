@@ -95,6 +95,645 @@
       "source": "https://www.flickr.com/photos/31083047@N00/370037412",
       "license": "CC BY-SA 2.0",
       "artist": "stu_spivack"
+    },
+    "Hue beef noodle soup": {
+      "slug": "bun-bo-hue",
+      "term": "Bún bò Huế",
+      "file": "public/pictures/dishes/bun-bo-hue.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bun-Bo-Hue-from-Huong-Giang-2011.jpg",
+      "license": "CC BY 3.0",
+      "artist": "Kham Tran - www.khamtran.com",
+      "article": "https://vi.wikipedia.org/wiki/B%C3%BAn_b%C3%B2_Hu%E1%BA%BF"
+    },
+    "Lemongrass chicken": {
+      "slug": "ga-nuong-sa",
+      "term": "Lemongrass chicken",
+      "file": "public/pictures/dishes/ga-nuong-sa.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lemongrass_chicken_rice_bowl_with_kimchi.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Gary Stevens",
+      "article": "https://commons.wikimedia.org/wiki/File:Lemongrass_chicken_rice_bowl_with_kimchi.jpg"
+    },
+    "Hoi An braised pork noodles": {
+      "slug": "cao-lau",
+      "term": "Cao lầu",
+      "file": "public/pictures/dishes/cao-lau.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cao_l%E1%BA%A7u_(144854_994).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Baoothersks",
+      "article": "https://vi.wikipedia.org/wiki/Cao_l%E1%BA%A7u"
+    },
+    "Quang noodles": {
+      "slug": "mi-quang",
+      "term": "Mì Quảng",
+      "file": "public/pictures/dishes/mi-quang.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mi_Quang_1A_Danang.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jpatokal",
+      "article": "https://vi.wikipedia.org/wiki/M%C3%AC_Qu%E1%BA%A3ng"
+    },
+    "Clam rice": {
+      "slug": "com-hen",
+      "term": "Cơm hến",
+      "file": "public/pictures/dishes/com-hen.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:H%E1%BA%BFn_tr%E1%BB%99n.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Lucas Jans from USA",
+      "article": "https://vi.wikipedia.org/wiki/C%C6%A1m_h%E1%BA%BFn"
+    },
+    "Braised pork with eggs": {
+      "slug": "thit-kho-trung",
+      "term": "Thịt kho trứng",
+      "file": "public/pictures/dishes/thit-kho-trung.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Caramelized_Pork_and_Eggs.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Kingofthepings",
+      "article": "https://vi.wikipedia.org/wiki/Th%E1%BB%8Bt_kho_tr%E1%BB%A9ng"
+    },
+    "Lemongrass fried fish": {
+      "slug": "ca-chien-sa",
+      "term": "Lemongrass fried fish",
+      "file": "public/pictures/dishes/ca-chien-sa.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Deep_fried_catfish.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "pelican",
+      "article": "https://commons.wikimedia.org/wiki/File:Deep_fried_catfish.jpg"
+    },
+    "Pad kra pao": {
+      "slug": "pad-kra-pao",
+      "term": "Pad kra pao",
+      "file": "public/pictures/dishes/pad-kra-pao.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kao_Rad_Pad_Kra-pao_-_Unithai_2023-07-08.jpg",
+      "license": "CC0",
+      "artist": "Andy Li",
+      "article": "https://commons.wikimedia.org/wiki/File:Kao_Rad_Pad_Kra-pao_-_Unithai_2023-07-08.jpg"
+    },
+    "Som tam": {
+      "slug": "som-tam",
+      "term": "Som tam",
+      "file": "public/pictures/dishes/som-tam.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Som_Tam_green_papaya_salad,_Bangkok,_Thailand.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Vyacheslav Argenberg",
+      "article": "https://commons.wikimedia.org/wiki/File:Som_Tam_green_papaya_salad,_Bangkok,_Thailand.jpg"
+    },
+    "Khao soi": {
+      "slug": "khao-soi",
+      "term": "Khao soi",
+      "file": "public/pictures/dishes/khao-soi.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Khao_soi_Chiang_Mai.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Takeaway",
+      "article": "https://vi.wikipedia.org/wiki/Khao_soi"
+    },
+    "Crab noodle soup": {
+      "slug": "bun-rieu-cua",
+      "term": "Bún riêu cua",
+      "file": "public/pictures/dishes/bun-rieu-cua.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_ri%C3%AAu_cua_n%C6%B0%E1%BB%9Bc.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Alpha",
+      "article": "https://vi.wikipedia.org/wiki/B%C3%BAn_ri%C3%AAu_cua"
+    },
+    "Phnom Penh noodles": {
+      "slug": "hu-tieu-nam-vang",
+      "term": "Hủ tiếu Nam Vang",
+      "file": "public/pictures/dishes/hu-tieu-nam-vang.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:H%E1%BB%A7_ti%E1%BA%BFu_nam_vang_gi%C3%B2_4.jpg",
+      "license": "Public domain",
+      "artist": "Phương Huy (thảo luận)",
+      "article": "https://vi.wikipedia.org/wiki/H%E1%BB%A7_ti%E1%BA%BFu_Nam_Vang"
+    },
+    "Turmeric fish with noodles": {
+      "slug": "cha-ca-la-vong",
+      "term": "Chả cá Lã Vọng",
+      "file": "public/pictures/dishes/cha-ca-la-vong.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ch%E1%BA%A3_c%C3%A1_L%C3%A3_V%E1%BB%8Dng_H%C3%A0_N%E1%BB%99i_th%C3%A1ng_2_n%C4%83m_2018_(1).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Phương Huy",
+      "article": "https://vi.wikipedia.org/wiki/Ch%E1%BA%A3_c%C3%A1_L%C3%A3_V%E1%BB%8Dng"
+    },
+    "Steamed rice rolls": {
+      "slug": "banh-cuon",
+      "term": "Bánh cuốn",
+      "file": "public/pictures/dishes/banh-cuon.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Banh_cuon.jpg",
+      "license": "Public domain",
+      "artist": "Lưu Ly",
+      "article": "https://vi.wikipedia.org/wiki/B%C3%A1nh_cu%E1%BB%91n"
+    },
+    "Stuffed bitter melon soup": {
+      "slug": "canh-kho-qua-nhoi-thit",
+      "term": "Canh khổ qua nhồi thịt",
+      "file": "public/pictures/dishes/canh-kho-qua-nhoi-thit.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Canh_kh%E1%BB%95_qua.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Ngô Trung",
+      "article": "https://vi.wikipedia.org/wiki/Canh_kh%E1%BB%95_qua_nh%E1%BB%93i_th%E1%BB%8Bt"
+    },
+    "Steamed clams with lemongrass": {
+      "slug": "ngheu-hap-sa",
+      "term": "Nghêu hấp sả",
+      "file": "public/pictures/dishes/ngheu-hap-sa.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ngao_d%E1%BA%A7u,_ngao_v%E1%BA%A1ng.JPG",
+      "license": "Public domain",
+      "artist": "Phương Huy (thảo luận)",
+      "article": "https://vi.wikipedia.org/wiki/Ngh%C3%AAu_h%E1%BA%A5p"
+    },
+    "Shaking beef": {
+      "slug": "bo-luc-lac",
+      "term": "Bò lúc lắc",
+      "file": "public/pictures/dishes/bo-luc-lac.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Product_Shots_of_Food-Bo_Luc_Lac.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Nick Nguyen",
+      "article": "https://vi.wikipedia.org/wiki/B%C3%B2_l%C3%BAc_l%E1%BA%AFc"
+    },
+    "Tofu in tomato sauce": {
+      "slug": "dau-hu-sot-ca",
+      "term": "Tofu in tomato sauce",
+      "file": "public/pictures/dishes/dau-hu-sot-ca.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Dau_sot_ca,_tofu_stuffed_with_pork,_in_tomato_sauce.jpg",
+      "license": "CC BY 2.0",
+      "artist": "HungryHuy",
+      "article": "https://commons.wikimedia.org/wiki/File:Dau_sot_ca,_tofu_stuffed_with_pork,_in_tomato_sauce.jpg"
+    },
+    "Banana blossom salad": {
+      "slug": "nom-hoa-chuoi",
+      "term": "Banana blossom salad",
+      "file": "public/pictures/dishes/nom-hoa-chuoi.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Thai_banana_blossom_salad_with_chicken.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Ser Amantio di Nicolao",
+      "article": "https://commons.wikimedia.org/wiki/File:Thai_banana_blossom_salad_with_chicken.jpg"
+    },
+    "Sesame mung bean balls": {
+      "slug": "banh-ran",
+      "term": "Bánh rán",
+      "file": "public/pictures/dishes/banh-ran.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Zin_Deoi.jpg",
+      "license": "Public domain",
+      "artist": "Benjwong",
+      "article": "https://vi.wikipedia.org/wiki/B%C3%A1nh_r%C3%A1n"
+    },
+    "Chicken congee": {
+      "slug": "chao-ga",
+      "term": "Chicken congee",
+      "file": "public/pictures/dishes/chao-ga.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicken_congee_at_Psar_Chaa_Market_in_Siem_Reap,_Cambodia.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Matt Stabile",
+      "article": "https://commons.wikimedia.org/wiki/File:Chicken_congee_at_Psar_Chaa_Market_in_Siem_Reap,_Cambodia.jpg"
+    },
+    "Hanoi chicken noodle soup": {
+      "slug": "bun-thang",
+      "term": "Bún thang",
+      "file": "public/pictures/dishes/bun-thang.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_thang.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Nguyễn Thanh Quang",
+      "article": "https://vi.wikipedia.org/wiki/B%C3%BAn_thang"
+    },
+    "Chicken pho": {
+      "slug": "pho-ga",
+      "term": "Chicken pho",
+      "file": "public/pictures/dishes/pho-ga.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicken_Pho,_Pho_21,_Montparnasse,_Paris_001.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Guilhem Vellut from Paris, France",
+      "article": "https://commons.wikimedia.org/wiki/File:Chicken_Pho,_Pho_21,_Montparnasse,_Paris_001.jpg"
+    },
+    "Steamed rice cups": {
+      "slug": "banh-beo",
+      "term": "Bánh bèo",
+      "file": "public/pictures/dishes/banh-beo.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_b%C3%A8o.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Charles Haynes",
+      "article": "https://vi.wikipedia.org/wiki/B%C3%A1nh_b%C3%A8o"
+    },
+    "Fried spring rolls": {
+      "slug": "nem-ran",
+      "term": "Nem rán",
+      "file": "public/pictures/dishes/nem-ran.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cha_gio.jpg",
+      "license": "CC BY 2.0",
+      "artist": "amrufm",
+      "article": "https://vi.wikipedia.org/wiki/Nem_r%C3%A1n"
+    },
+    "Mapo tofu": {
+      "slug": "dau-hu-mapo",
+      "term": "Mapo tofu",
+      "file": "public/pictures/dishes/dau-hu-mapo.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Chen_Mapo_Tofu.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "ZhengZhou",
+      "article": "https://en.wikipedia.org/wiki/Mapo_tofu"
+    },
+    "Kung pao chicken": {
+      "slug": "ga-xao-kung-pao",
+      "term": "Kung pao chicken",
+      "file": "public/pictures/dishes/ga-xao-kung-pao.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kung-pao-shanghai.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Steven G. Johnson",
+      "article": "https://en.wikipedia.org/wiki/Kung_Pao_chicken"
+    },
+    "Char siu": {
+      "slug": "xa-xiu",
+      "term": "Xá xíu",
+      "file": "public/pictures/dishes/xa-xiu.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Charsiu.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Simon Shek",
+      "article": "https://vi.wikipedia.org/wiki/X%C3%A1_x%C3%ADu"
+    },
+    "Wonton noodle soup": {
+      "slug": "mi-hoanh-thanh",
+      "term": "Mì hoành thánh",
+      "file": "public/pictures/dishes/mi-hoanh-thanh.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Wonton_noodle_soup_boston.jpg",
+      "license": "CC BY 2.0",
+      "artist": "mooogmonster from unknown",
+      "article": "https://vi.wikipedia.org/wiki/M%C3%AC_ho%C3%A0nh_th%C3%A1nh"
+    },
+    "Yangzhou fried rice": {
+      "slug": "com-rang-duong-chau",
+      "term": "Yangzhou fried rice",
+      "file": "public/pictures/dishes/com-rang-duong-chau.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Chinese_fried_rice_by_stu_spivack_in_Cleveland,_OH.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "stu_spivack from C &amp; Y Chinese Restaurant in Cleveland's Chinatown, Ohio",
+      "article": "https://en.wikipedia.org/wiki/Yangzhou_fried_rice"
+    },
+    "Pad thai": {
+      "slug": "pad-thai",
+      "term": "Pad Thái",
+      "file": "public/pictures/dishes/pad-thai.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Takeaway",
+      "article": "https://vi.wikipedia.org/wiki/Pad_Th%C3%A1i"
+    },
+    "Green curry": {
+      "slug": "ca-ri-xanh",
+      "term": "Cà ri xanh",
+      "file": "public/pictures/dishes/ca-ri-xanh.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_and_roti.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Takeaway",
+      "article": "https://vi.wikipedia.org/wiki/C%C3%A0_ri_xanh"
+    },
+    "Massaman curry": {
+      "slug": "ca-ri-massaman",
+      "term": "Cà ri Massaman",
+      "file": "public/pictures/dishes/ca-ri-massaman.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Thai_Village_-_Dinner.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Ernesto Andrade",
+      "article": "https://vi.wikipedia.org/wiki/C%C3%A0_ri_Massaman"
+    },
+    "Tom yum": {
+      "slug": "tom-yum",
+      "term": "Tom yum",
+      "file": "public/pictures/dishes/tom-yum.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tom_yam_kung_maenam.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Takeaway",
+      "article": "https://vi.wikipedia.org/wiki/Tom_yum"
+    },
+    "Tom kha": {
+      "slug": "tom-kha",
+      "term": "Tom kha",
+      "file": "public/pictures/dishes/tom-kha.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Flickr_preppybyday_4711943668--Tom_kha_gai.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Evan Joshua Swigart (TheCulinaryGeek) from Chicago, Illinois, USA; hometown of Ames, Iowa, USA",
+      "article": "https://vi.wikipedia.org/wiki/Tom_kha_kai"
+    },
+    "Larb": {
+      "slug": "larb",
+      "term": "Larb",
+      "file": "public/pictures/dishes/larb.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Day_224-_Chicken_Larb_(7947748382).jpg",
+      "license": "CC BY 2.0",
+      "artist": "Sodanie Chea from Norwalk, Ca, United States",
+      "article": "https://commons.wikimedia.org/wiki/File:Day_224-_Chicken_Larb_(7947748382).jpg"
+    },
+    "Sticky rice with mango": {
+      "slug": "xoi-xoai",
+      "term": "Xôi xoài",
+      "file": "public/pictures/dishes/xoi-xoai.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mango_sticy_rice_(3859549574).jpg",
+      "license": "CC BY 2.0",
+      "artist": "Dennis Wong from Hong Kong, Hong Kong",
+      "article": "https://vi.wikipedia.org/wiki/X%C3%B4i_xo%C3%A0i"
+    },
+    "Kimchi jjigae": {
+      "slug": "kimchi-jjigae",
+      "term": "Kimchi jjigae",
+      "file": "public/pictures/dishes/kimchi-jjigae.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_stew-Kimchi_jjigae-01.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "by miyagawa",
+      "article": "https://vi.wikipedia.org/wiki/Kimchi_jjigae"
+    },
+    "Bibimbap": {
+      "slug": "bibimbap",
+      "term": "Bibimbap",
+      "file": "public/pictures/dishes/bibimbap.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bokkeum_Bibimbap_and_Little_Piggy_Bao_Bun_by_Bao_Bun_Brighton.jpg",
+      "license": "CC0",
+      "artist": "Andy Li",
+      "article": "https://commons.wikimedia.org/wiki/File:Bokkeum_Bibimbap_and_Little_Piggy_Bao_Bun_by_Bao_Bun_Brighton.jpg"
+    },
+    "Bulgogi": {
+      "slug": "bulgogi",
+      "term": "Bulgogi",
+      "file": "public/pictures/dishes/bulgogi.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bulgogi_3.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Debbie Tingzon",
+      "article": "https://commons.wikimedia.org/wiki/File:Bulgogi_3.jpg"
+    },
+    "Tteokbokki": {
+      "slug": "tteokbokki",
+      "term": "Tteokbokki",
+      "file": "public/pictures/dishes/tteokbokki.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean.snacks-Tteokbokki-08.jpg",
+      "license": "CC BY 2.0",
+      "artist": "by jetalone (flickr)",
+      "article": "https://commons.wikimedia.org/wiki/File:Korean.snacks-Tteokbokki-08.jpg"
+    },
+    "Japchae": {
+      "slug": "japchae",
+      "term": "Japchae",
+      "file": "public/pictures/dishes/japchae.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Homemade_Japchae,_Dhaka_02.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Ibrahim Husain Meraj",
+      "article": "https://commons.wikimedia.org/wiki/File:Homemade_Japchae,_Dhaka_02.jpg"
+    },
+    "Pajeon": {
+      "slug": "pajeon",
+      "term": "Pajeon",
+      "file": "public/pictures/dishes/pajeon.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pajeon_(spring_onion_pancake)_-_Kogi,_Brighton.jpg",
+      "license": "CC0",
+      "artist": "Andy Li",
+      "article": "https://commons.wikimedia.org/wiki/File:Pajeon_(spring_onion_pancake)_-_Kogi,_Brighton.jpg"
+    },
+    "Kimchi fried rice": {
+      "slug": "com-rang-kim-chi",
+      "term": "Kimchi fried rice",
+      "file": "public/pictures/dishes/com-rang-kim-chi.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kimchi_fried_rice.jpg",
+      "license": "CC0",
+      "artist": "Sharon Ang",
+      "article": "https://en.wikipedia.org/wiki/Kimchi_fried_rice"
+    },
+    "Doenjang jjigae": {
+      "slug": "canh-tuong-dau",
+      "term": "Doenjang jjigae",
+      "file": "public/pictures/dishes/canh-tuong-dau.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Doenjang-jjigae.jpg",
+      "license": "CC0",
+      "artist": "jyleen21",
+      "article": "https://en.wikipedia.org/wiki/Doenjang-jjigae"
+    },
+    "Samgyeopsal": {
+      "slug": "samgyeopsal",
+      "term": "Samgyeopsal",
+      "file": "public/pictures/dishes/samgyeopsal.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean.cuisine-Samgyeopsal-01.jpg",
+      "license": "CC BY 2.0",
+      "artist": "by hellochris",
+      "article": "https://commons.wikimedia.org/wiki/File:Korean.cuisine-Samgyeopsal-01.jpg"
+    },
+    "Dakgalbi": {
+      "slug": "dakgalbi",
+      "term": "Dakgalbi",
+      "file": "public/pictures/dishes/dakgalbi.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Dakgalbi-01.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "by shizu k (shezzz) at Flickr",
+      "article": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Dakgalbi-01.jpg"
+    },
+    "Miso soup": {
+      "slug": "sup-miso",
+      "term": "Miso soup",
+      "file": "public/pictures/dishes/sup-miso.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Miso_Soup_001.jpg",
+      "license": "CC0",
+      "artist": "Ocdp",
+      "article": "https://en.wikipedia.org/wiki/Miso_soup"
+    },
+    "Chicken teriyaki": {
+      "slug": "ga-teriyaki",
+      "term": "Chicken teriyaki",
+      "file": "public/pictures/dishes/ga-teriyaki.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Teriyaki_chicken_and_beef_Yakiniku_with_eggCNE.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "CNEcija12345",
+      "article": "https://commons.wikimedia.org/wiki/File:Teriyaki_chicken_and_beef_Yakiniku_with_eggCNE.jpg"
+    },
+    "Oyakodon": {
+      "slug": "oyakodon",
+      "term": "Oyakodon",
+      "file": "public/pictures/dishes/oyakodon.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Oyakodon_003.jpg",
+      "license": "CC0",
+      "artist": "Ocdp",
+      "article": "https://commons.wikimedia.org/wiki/File:Oyakodon_003.jpg"
+    },
+    "Katsu curry": {
+      "slug": "ca-ri-katsu",
+      "term": "Katsu curry",
+      "file": "public/pictures/dishes/ca-ri-katsu.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%E3%81%A8%E3%82%93%E3%81%8B%E3%82%89%E4%BA%AD_%E6%AD%A6%E8%94%B5%E9%87%8E%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%81%8B%E3%81%A4%E3%82%AB%E3%83%AC%E3%83%BC_-_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Kyu3a",
+      "article": "https://en.wikipedia.org/wiki/Katsu_curry"
+    },
+    "Tonkatsu": {
+      "slug": "tonkatsu",
+      "term": "Tonkatsu",
+      "file": "public/pictures/dishes/tonkatsu.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tonkatsu_of_Kimukatsu.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Minseong Kim",
+      "article": "https://commons.wikimedia.org/wiki/File:Tonkatsu_of_Kimukatsu.jpg"
+    },
+    "Onigiri": {
+      "slug": "com-nam",
+      "term": "Cơm nắm",
+      "file": "public/pictures/dishes/com-nam.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Rice_balls_to_freeze.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Janine from Mililani, Hawaii, United States",
+      "article": "https://vi.wikipedia.org/wiki/C%C6%A1m_n%E1%BA%AFm"
+    },
+    "Mung bean sticky rice": {
+      "slug": "xoi-xeo",
+      "term": "Xôi xéo",
+      "file": "public/pictures/dishes/xoi-xeo.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:X%C3%B4i_x%C3%A9o.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Viethavvh",
+      "article": "https://commons.wikimedia.org/wiki/File:X%C3%B4i_x%C3%A9o.jpg"
+    },
+    "Pumpkin and pork soup": {
+      "slug": "canh-bi-do",
+      "term": "Canh bí đỏ",
+      "file": "public/pictures/dishes/canh-bi-do.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:B%E1%BB%AFa_c%C6%A1m_nh%C3%A0_Mheo,_ng19th1n2020_(n%E1%BB%93i_canh_b%C3%AD_%C4%91ao).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Phương Huy",
+      "article": "https://commons.wikimedia.org/wiki/File:B%E1%BB%AFa_c%C6%A1m_nh%C3%A0_Mheo,_ng19th1n2020_(n%E1%BB%93i_canh_b%C3%AD_%C4%91ao).jpg"
+    },
+    "Caramelised shrimp": {
+      "slug": "tom-ram",
+      "term": "tôm rim",
+      "file": "public/pictures/dishes/tom-ram.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:N%E1%BA%A5u_t%C3%B4m_rim_(%C4%91%E1%BA%A3o_t%C3%B4m_cho_ch%C3%ADn)._T4_n%C4%83m_2018_(3).jpg",
+      "license": "Public domain",
+      "artist": "Phương Huy (thảo luận)",
+      "article": "https://commons.wikimedia.org/wiki/File:N%E1%BA%A5u_t%C3%B4m_rim_(%C4%91%E1%BA%A3o_t%C3%B4m_cho_ch%C3%ADn)._T4_n%C4%83m_2018_(3).jpg"
+    },
+    "Squid with lemongrass chilli": {
+      "slug": "muc-xao-sa-te",
+      "term": "mực xào",
+      "file": "public/pictures/dishes/muc-xao-sa-te.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:M%E1%BB%B1c_x%C3%A0o_t%C3%B4m_b%C3%B2_(2).jpg",
+      "license": "Public domain",
+      "artist": "Phương Huy (thảo luận)",
+      "article": "https://commons.wikimedia.org/wiki/File:M%E1%BB%B1c_x%C3%A0o_t%C3%B4m_b%C3%B2_(2).jpg"
+    },
+    "Beef with garlic and onion": {
+      "slug": "bo-xao-can-toi",
+      "term": "Bò xào cần tỏi",
+      "file": "public/pictures/dishes/bo-xao-can-toi.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:C%C6%A1m_B%C3%B2_X%C3%A0o_C%E1%BA%A7n_T%E1%BB%8Fi_(Pho_Hanoi),_Amsterdam_(2021).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 07:58, 18 August 2021 (UTC)",
+      "article": "https://commons.wikimedia.org/wiki/File:C%C6%A1m_B%C3%B2_X%C3%A0o_C%E1%BA%A7n_T%E1%BB%8Fi_(Pho_Hanoi),_Amsterdam_(2021).jpg"
+    },
+    "Sweet and sour pork ribs": {
+      "slug": "suon-xao-chua-ngot",
+      "term": "Sườn xào chua ngọt",
+      "file": "public/pictures/dishes/suon-xao-chua-ngot.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Suon_xao_chua_ngot.png",
+      "license": "CC BY 3.0",
+      "artist": "Nguyen Thi Quynh Tram",
+      "article": "https://commons.wikimedia.org/wiki/File:Suon_xao_chua_ngot.png"
+    },
+    "Fish cake noodle soup": {
+      "slug": "bun-cha-ca",
+      "term": "Bún chả cá",
+      "file": "public/pictures/dishes/bun-cha-ca.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_ch%E1%BA%A3_c%C3%A1,_th%C3%A1ng_8_n%C4%83m_2018.JPG",
+      "license": "Public domain",
+      "artist": "Phương Huy (thảo luận)",
+      "article": "https://vi.wikipedia.org/wiki/B%C3%BAn_ch%E1%BA%A3_c%C3%A1"
+    },
+    "Hot and sour soup": {
+      "slug": "canh-chua-cay",
+      "term": "Hot and sour soup",
+      "file": "public/pictures/dishes/canh-chua-cay.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ping_SJ_hot_%26_sour_soup.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "BrokenSphere",
+      "article": "https://en.wikipedia.org/wiki/Hot_and_sour_soup"
+    },
+    "Gyudon": {
+      "slug": "gyudon",
+      "term": "File:Beef Bowl, Gyūdon.jpg",
+      "file": "public/pictures/dishes/gyudon.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Beef_Bowl,_Gy%C5%ABdon.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Calgary Reviews",
+      "article": "https://commons.wikimedia.org/wiki/File%3ABeef_Bowl%2C_Gy%C5%ABdon.jpg"
+    },
+    "Tamagoyaki": {
+      "slug": "trung-cuon",
+      "term": "File:Tamago yaki by ayustety in Tokyo.jpg",
+      "file": "public/pictures/dishes/trung-cuon.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tamago_yaki_by_ayustety_in_Tokyo.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "ayustety from Tokyo",
+      "article": "https://commons.wikimedia.org/wiki/File%3ATamago_yaki_by_ayustety_in_Tokyo.jpg"
+    },
+    "Tomato egg stir-fry": {
+      "slug": "ca-chua-xao-trung",
+      "term": "File:Stir Fried Tomatoes with Scrambled Eggs.jpg",
+      "file": "public/pictures/dishes/ca-chua-xao-trung.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Stir_Fried_Tomatoes_with_Scrambled_Eggs.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "NNU-10-24100123",
+      "article": "https://commons.wikimedia.org/wiki/File%3AStir_Fried_Tomatoes_with_Scrambled_Eggs.jpg"
+    },
+    "Eggplant in garlic sauce": {
+      "slug": "ca-tim-sot-toi",
+      "term": "File:Sichuan signature eggplant with garlic sauce.jpg",
+      "file": "public/pictures/dishes/ca-tim-sot-toi.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sichuan_signature_eggplant_with_garlic_sauce.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Coolli22",
+      "article": "https://commons.wikimedia.org/wiki/File%3ASichuan_signature_eggplant_with_garlic_sauce.jpg"
+    },
+    "Hoi An chicken rice": {
+      "slug": "com-ga-hoi-an",
+      "term": "File:Com ga Viet Nam voi ga luoc com vang va nuoc cham.jpg",
+      "file": "public/pictures/dishes/com-ga-hoi-an.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Com_ga_Viet_Nam_voi_ga_luoc_com_vang_va_nuoc_cham.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Taikhuong04",
+      "article": "https://commons.wikimedia.org/wiki/File%3ACom_ga_Viet_Nam_voi_ga_luoc_com_vang_va_nuoc_cham.jpg"
+    },
+    "Scallion pancakes": {
+      "slug": "banh-hanh-la",
+      "term": "File:Scallion pancakes.jpg",
+      "file": "public/pictures/dishes/banh-hanh-la.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Scallion_pancakes.jpg",
+      "license": "CC0",
+      "artist": "Fumikas Sagisavas",
+      "article": "https://commons.wikimedia.org/wiki/File%3AScallion_pancakes.jpg"
+    },
+    "Udon noodle soup": {
+      "slug": "sup-mi-udon",
+      "term": "File:Udon by udono.jpg",
+      "file": "public/pictures/dishes/sup-mi-udon.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Udon_by_udono.jpg",
+      "license": "CC BY 2.0",
+      "artist": "udono",
+      "article": "https://commons.wikimedia.org/wiki/File%3AUdon_by_udono.jpg"
+    },
+    "Grilled eggplant with scallion oil": {
+      "slug": "ca-tim-nuong-mo-hanh",
+      "term": "File:Cà tím nướng.JPG",
+      "file": "public/pictures/dishes/ca-tim-nuong-mo-hanh.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:C%C3%A0_t%C3%ADm_n%C6%B0%E1%BB%9Bng.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Memberofc1",
+      "article": "https://commons.wikimedia.org/wiki/File%3AC%C3%A0_t%C3%ADm_n%C6%B0%E1%BB%9Bng.JPG"
+    },
+    "Chicken glass noodle soup": {
+      "slug": "mien-ga",
+      "term": "File:Vùng Cùa ở Cam Lộ th5n2023-Phương Gia Trang (tô miến gà) (1).jpg",
+      "file": "public/pictures/dishes/mien-ga.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:V%C3%B9ng_C%C3%B9a_%E1%BB%9F_Cam_L%E1%BB%99_th5n2023-Ph%C6%B0%C6%A1ng_Gia_Trang_(t%C3%B4_mi%E1%BA%BFn_g%C3%A0)_(1).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Phương Huy",
+      "article": "https://commons.wikimedia.org/wiki/File%3AV%C3%B9ng_C%C3%B9a_%E1%BB%9F_Cam_L%E1%BB%99_th5n2023-Ph%C6%B0%C6%A1ng_Gia_Trang_(t%C3%B4_mi%E1%BA%BFn_g%C3%A0)_(1).jpg"
+    },
+    "Soba salad": {
+      "slug": "goi-mi-soba",
+      "term": "File:Grapefruit Soba Noodle Salad with Spicy Peanut Sauce (3252903979).jpg",
+      "file": "public/pictures/dishes/goi-mi-soba.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Grapefruit_Soba_Noodle_Salad_with_Spicy_Peanut_Sauce_(3252903979).jpg",
+      "license": "CC BY 2.0",
+      "artist": "Karen and Brad Emerson",
+      "article": "https://commons.wikimedia.org/wiki/File%3AGrapefruit_Soba_Noodle_Salad_with_Spicy_Peanut_Sauce_(3252903979).jpg"
     }
   },
   "ingredients": {
@@ -140,11 +779,12 @@
     },
     "Tomato": {
       "slug": "tomato",
-      "term": "ripe tomatoes",
+      "term": "Tomato",
       "file": "public/pictures/ingredients/tomato.jpg",
-      "source": "https://www.flickr.com/photos/34912142@N03/4863202821",
-      "license": "by-nc 2.0",
-      "artist": "Chiot's Run"
+      "source": "https://commons.wikimedia.org/wiki/File:Tomato_plant_2026_G2.jpg",
+      "license": "CC BY 4.0",
+      "artist": "George Chernilevsky",
+      "article": "https://commons.wikimedia.org/wiki/File:Tomato_plant_2026_G2.jpg"
     },
     "Pineapple": {
       "slug": "pineapple",
@@ -196,11 +836,12 @@
     },
     "Onion": {
       "slug": "onion",
-      "term": "onions",
+      "term": "Onion",
       "file": "public/pictures/ingredients/onion.jpg",
-      "source": "https://www.flickr.com/photos/70259473@N00/401698498",
-      "license": "by-nc-nd 2.0",
-      "artist": "nebarnix"
+      "source": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Colin",
+      "article": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg"
     },
     "Ginger": {
       "slug": "ginger",
@@ -210,14 +851,6 @@
       "license": "by-sa 2.0",
       "artist": "Kjokkenutstyr.net"
     },
-    "Lemongrass": {
-      "slug": "lemongrass",
-      "term": "lemongrass stalks",
-      "file": "public/pictures/ingredients/lemongrass.jpg",
-      "source": "https://www.flickr.com/photos/9810339@N06/9226562649",
-      "license": "by-nc-sa 2.0",
-      "artist": "Thai Food Blog"
-    },
     "Cilantro": {
       "slug": "cilantro",
       "term": "coriander leaves",
@@ -226,29 +859,23 @@
       "license": "by 2.0",
       "artist": "nyaa_birdies_perch"
     },
-    "Scallion": {
-      "slug": "scallion",
-      "term": "spring onions",
-      "file": "public/pictures/ingredients/scallion.jpg",
-      "source": "https://www.flickr.com/photos/71837271@N00/15341909442",
-      "license": "by-nc-sa 2.0",
-      "artist": "Phoebe Lim"
-    },
     "Thai basil": {
       "slug": "thai-basil",
-      "term": "thai basil",
+      "term": "File:Thai basil with flowers.jpg",
       "file": "public/pictures/ingredients/thai-basil.jpg",
-      "source": "https://www.flickr.com/photos/85853333@N00/4217459477",
-      "license": "by-nc 2.0",
-      "artist": "Jeremy Brooks"
+      "source": "https://commons.wikimedia.org/wiki/File:Thai_basil_with_flowers.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "user:Risacher",
+      "article": "https://commons.wikimedia.org/wiki/File%3AThai_basil_with_flowers.jpg"
     },
     "Mung bean": {
       "slug": "mung-bean",
-      "term": "mung beans",
+      "term": "Mung bean",
       "file": "public/pictures/ingredients/mung-bean.jpg",
-      "source": "https://www.flickr.com/photos/10816734@N03/10476005835",
-      "license": "by-nc-nd 2.0",
-      "artist": "World Bank Photo Collection"
+      "source": "https://commons.wikimedia.org/wiki/File:Mung_beans_(Vigna_radiata).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Ivar Leidus",
+      "article": "https://en.wikipedia.org/wiki/Mung_bean"
     },
     "Coconut milk": {
       "slug": "coconut-milk",
@@ -260,11 +887,12 @@
     },
     "Tamarind": {
       "slug": "tamarind",
-      "term": "tamarind pods",
+      "term": "Tamarind",
       "file": "public/pictures/ingredients/tamarind.jpg",
-      "source": "https://www.flickr.com/photos/15157510@N00/2524023775",
-      "license": "by-nc-nd 2.0",
-      "artist": "su-lin"
+      "source": "https://commons.wikimedia.org/wiki/File:Tamarind_fruits_(Tamarindus_indica_%27Si_Thong%27).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Ivar Leidus",
+      "article": "https://commons.wikimedia.org/wiki/File:Tamarind_fruits_(Tamarindus_indica_%27Si_Thong%27).jpg"
     },
     "Salt": {
       "slug": "salt",
@@ -284,35 +912,39 @@
     },
     "Cooking oil": {
       "slug": "cooking-oil",
-      "term": "cooking oil bottle",
+      "term": "File:Peanut oil bottle.jpg",
       "file": "public/pictures/ingredients/cooking-oil.jpg",
-      "source": "https://www.flickr.com/photos/41894169961@N01/2138987790",
-      "license": "by-nc-sa 2.0",
-      "artist": "MissionControl"
+      "source": "https://commons.wikimedia.org/wiki/File:Peanut_oil_bottle.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Adam Engelhart",
+      "article": "https://commons.wikimedia.org/wiki/File%3APeanut_oil_bottle.jpg"
     },
     "Star anise": {
       "slug": "star-anise",
-      "term": "star anise spice",
+      "term": "Star anise",
       "file": "public/pictures/ingredients/star-anise.jpg",
-      "source": "https://www.flickr.com/photos/10559879@N00/17536890849",
-      "license": "by-nc 2.0",
-      "artist": "avlxyz"
+      "source": "https://commons.wikimedia.org/wiki/File:Dried_Star_Anise_Fruit_Seeds.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Sanjay Acharya",
+      "article": "https://commons.wikimedia.org/wiki/File:Dried_Star_Anise_Fruit_Seeds.jpg"
     },
     "Fish": {
       "slug": "fish",
-      "term": "fresh fish market",
+      "term": "fresh whole fish market",
       "file": "public/pictures/ingredients/fish.jpg",
-      "source": "https://www.flickr.com/photos/50058453@N00/49004530898",
-      "license": "by-nc-nd 2.0",
-      "artist": "gerrypopplestone"
+      "source": "https://commons.wikimedia.org/wiki/File:DSC_9979_Fresh_whole_fish_displayed_on_a_decorative_plate_at_a_market_tagged_with_a_price_marker.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "PattayaPatrol",
+      "article": "https://commons.wikimedia.org/wiki/File:DSC_9979_Fresh_whole_fish_displayed_on_a_decorative_plate_at_a_market_tagged_with_a_price_marker.jpg"
     },
     "Soy sauce": {
       "slug": "soy-sauce",
-      "term": "soy sauce",
+      "term": "Soy sauce",
       "file": "public/pictures/ingredients/soy-sauce.jpg",
-      "source": "https://www.flickr.com/photos/8136604@N05/18056838002",
-      "license": "by-nc-sa 2.0",
-      "artist": "UweBKK (α 77 on )"
+      "source": "https://commons.wikimedia.org/wiki/File:Soy_sauce_2.jpg",
+      "license": "CC BY-SA 2.0 kr",
+      "artist": "국립국어원",
+      "article": "https://en.wikipedia.org/wiki/Soy_sauce"
     },
     "Turmeric": {
       "slug": "turmeric",
@@ -332,35 +964,642 @@
     },
     "Shrimp": {
       "slug": "shrimp",
-      "term": "prawns raw",
+      "term": "File:Raw shrimp.jpg",
       "file": "public/pictures/ingredients/shrimp.jpg",
-      "source": "https://www.flickr.com/photos/14183017@N00/9460728738",
-      "license": "by-nc 2.0",
-      "artist": "babe_kl"
+      "source": "https://commons.wikimedia.org/wiki/File:Raw_shrimp.jpg",
+      "license": "CC0",
+      "artist": "Fumikas Sagisavas",
+      "article": "https://commons.wikimedia.org/wiki/File%3ARaw_shrimp.jpg"
     },
     "Egg": {
       "slug": "egg",
-      "term": "chicken eggs basket",
+      "term": "File:Egg cartons with chicken eggs 01.jpg",
       "file": "public/pictures/ingredients/egg.jpg",
-      "source": "https://www.flickr.com/photos/65802246@N02/25775557610",
-      "license": "by-nc 2.0",
-      "artist": "Shirelae"
+      "source": "https://commons.wikimedia.org/wiki/File:Egg_cartons_with_chicken_eggs_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Krzysztof Golik",
+      "article": "https://commons.wikimedia.org/wiki/File%3AEgg_cartons_with_chicken_eggs_01.jpg"
     },
     "Rice": {
       "slug": "rice",
-      "term": "jasmine rice grains",
+      "term": "white rice grains",
       "file": "public/pictures/ingredients/rice.jpg",
-      "source": "https://www.flickr.com/photos/11949088@N00/256189794",
-      "license": "by-nc-nd 2.0",
-      "artist": "Allan Reyes"
+      "source": "https://commons.wikimedia.org/wiki/File:Half_a_cup_of_rice._Brown_rice_is_the_best_choice.JPG",
+      "license": "CC BY-SA 4.0",
+      "artist": "Hannahdownes",
+      "article": "https://en.wikipedia.org/wiki/White_rice"
     },
-    "Orange": {
-      "slug": "orange",
-      "term": "orange fruit",
-      "file": "public/pictures/ingredients/Orange.jpg",
-      "source": "https://commons.wikimedia.org/wiki/File:Ambersweet_oranges.jpg",
+    "Rice noodle": {
+      "slug": "rice-noodle",
+      "term": "Rice noodle",
+      "file": "public/pictures/ingredients/rice-noodle.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Rice_vermicelli.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Popo le Chien",
+      "article": "https://en.wikipedia.org/wiki/Rice_noodles"
+    },
+    "Fish sauce": {
+      "slug": "fish-sauce",
+      "term": "Fish sauce",
+      "file": "public/pictures/ingredients/fish-sauce.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sauce_de_poisson.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Assassas77",
+      "article": "https://en.wikipedia.org/wiki/Fish_sauce"
+    },
+    "Rice flour": {
+      "slug": "rice-flour",
+      "term": "Rice flour",
+      "file": "public/pictures/ingredients/rice-flour.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Two_kinds_of_rice_flour.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "FotoosVanRobin",
+      "article": "https://en.wikipedia.org/wiki/Rice_flour"
+    },
+    "Pork ribs": {
+      "slug": "pork-ribs",
+      "term": "Pork ribs",
+      "file": "public/pictures/ingredients/pork-ribs.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Balinese_Roasted_Pork_Ribs_-_Iga_Babi_Panggang_Bali.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Gunawan Kartapranata",
+      "article": "https://en.wikipedia.org/wiki/Pork_ribs"
+    },
+    "Duck": {
+      "slug": "duck",
+      "term": "duck meat",
+      "file": "public/pictures/ingredients/duck.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Duck_meat_1_2017-03-13.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "FASTILY",
+      "article": "https://commons.wikimedia.org/wiki/File:Duck_meat_1_2017-03-13.jpg"
+    },
+    "Crab": {
+      "slug": "crab",
+      "term": "Crab",
+      "file": "public/pictures/ingredients/crab.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Crab_Carpilius_convexus.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Brocken Inaglory",
+      "article": "https://commons.wikimedia.org/wiki/File:Crab_Carpilius_convexus.jpg"
+    },
+    "Clams": {
+      "slug": "clams",
+      "term": "Clams",
+      "file": "public/pictures/ingredients/clams.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Clams,_Mumbai_seafood_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Pratishkhedekar",
+      "article": "https://commons.wikimedia.org/wiki/File:Clams,_Mumbai_seafood_02.jpg"
+    },
+    "Tofu": {
+      "slug": "tofu",
+      "term": "Đậu hũ",
+      "file": "public/pictures/ingredients/tofu.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "DryPot",
+      "article": "https://vi.wikipedia.org/wiki/%C4%90%E1%BA%ADu_ph%E1%BB%A5"
+    },
+    "Eggplant": {
+      "slug": "eggplant",
+      "term": "Cà tím",
+      "file": "public/pictures/ingredients/eggplant.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:L%C3%A1_v%C3%A0_qu%E1%BA%A3_c%C3%A0_t%C3%ADm.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Bùi Thụy Đào Nguyên",
+      "article": "https://vi.wikipedia.org/wiki/C%C3%A0_t%C3%ADm"
+    },
+    "Bitter melon": {
+      "slug": "bitter-melon",
+      "term": "Khổ qua",
+      "file": "public/pictures/ingredients/bitter-melon.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bittergourd.jpg",
+      "license": "CC BY 3.0",
+      "artist": "Challiyan at Malayalam Wikipedia",
+      "article": "https://vi.wikipedia.org/wiki/Kh%E1%BB%95_qua"
+    },
+    "Bottle gourd": {
+      "slug": "bottle-gourd",
+      "term": "File:Bottle Gourd - Flickr - nekonomania.jpg",
+      "file": "public/pictures/ingredients/bottle-gourd.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bottle_Gourd_-_Flickr_-_nekonomania.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Yoko Nekonomania",
+      "article": "https://commons.wikimedia.org/wiki/File%3ABottle_Gourd_-_Flickr_-_nekonomania.jpg"
+    },
+    "Cabbage": {
+      "slug": "cabbage",
+      "term": "Bắp cải",
+      "file": "public/pictures/ingredients/cabbage.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cabbage.jpg",
       "license": "Public domain",
-      "artist": "unknown"
+      "artist": "Bill Tarpenning",
+      "article": "https://vi.wikipedia.org/wiki/C%E1%BA%A3i_b%E1%BA%AFp"
+    },
+    "Bamboo shoots": {
+      "slug": "bamboo-shoots",
+      "term": "Bamboo shoots",
+      "file": "public/pictures/ingredients/bamboo-shoots.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bamboo_sprout2.JPG",
+      "license": "CC BY-SA 2.5",
+      "artist": "Haragayato",
+      "article": "https://en.wikipedia.org/wiki/Bamboo_shoot"
+    },
+    "Wood ear mushroom": {
+      "slug": "wood-ear-mushroom",
+      "term": "Wood ear mushroom",
+      "file": "public/pictures/ingredients/wood-ear-mushroom.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_-_a_ear.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "트리오구",
+      "article": "https://en.wikipedia.org/wiki/Wood_ear"
+    },
+    "Straw mushroom": {
+      "slug": "straw-mushroom",
+      "term": "Nấm rơm",
+      "file": "public/pictures/ingredients/straw-mushroom.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:StrawMushroom.jpg",
+      "license": "Public domain",
+      "artist": "Chong Fat",
+      "article": "https://vi.wikipedia.org/wiki/N%E1%BA%A5m_r%C6%A1m"
+    },
+    "Glass noodle": {
+      "slug": "glass-noodle",
+      "term": "Glass noodle",
+      "file": "public/pictures/ingredients/glass-noodle.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cooked_dangmyeon.jpg",
+      "license": "CC BY 4.0",
+      "artist": "토리랑",
+      "article": "https://en.wikipedia.org/wiki/Glass_noodles"
+    },
+    "Sticky rice": {
+      "slug": "sticky-rice",
+      "term": "Sticky rice",
+      "file": "public/pictures/ingredients/sticky-rice.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sticky_Rice_(85950).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "SarKaLay စာကလေး",
+      "article": "https://commons.wikimedia.org/wiki/File:Sticky_Rice_(85950).jpg"
+    },
+    "Glutinous rice flour": {
+      "slug": "glutinous-rice-flour",
+      "term": "Glutinous rice flour",
+      "file": "public/pictures/ingredients/glutinous-rice-flour.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Chapssal_(glutinous_rice).jpg",
+      "license": "CC BY-SA 2.0 kr",
+      "artist": "국립국어원",
+      "article": "https://en.wikipedia.org/wiki/Glutinous_rice"
+    },
+    "Sesame seeds": {
+      "slug": "sesame-seeds",
+      "term": "Sesame seeds",
+      "file": "public/pictures/ingredients/sesame-seeds.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sa_white_sesame_seeds.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Sanjay ach",
+      "article": "https://commons.wikimedia.org/wiki/File:Sa_white_sesame_seeds.jpg"
+    },
+    "Peanuts": {
+      "slug": "peanuts",
+      "term": "Peanuts",
+      "file": "public/pictures/ingredients/peanuts.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Peanuts_(Arachis_hypogaea)_-_in_shell,_shell_cracked_open,_shelled,_peeled.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Ivar Leidus",
+      "article": "https://commons.wikimedia.org/wiki/File:Peanuts_(Arachis_hypogaea)_-_in_shell,_shell_cracked_open,_shelled,_peeled.jpg"
+    },
+    "Chili": {
+      "slug": "chili",
+      "term": "Chili",
+      "file": "public/pictures/ingredients/chili.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Man_turns_drying_chili_peppers,_Turkey.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Rotadefterim",
+      "article": "https://commons.wikimedia.org/wiki/File:Man_turns_drying_chili_peppers,_Turkey.jpg"
+    },
+    "Lime": {
+      "slug": "lime",
+      "term": "Lime",
+      "file": "public/pictures/ingredients/lime.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lime_-_whole_and_halved.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Ivar Leidus",
+      "article": "https://commons.wikimedia.org/wiki/File:Lime_-_whole_and_halved.jpg"
+    },
+    "Oyster sauce": {
+      "slug": "oyster-sauce",
+      "term": "Oyster sauce",
+      "file": "public/pictures/ingredients/oyster-sauce.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:OysterSauce2.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Gossipguy",
+      "article": "https://en.wikipedia.org/wiki/Oyster_sauce"
+    },
+    "Bok choy": {
+      "slug": "bok-choy",
+      "term": "Bok choy",
+      "file": "public/pictures/ingredients/bok-choy.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg",
+      "license": "CC BY 2.0",
+      "artist": "spurekar",
+      "article": "https://en.wikipedia.org/wiki/Bok_choy"
+    },
+    "Shaoxing wine": {
+      "slug": "shaoxing-wine",
+      "term": "Shaoxing wine",
+      "file": "public/pictures/ingredients/shaoxing-wine.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:ShaoxingwinefromXianHengInn.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Janine Cheung",
+      "article": "https://en.wikipedia.org/wiki/Shaoxing_wine"
+    },
+    "Five-spice powder": {
+      "slug": "five-spice-powder",
+      "term": "Five-spice powder",
+      "file": "public/pictures/ingredients/five-spice-powder.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Five_spice_powder.jpg",
+      "license": "Public domain",
+      "artist": "w:en:User:Leadehua",
+      "article": "https://en.wikipedia.org/wiki/Five-spice_powder"
+    },
+    "Sichuan pepper": {
+      "slug": "sichuan-pepper",
+      "term": "Sichuan pepper",
+      "file": "public/pictures/ingredients/sichuan-pepper.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sichuan_pepper.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Matt K",
+      "article": "https://en.wikipedia.org/wiki/Sichuan_pepper"
+    },
+    "Wonton wrappers": {
+      "slug": "wonton-wrappers",
+      "term": "Vỏ hoành thánh",
+      "file": "public/pictures/ingredients/wonton-wrappers.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pork_Steamed_Wontons.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Sumit Surai",
+      "article": "https://vi.wikipedia.org/wiki/Ho%C3%A0nh_th%C3%A1nh"
+    },
+    "Cornstarch": {
+      "slug": "cornstarch",
+      "term": "Cornstarch",
+      "file": "public/pictures/ingredients/cornstarch.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cornstarch_mixed_with_water.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Picasa author kalaya",
+      "article": "https://commons.wikimedia.org/wiki/File:Cornstarch_mixed_with_water.jpg"
+    },
+    "Sesame oil": {
+      "slug": "sesame-oil",
+      "term": "Sesame oil",
+      "file": "public/pictures/ingredients/sesame-oil.png",
+      "source": "https://commons.wikimedia.org/wiki/File:SesameSeedOil.png",
+      "license": "Public domain",
+      "artist": "Itineranttrader",
+      "article": "https://en.wikipedia.org/wiki/Sesame_oil"
+    },
+    "Hoisin sauce": {
+      "slug": "hoisin-sauce",
+      "term": "Hoisin sauce",
+      "file": "public/pictures/ingredients/hoisin-sauce.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hoisin_sauce_1.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "allen watkin from London, UK",
+      "article": "https://en.wikipedia.org/wiki/Hoisin_sauce"
+    },
+    "Red curry paste": {
+      "slug": "red-curry-paste",
+      "term": "Red curry paste",
+      "file": "public/pictures/ingredients/red-curry-paste.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kaeng_phet_mu.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Takeaway",
+      "article": "https://en.wikipedia.org/wiki/Red_curry"
+    },
+    "Green curry paste": {
+      "slug": "green-curry-paste",
+      "term": "Green curry paste",
+      "file": "public/pictures/ingredients/green-curry-paste.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_and_roti.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Takeaway",
+      "article": "https://en.wikipedia.org/wiki/Green_curry"
+    },
+    "Galangal": {
+      "slug": "galangal",
+      "term": "Galangal",
+      "file": "public/pictures/ingredients/galangal.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Galangal_ready_for_preparation.png",
+      "license": "Public domain",
+      "artist": "Piano non troppo (talk)",
+      "article": "https://commons.wikimedia.org/wiki/File:Galangal_ready_for_preparation.png"
+    },
+    "Palm sugar": {
+      "slug": "palm-sugar",
+      "term": "Palm sugar",
+      "file": "public/pictures/ingredients/palm-sugar.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Palmsugar.jpg",
+      "license": "CC BY 3.0",
+      "artist": "Badagnani",
+      "article": "https://en.wikipedia.org/wiki/Palm_sugar"
+    },
+    "Kimchi": {
+      "slug": "kimchi",
+      "term": "Kimchi",
+      "file": "public/pictures/ingredients/kimchi.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_Kimchi.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "AhmadElq",
+      "article": "https://commons.wikimedia.org/wiki/File:Korean_Kimchi.jpg"
+    },
+    "Gochujang": {
+      "slug": "gochujang",
+      "term": "Gochujang",
+      "file": "public/pictures/ingredients/gochujang.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kimchi_and_Gochujang_by_johl.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "johl",
+      "article": "https://commons.wikimedia.org/wiki/File:Kimchi_and_Gochujang_by_johl.jpg"
+    },
+    "Korean rice cakes": {
+      "slug": "korean-rice-cakes",
+      "term": "Korean rice cakes",
+      "file": "public/pictures/ingredients/korean-rice-cakes.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pink_seolgitteok_cake.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Hyeon-Jeong Suk",
+      "article": "https://en.wikipedia.org/wiki/Rice_cake"
+    },
+    "Nori": {
+      "slug": "nori",
+      "term": "Nori",
+      "file": "public/pictures/ingredients/nori.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Nori.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Alice Wiegand, (Lyzzy)",
+      "article": "https://commons.wikimedia.org/wiki/File:Nori.jpg"
+    },
+    "Mirin": {
+      "slug": "mirin",
+      "term": "Mirin",
+      "file": "public/pictures/ingredients/mirin.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mirinbowl.jpg",
+      "license": "CC BY 3.0",
+      "artist": "Badagnani",
+      "article": "https://commons.wikimedia.org/wiki/File:Mirinbowl.jpg"
+    },
+    "Udon": {
+      "slug": "udon",
+      "term": "Udon",
+      "file": "public/pictures/ingredients/udon.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Udon_by_udono.jpg",
+      "license": "CC BY 2.0",
+      "artist": "udono",
+      "article": "https://commons.wikimedia.org/wiki/File:Udon_by_udono.jpg"
+    },
+    "Wasabi": {
+      "slug": "wasabi",
+      "term": "Wasabi",
+      "file": "public/pictures/ingredients/wasabi.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Wasabia_japonica_4.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Qwert1234",
+      "article": "https://commons.wikimedia.org/wiki/File:Wasabia_japonica_4.JPG"
+    },
+    "Doubanjiang": {
+      "slug": "doubanjiang",
+      "term": "Doubanjiang",
+      "file": "public/pictures/ingredients/doubanjiang.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Doubanjiang.jpg",
+      "license": "CC BY 3.0",
+      "artist": "Badagnani",
+      "article": "https://commons.wikimedia.org/wiki/File:Doubanjiang.jpg"
+    },
+    "Rice vinegar": {
+      "slug": "rice-vinegar",
+      "term": "Rice vinegar",
+      "file": "public/pictures/ingredients/rice-vinegar.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Rice_vinegar.jpg",
+      "license": "CC0",
+      "artist": "Sotaque",
+      "article": "https://en.wikipedia.org/wiki/Rice_vinegar"
+    },
+    "Wheat flour": {
+      "slug": "wheat-flour",
+      "term": "Wheat flour",
+      "file": "public/pictures/ingredients/wheat-flour.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Wheat-flour.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "هارون يحيى",
+      "article": "https://commons.wikimedia.org/wiki/File:Wheat-flour.jpg"
+    },
+    "Mango": {
+      "slug": "mango",
+      "term": "Mango",
+      "file": "public/pictures/ingredients/mango.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Ivar Leidus",
+      "article": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"
+    },
+    "Curry powder": {
+      "slug": "curry-powder",
+      "term": "Curry powder",
+      "file": "public/pictures/ingredients/curry-powder.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Curry_powder_in_the_spice-bazaar_in_Istanbul.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Thomas Steiner",
+      "article": "https://en.wikipedia.org/wiki/Curry_powder"
+    },
+    "Doenjang": {
+      "slug": "doenjang",
+      "term": "Doenjang",
+      "file": "public/pictures/ingredients/doenjang.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Doenjang_(cropped).jpg",
+      "license": "CC BY-SA 2.0 kr",
+      "artist": "국립국어원",
+      "article": "https://commons.wikimedia.org/wiki/File:Doenjang_(cropped).jpg"
+    },
+    "Mint": {
+      "slug": "mint",
+      "term": "Mint",
+      "file": "public/pictures/ingredients/mint.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mint_leaves_(Mentha_spicata).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Commonists",
+      "article": "https://commons.wikimedia.org/wiki/File:Mint_leaves_(Mentha_spicata).jpg"
+    },
+    "Squid": {
+      "slug": "squid",
+      "term": "File:Raw squid.jpg",
+      "file": "public/pictures/ingredients/squid.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Raw_squid.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Vee Satayamas",
+      "article": "https://commons.wikimedia.org/wiki/File%3ARaw_squid.jpg"
+    },
+    "Beef": {
+      "slug": "beef",
+      "term": "File:Raw beef.jpg",
+      "file": "public/pictures/ingredients/beef.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Raw_beef.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Halima Waziri",
+      "article": "https://commons.wikimedia.org/wiki/File%3ARaw_beef.jpg"
+    },
+    "Chicken": {
+      "slug": "chicken",
+      "term": "File:Raw chicken.jpg",
+      "file": "public/pictures/ingredients/chicken.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Raw_chicken.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Bhaskaranaidu",
+      "article": "https://commons.wikimedia.org/wiki/File%3ARaw_chicken.jpg"
+    },
+    "Sugar": {
+      "slug": "sugar",
+      "term": "File:Sugar 2xmacro.jpg",
+      "file": "public/pictures/ingredients/sugar.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sugar_2xmacro.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Lauri Andler (Phantom)",
+      "article": "https://commons.wikimedia.org/wiki/File%3ASugar_2xmacro.jpg"
+    },
+    "Pumpkin": {
+      "slug": "pumpkin",
+      "term": "File:Pumpkins at Whole Foods in Sonoma, California - September 2022 - Sarah Stierch.jpg",
+      "file": "public/pictures/ingredients/pumpkin.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pumpkins_at_Whole_Foods_in_Sonoma,_California_-_September_2022_-_Sarah_Stierch.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Missvain",
+      "article": "https://commons.wikimedia.org/wiki/File%3APumpkins_at_Whole_Foods_in_Sonoma%2C_California_-_September_2022_-_Sarah_Stierch.jpg"
+    },
+    "Banana blossom": {
+      "slug": "banana-blossom",
+      "term": "File:Banana blossom pod.jpg",
+      "file": "public/pictures/ingredients/banana-blossom.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Banana_blossom_pod.jpg",
+      "license": "CC BY 4.0",
+      "artist": "ImagePerson",
+      "article": "https://commons.wikimedia.org/wiki/File%3ABanana_blossom_pod.jpg"
+    },
+    "Shallot": {
+      "slug": "shallot",
+      "term": "File:Shallots - sliced and whole.jpg",
+      "file": "public/pictures/ingredients/shallot.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Shallots_-_sliced_and_whole.jpg",
+      "license": "Public domain",
+      "artist": "No machine-readable author provided. Charles P. assumed (based on copyright claims).",
+      "article": "https://commons.wikimedia.org/wiki/File%3AShallots_-_sliced_and_whole.jpg"
+    },
+    "Gochugaru": {
+      "slug": "gochugaru",
+      "term": "File:Gochugaru.jpg",
+      "file": "public/pictures/ingredients/gochugaru.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gochugaru.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Stacy Spensley",
+      "article": "https://commons.wikimedia.org/wiki/File%3AGochugaru.jpg"
+    },
+    "Ground pork": {
+      "slug": "ground-pork",
+      "term": "File:Pork mince.jpg",
+      "file": "public/pictures/ingredients/ground-pork.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pork_mince.jpg",
+      "license": "CC0",
+      "artist": "Fumikas Sagisavas",
+      "article": "https://commons.wikimedia.org/wiki/File%3APork_mince.jpg"
+    },
+    "Lotus root": {
+      "slug": "lotus-root",
+      "term": "File:Lotus root.jpg",
+      "file": "public/pictures/ingredients/lotus-root.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lotus_root.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "FotoosRobin",
+      "article": "https://commons.wikimedia.org/wiki/File%3ALotus_root.jpg"
+    },
+    "Miso": {
+      "slug": "miso",
+      "term": "File:Miso 001.jpg",
+      "file": "public/pictures/ingredients/miso.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Miso_001.jpg",
+      "license": "CC0",
+      "artist": "https://publicdomainq.net/miso-0018849/",
+      "article": "https://commons.wikimedia.org/wiki/File%3AMiso_001.jpg"
+    },
+    "Chinese broccoli": {
+      "slug": "chinese-broccoli",
+      "term": "File:Gai lan.jpg",
+      "file": "public/pictures/ingredients/chinese-broccoli.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gai_lan.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Nthaci",
+      "article": "https://commons.wikimedia.org/wiki/File%3AGai_lan.jpg"
+    },
+    "Panko": {
+      "slug": "panko",
+      "term": "File:Panko-japanese.png",
+      "file": "public/pictures/ingredients/panko.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Panko-japanese.png",
+      "license": "CC BY-SA 4.0",
+      "artist": "Aminmousavi.panko",
+      "article": "https://commons.wikimedia.org/wiki/File%3APanko-japanese.png"
+    },
+    "Soba": {
+      "slug": "soba",
+      "term": "File:Dried soba noodles by FotoosVanRobin.jpg",
+      "file": "public/pictures/ingredients/soba.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Dried_soba_noodles_by_FotoosVanRobin.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "FotoosVanRobin",
+      "article": "https://commons.wikimedia.org/wiki/File%3ADried_soba_noodles_by_FotoosVanRobin.jpg"
+    },
+    "Thai eggplant": {
+      "slug": "thai-eggplant",
+      "term": "File:Thai eggplants - Heart of the City Farmers' Market - San Francisco.jpg",
+      "file": "public/pictures/ingredients/thai-eggplant.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Thai_eggplants_-_Heart_of_the_City_Farmers%27_Market_-_San_Francisco.jpg",
+      "license": "CC0",
+      "artist": "Daderot",
+      "article": "https://commons.wikimedia.org/wiki/File%3AThai_eggplants_-_Heart_of_the_City_Farmers'_Market_-_San_Francisco.jpg"
+    },
+    "Wheat noodles": {
+      "slug": "wheat-noodles",
+      "term": "File:Uncooked Noodles in Bowl.jpg",
+      "file": "public/pictures/ingredients/wheat-noodles.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Uncooked_Noodles_in_Bowl.jpg",
+      "license": "CC0",
+      "artist": "Alabama Extension",
+      "article": "https://commons.wikimedia.org/wiki/File%3AUncooked_Noodles_in_Bowl.jpg"
+    },
+    "Potato": {
+      "slug": "potato",
+      "term": "File:Solanum tuberosum Red Scarlett20170523 7825.jpg",
+      "file": "public/pictures/ingredients/potato.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Solanum_tuberosum_Red_Scarlett20170523_7825.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Bff",
+      "article": "https://commons.wikimedia.org/wiki/File%3ASolanum_tuberosum_Red_Scarlett20170523_7825.jpg"
+    },
+    "Lemongrass": {
+      "slug": "lemongrass",
+      "term": "File:Cymbopogon citratus ( Lemon grass).jpg",
+      "file": "public/pictures/ingredients/lemongrass.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cymbopogon_citratus_(_Lemon_grass).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Stephanie cheks",
+      "article": "https://commons.wikimedia.org/wiki/File%3ACymbopogon_citratus_(_Lemon_grass).jpg"
+    },
+    "Scallion": {
+      "slug": "scallion",
+      "term": "File:Scallions - Massachusetts.jpg",
+      "file": "public/pictures/ingredients/scallion.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Scallions_-_Massachusetts.jpg",
+      "license": "CC0",
+      "artist": "Daderot",
+      "article": "https://commons.wikimedia.org/wiki/File%3AScallions_-_Massachusetts.jpg"
     }
   }
 }

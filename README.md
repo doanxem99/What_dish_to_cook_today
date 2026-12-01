@@ -257,6 +257,19 @@ ingredients and 90 dishes with nutrition, amounts and images.
 The admin reset writes a backup first, then rebuilds the six catalog collections and recreates
 their unique indexes. Users, roles, audit rows, jobs and settings survive a reset.
 
+Catalog photos live in `server/public/pictures/` and are credited in
+[docs/IMAGE_CREDITS.md](docs/IMAGE_CREDITS.md), which the fetch script generates from
+`catalog/images.json`. A photo must be CC0, public domain, CC BY or CC BY-SA; NC, ND and fair-use
+files are rejected, and an entry without a usable photo keeps the placeholder instead. Refetch or
+fill the gaps with:
+
+```bash
+cd server
+node scripts/fetch-catalog-images.mjs --dry-run          # what is missing
+node scripts/fetch-catalog-images.mjs --kind=dishes      # fetch and credit
+node scripts/fetch-catalog-images.mjs --doc-only         # regenerate the credits file
+```
+
 Server backups land in `BACKUP_DIR` (`server/backups` locally, the `backup-data` volume in
 Compose). Each is `backup-YYYYMMDD-HHmmss.json.gz`, the newest 10 are kept, and the archive
 includes password hashes for `user`, so treat it as sensitive. A restore replaces the catalog

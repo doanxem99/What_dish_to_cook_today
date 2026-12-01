@@ -140,3 +140,7 @@ can be picked up without re-reading the codebase.
 - **A catalog reset drops demo activity.** The reset rebuilds `dish_post`, `vote` and `comment`,
   so the seeded votes and comments disappear while the five `demo_` accounts survive. Run the
   seeder with `--clean` first, then without, after a reset.
+
+## Licences
+
+6. **CC BY / CC BY-SA photos are credited in the repository, not on the page.** `docs/IMAGE_CREDITS.md` lists author, licence and source for every photo, but neither client shows that line. Those licences require attribution where the work appears, so add a credit line to the dish and ingredient pages before a public launch.
