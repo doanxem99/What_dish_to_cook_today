@@ -9,7 +9,7 @@ Plan: [docs/superpowers/plans/2026-12-01-catalog-images.md](../superpowers/plans
 |---|---|---|
 | Dishes with a photo | 12 | 83 of 90 |
 | Ingredients with a photo | 32 | 98 of 101 |
-| Files from Wikimedia Commons | 0 new | 137 new |
+| Files from Wikimedia Commons | 0 new | 134 new + 3 replaced |
 
 Seven dishes and three ingredients keep the placeholder. That was the agreed fallback: no photo
 beats a wrong one.
@@ -55,11 +55,12 @@ non-commercial licence, or missing an author.
 
 ## Tests
 
-- `server/test/catalog_images.test.js`: helper rules, licence allowlist, and a check that every
-  stored photo has a credit row with the same path and an allowed licence.
+- `server/test/catalog_images.test.js`: helper rules, licence allowlist, a check that every
+  stored photo has a credit row with the same path and an allowed licence, and a check that
+  every script-written credit links to a file page on Commons.
 - `server/config/catalog/validate.js`: floors at 83 dish photos and 98 ingredient photos, so a
   dropped file or credit row fails the suite.
-- Server suite: 244 pass.
+- Server suite: 257 pass.
 
 ## Second pass (2026-12-02)
 
@@ -86,6 +87,9 @@ rolls in broth or a Chinese ham soup, not the clear `Canh cải` soup with pork 
 
 Dashi stock keeps the placeholder: every dashi photo found is a bottle, a vending machine, a
 sauce, or an empty bowl; none shows the clear stock itself.
+
+Final placeholders after the second pass: `Bottle gourd shrimp soup`, `Cabbage and pork soup`,
+and `Dashi stock`.
 
 Rejected along the way: a waterfall tagged `Bàu` for the gourd soup, cabbage rolls with pork
 (`Canh bap cai cuon thit`) for the cabbage soup, a fish `canh chua` for the shrimp soup, a
