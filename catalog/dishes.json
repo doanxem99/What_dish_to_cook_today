@@ -406,7 +406,7 @@
       "Sugar",
       "Black pepper"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/ga-nuong-sa.jpg"
   },
   {
     "name": "Mung bean sweet soup",
@@ -571,7 +571,7 @@
       "Cooking oil",
       "Salt"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/cao-lau.jpg"
   },
   {
     "name": "Quang noodles",
@@ -612,7 +612,7 @@
       "Scallion",
       "Cooking oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/mi-quang.jpg"
   },
   {
     "name": "Crab noodle soup",
@@ -658,7 +658,7 @@
       "Tofu",
       "Lime"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/bun-rieu-cua.jpg"
   },
   {
     "name": "Phnom Penh noodles",
@@ -704,7 +704,7 @@
       "Cilantro",
       "Cooking oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/hu-tieu-nam-vang.jpg"
   },
   {
     "name": "Turmeric fish with noodles",
@@ -745,7 +745,7 @@
       "Sugar",
       "Lime"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/cha-ca-la-vong.jpg"
   },
   {
     "name": "Steamed rice rolls",
@@ -785,7 +785,7 @@
       "Salt",
       "Black pepper"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/banh-cuon.jpg"
   },
   {
     "name": "Mung bean sticky rice",
@@ -821,7 +821,7 @@
       "Cooking oil",
       "Salt"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/xoi-xeo.jpg"
   },
   {
     "name": "Clam rice",
@@ -866,7 +866,7 @@
       "Cilantro",
       "Lime"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/com-hen.jpg"
   },
   {
     "name": "Hoi An chicken rice",
@@ -912,7 +912,7 @@
       "Cooking oil",
       "Onion"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/com-ga-hoi-an.jpg"
   },
   {
     "name": "Ginger braised chicken",
@@ -995,7 +995,7 @@
       "Black pepper",
       "Salt"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/thit-kho-trung.jpg"
   },
   {
     "name": "Stuffed bitter melon soup",
@@ -1038,7 +1038,7 @@
       "Salt",
       "Scallion"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/canh-kho-qua-nhoi-thit.jpg"
   },
   {
     "name": "Bottle gourd shrimp soup",
@@ -1112,7 +1112,7 @@
       "Scallion",
       "Salt"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/canh-bi-do.jpg"
   },
   {
     "name": "Cabbage and pork soup",
@@ -1237,7 +1237,7 @@
       "Black pepper",
       "Sugar"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/ca-chien-sa.jpg"
   },
   {
     "name": "Steamed fish with ginger",
@@ -1317,7 +1317,7 @@
       "Cooking oil",
       "Black pepper"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/tom-ram.jpg"
   },
   {
     "name": "Squid with lemongrass chilli",
@@ -1361,7 +1361,7 @@
       "Onion",
       "Scallion"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/muc-xao-sa-te.jpg"
   },
   {
     "name": "Steamed clams with lemongrass",
@@ -1403,7 +1403,7 @@
       "Lime",
       "Cilantro"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/ngheu-hap-sa.jpg"
   },
   {
     "name": "Shaking beef",
@@ -1448,7 +1448,7 @@
       "Tomato",
       "Lime"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/bo-luc-lac.jpg"
   },
   {
     "name": "Beef with garlic and onion",
@@ -1491,7 +1491,7 @@
       "Black pepper",
       "Scallion"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/bo-xao-can-toi.jpg"
   },
   {
     "name": "Sweet and sour pork ribs",
@@ -1535,7 +1535,7 @@
       "Cooking oil",
       "Scallion"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/suon-xao-chua-ngot.png"
   },
   {
     "name": "Tofu in tomato sauce",
@@ -1583,7 +1583,7 @@
       "Scallion",
       "Black pepper"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/dau-hu-sot-ca.jpg"
   },
   {
     "name": "Grilled eggplant with scallion oil",
@@ -1626,7 +1626,7 @@
       "Lime",
       "Peanuts"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/ca-tim-nuong-mo-hanh.jpg"
   },
   {
     "name": "Banana blossom salad",
@@ -1672,7 +1672,7 @@
       "Shallot",
       "Cooking oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/nom-hoa-chuoi.jpg"
   },
   {
     "name": "Lotus root salad",
@@ -1755,7 +1755,7 @@
       "Cooking oil",
       "Salt"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/banh-ran.jpg"
   },
   {
     "name": "Chicken congee",
@@ -1799,7 +1799,7 @@
       "Black pepper",
       "Onion"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/chao-ga.jpg"
   },
   {
     "name": "Hanoi chicken noodle soup",
@@ -1844,7 +1844,7 @@
       "Salt",
       "Ginger"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/bun-thang.jpg"
   },
   {
     "name": "Chicken pho",
@@ -1894,7 +1894,7 @@
       "Lime",
       "Chili"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/pho-ga.jpg"
   },
   {
     "name": "Chicken glass noodle soup",
@@ -1938,7 +1938,7 @@
       "Black pepper",
       "Salt"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/mien-ga.jpg"
   },
   {
     "name": "Fish cake noodle soup",
@@ -1983,7 +1983,7 @@
       "Cilantro",
       "Sugar"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/bun-cha-ca.jpg"
   },
   {
     "name": "Steamed rice cups",
@@ -2027,7 +2027,7 @@
       "Garlic",
       "Lime"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/banh-beo.jpg"
   },
   {
     "name": "Fried spring rolls",
@@ -2073,7 +2073,7 @@
       "Black pepper",
       "Cooking oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/nem-ran.jpg"
   },
   {
     "name": "Mapo tofu",
@@ -2123,7 +2123,7 @@
       "Sesame oil",
       "Cooking oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/dau-hu-mapo.jpg"
   },
   {
     "name": "Kung pao chicken",
@@ -2175,7 +2175,7 @@
       "Cornstarch",
       "Cooking oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/ga-xao-kung-pao.jpg"
   },
   {
     "name": "Tomato egg stir-fry",
@@ -2217,7 +2217,7 @@
       "Cooking oil",
       "Sesame oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/ca-chua-xao-trung.jpg"
   },
   {
     "name": "Pork and ginger congee",
@@ -2299,7 +2299,7 @@
       "Cooking oil",
       "Salt"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/banh-hanh-la.jpg"
   },
   {
     "name": "Char siu",
@@ -2347,7 +2347,7 @@
       "Sesame oil",
       "Chinese broccoli"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/xa-xiu.jpg"
   },
   {
     "name": "Wonton noodle soup",
@@ -2397,7 +2397,7 @@
       "Shaoxing wine",
       "Salt"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/mi-hoanh-thanh.jpg"
   },
   {
     "name": "Eggplant in garlic sauce",
@@ -2443,7 +2443,7 @@
       "Scallion",
       "Cooking oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/ca-tim-sot-toi.jpg"
   },
   {
     "name": "Yangzhou fried rice",
@@ -2492,7 +2492,7 @@
       "Cooking oil",
       "Sesame oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/com-rang-duong-chau.jpg"
   },
   {
     "name": "Hot and sour soup",
@@ -2543,7 +2543,7 @@
       "Salt",
       "Sesame oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/canh-chua-cay.jpg"
   },
   {
     "name": "Pad thai",
@@ -2594,7 +2594,7 @@
       "Chili",
       "Cooking oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/pad-thai.jpg"
   },
   {
     "name": "Green curry",
@@ -2639,7 +2639,7 @@
       "Chili",
       "Cooking oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/ca-ri-xanh.jpg"
   },
   {
     "name": "Massaman curry",
@@ -2684,7 +2684,7 @@
       "Fish sauce",
       "Cooking oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/ca-ri-massaman.jpg"
   },
   {
     "name": "Tom yum",
@@ -2728,7 +2728,7 @@
       "Straw mushroom",
       "Cilantro"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/tom-yum.jpg"
   },
   {
     "name": "Tom kha",
@@ -2768,7 +2768,7 @@
       "Sugar",
       "Cilantro"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/tom-kha.jpg"
   },
   {
     "name": "Pad kra pao",
@@ -2813,7 +2813,7 @@
       "Rice",
       "Cooking oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/pad-kra-pao.jpg"
   },
   {
     "name": "Som tam",
@@ -2858,7 +2858,7 @@
       "Peanuts",
       "Bean sprouts"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/som-tam.jpg"
   },
   {
     "name": "Khao soi",
@@ -2908,7 +2908,7 @@
       "Cilantro",
       "Cooking oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/khao-soi.jpg"
   },
   {
     "name": "Larb",
@@ -2953,7 +2953,7 @@
       "Sugar",
       "Mint"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/larb.jpg"
   },
   {
     "name": "Sticky rice with mango",
@@ -2998,7 +2998,7 @@
       "Salt",
       "Sesame seeds"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/xoi-xoai.jpg"
   },
   {
     "name": "Kimchi jjigae",
@@ -3042,7 +3042,7 @@
       "Soy sauce",
       "Cooking oil"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/kimchi-jjigae.jpg"
   },
   {
     "name": "Bibimbap",
@@ -3093,7 +3093,7 @@
       "Scallion",
       "Sugar"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/bibimbap.jpg"
   },
   {
     "name": "Bulgogi",
@@ -3137,7 +3137,7 @@
       "Black pepper",
       "Sesame seeds"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/bulgogi.jpg"
   },
   {
     "name": "Tteokbokki",
@@ -3182,7 +3182,7 @@
       "Cooking oil",
       "Sesame seeds"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/tteokbokki.jpg"
   },
   {
     "name": "Japchae",
@@ -3227,7 +3227,7 @@
       "Sesame seeds",
       "Scallion"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/japchae.jpg"
   },
   {
     "name": "Pajeon",
@@ -3274,7 +3274,7 @@
       "Sugar",
       "Sesame seeds"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/pajeon.jpg"
   },
   {
     "name": "Kimchi fried rice",
@@ -3318,7 +3318,7 @@
       "Cooking oil",
       "Nori"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/com-rang-kim-chi.jpg"
   },
   {
     "name": "Doenjang jjigae",
@@ -3363,7 +3363,7 @@
       "Salt",
       "Dashi stock"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/canh-tuong-dau.jpg"
   },
   {
     "name": "Samgyeopsal",
@@ -3406,7 +3406,7 @@
       "Salt",
       "Black pepper"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/samgyeopsal.jpg"
   },
   {
     "name": "Dakgalbi",
@@ -3456,7 +3456,7 @@
       "Sesame oil",
       "Scallion"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/dakgalbi.jpg"
   },
   {
     "name": "Miso soup",
@@ -3496,7 +3496,7 @@
       "Scallion",
       "Nori"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/sup-miso.jpg"
   },
   {
     "name": "Chicken teriyaki",
@@ -3541,7 +3541,7 @@
       "Scallion",
       "Sesame seeds"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/ga-teriyaki.jpg"
   },
   {
     "name": "Oyakodon",
@@ -3590,7 +3590,7 @@
       "Scallion",
       "Nori"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/oyakodon.jpg"
   },
   {
     "name": "Katsu curry",
@@ -3634,7 +3634,7 @@
       "Salt",
       "Black pepper"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/ca-ri-katsu.jpg"
   },
   {
     "name": "Tonkatsu",
@@ -3679,7 +3679,7 @@
       "Soy sauce",
       "Rice vinegar"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/tonkatsu.jpg"
   },
   {
     "name": "Gyudon",
@@ -3723,7 +3723,7 @@
       "Scallion",
       "Nori"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/gyudon.jpg"
   },
   {
     "name": "Udon noodle soup",
@@ -3765,7 +3765,7 @@
       "Nori",
       "Salt"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/sup-mi-udon.jpg"
   },
   {
     "name": "Soba salad",
@@ -3810,7 +3810,7 @@
       "Nori",
       "Scallion"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/goi-mi-soba.jpg"
   },
   {
     "name": "Onigiri",
@@ -3849,7 +3849,7 @@
       "Salt",
       "Sesame seeds"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/com-nam.jpg"
   },
   {
     "name": "Tamagoyaki",
@@ -3890,6 +3890,6 @@
       "Cooking oil",
       "Scallion"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/trung-cuon.jpg"
   }
 ]

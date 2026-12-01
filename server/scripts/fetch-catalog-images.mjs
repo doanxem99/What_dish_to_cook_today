@@ -21,8 +21,41 @@ const catalogDir = path.join(repoRoot, 'catalog')
 const creditsPath = path.join(catalogDir, 'images.json')
 const creditsDocPath = path.join(repoRoot, 'docs/IMAGE_CREDITS.md')
 const HEADERS = { 'User-Agent': 'WhatDishToCookToday/1.0 (catalog images)' }
-const DELAY_MS = 700
+const DELAY_MS = 1200
 const MIME_EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }
+
+//Dishes whose catalog name is not the name their photo is filed under. Each
+//term is searched in order on Vietnamese Wikipedia, English Wikipedia, then
+//Commons. Keep this list short: it exists for the entries the automatic name
+//search cannot resolve, and each line was checked by looking at the result.
+const QUERY_OVERRIDES = {
+    'Mung bean sticky rice': ['Xôi xéo'],
+    'Hoi An chicken rice': ['Cơm gà Hội An'],
+    'Ginger braised chicken': ['Gà kho gừng'],
+    'Bottle gourd shrimp soup': ['Canh bầu nấu tôm', 'canh bầu'],
+    'Pumpkin and pork soup': ['Canh bí đỏ'],
+    'Cabbage and pork soup': ['Canh cải'],
+    'Steamed fish with ginger': ['Cá hấp gừng', 'steamed fish with ginger'],
+    'Caramelised shrimp': ['Tôm ram', 'tôm rim'],
+    'Squid with lemongrass chilli': ['Mực xào sa tế', 'mực xào'],
+    'Chicken glass noodle soup': ['Miến gà'],
+    'Tomato egg stir-fry': ['Cà chua xào trứng', 'tomato and egg stir-fry'],
+    'Pork and ginger congee': ['Cháo thịt heo', 'cháo thịt bằm'],
+    'Eggplant in garlic sauce': ['Cà tím sốt tỏi', 'eggplant in garlic sauce'],
+    'Gyudon': ['Gyudon'],
+    'Soba salad': ['Soba salad'],
+    'Tamagoyaki': ['Tamagoyaki'],
+    'Sour shrimp soup': ['Canh chua tôm'],
+    'Sweet and sour pork ribs': ['Sườn xào chua ngọt', 'sườn chua ngọt'],
+    'Beef with garlic and onion': ['Bò xào cần tỏi', 'bò xào'],
+    'Grilled eggplant with scallion oil': ['Cà tím nướng mỡ hành', 'cà tím nướng'],
+    'Banana blossom salad': ['Nộm hoa chuối'],
+    'Lotus root salad': ['Gỏi ngó sen'],
+    'Scallion pancakes': ['Cong you bing', 'scallion pancake'],
+    'Hot and sour soup': ['Hot and sour soup', 'Suan la tang'],
+    'Udon noodle soup': ['Udon noodle soup', 'udon'],
+    'Fish cake noodle soup': ['Bún chả cá']
+}
 
 const args = process.argv.slice(2)
 const flag = name => args.find(arg => arg === `--${name}`)
@@ -32,13 +65,27 @@ const option = name => {
 }
 const kinds = option('kind') === 'dishes' ? ['dishes'] : option('kind') === 'ingredients' ? ['ingredients'] : ['dishes', 'ingredients']
 const only = option('only')
+const fileTitle = option('file')
+const docOnly = Boolean(flag('doc-only'))
 const force = Boolean(flag('force'))
 const dryRun = Boolean(flag('dry-run'))
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
-const getJson = async url => {
+//Wikimedia throttles bursts with 429. Wait, then retry; the Retry-After
+//header wins over the backoff when the server sends one.
+const getJson = async (url, attempt = 1) => {
     const response = await fetch(url, { headers: HEADERS })
+    if (response.status === 429 || response.status >= 500) {
+        if (attempt >= 5) {
+            throw new Error(`${response.status} ${url}`)
+        }
+        const retryAfter = Number(response.headers.get('retry-after'))
+        const wait = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 2500 * attempt
+        console.log(`  throttled (${response.status}), waiting ${Math.round(wait / 1000)}s`)
+        await sleep(wait)
+        return getJson(url, attempt + 1)
+    }
     if (!response.ok) {
         throw new Error(`${response.status} ${url}`)
     }
@@ -47,11 +94,21 @@ const getJson = async url => {
 
 const fold = text => slugify(text).replace(/-/g, ' ')
 
-//A search hit must share a meaningful word with the query, or the article is
-//about something else (a restaurant, a festival, a list page).
-const sharesWord = (query, title) => {
-    const words = new Set(fold(query).split(' ').filter(word => word.length >= 3))
-    return fold(title).split(' ').some(word => words.has(word))
+//The article or file must be about the requested term: the title contains it,
+//or contains every significant word of it. A single shared word is not enough
+//("Ginger braised chicken" against "Red braised pork belly").
+const matchesTerm = (term, title) => {
+    const foldedTerm = fold(term)
+    const foldedTitle = fold(title)
+    if (!foldedTerm || !foldedTitle) {
+        return false
+    }
+    if (foldedTitle.includes(foldedTerm) || foldedTerm.includes(foldedTitle)) {
+        return foldedTitle.split(' ').length > 1
+    }
+    const words = foldedTerm.split(' ').filter(word => word.length >= 3)
+    const titleWords = new Set(foldedTitle.split(' '))
+    return words.length > 0 && words.every(word => titleWords.has(word))
 }
 
 const metadata = meta => {
@@ -78,7 +135,7 @@ const wikiPageImage = async (lang, term) => {
     if (!page || !page.pageimage) {
         return null
     }
-    if (!sharesWord(term, page.title)) {
+    if (!matchesTerm(term, page.title)) {
         return { rejected: `article "${page.title}" is not about ${term}` }
     }
     const article = `https://${wikiLanguage(lang)}/wiki/${encodeURIComponent(page.title.replace(/ /g, '_'))}`
@@ -110,19 +167,29 @@ const commonsSearch = async term => {
     if (!page || !page.imageinfo || !page.imageinfo[0]) {
         return null
     }
-    if (!sharesWord(term, page.title.replace(/^File:/, ''))) {
+    if (!matchesTerm(term, page.title.replace(/^File:/, ''))) {
         return { rejected: `commons file "${page.title}" is not about ${term}` }
     }
     return { info: page.imageinfo[0] }
 }
 
 //Try the Vietnamese article, then the English one, then a Commons file search.
+//An override list replaces the automatic terms for the hard entries.
 const resolve = async (entry, kind) => {
-    const viTerm = entry.name_vi
-    const enTerm = entry.name
-    const attempts = kind === 'dishes'
-        ? [['vi', viTerm], ['en', enTerm], ['commons', enTerm]]
-        : [['en', enTerm], ['vi', viTerm], ['commons', enTerm]]
+    const terms = QUERY_OVERRIDES[entry.name] || (kind === 'dishes'
+        ? [entry.name_vi, entry.name]
+        : [entry.name, entry.name_vi])
+    const attempts = []
+    for (const term of terms) {
+        if (kind === 'dishes') {
+            attempts.push(['vi', term])
+            attempts.push(['en', term])
+        } else {
+            attempts.push(['en', term])
+            attempts.push(['vi', term])
+        }
+        attempts.push(['commons', term])
+    }
     let lastRejected = 'no article'
     for (const [source, term] of attempts) {
         await sleep(DELAY_MS)
@@ -215,6 +282,11 @@ const catalog = {
     ingredients: await readJson('ingredients.json')
 }
 const images = await readJson('images.json')
+if (docOnly) {
+    await writeCreditsDoc(images)
+    console.log('Rewrote docs/IMAGE_CREDITS.md')
+    process.exit(0)
+}
 const taken = usedSlugs(images)
 let worked = 0
 let missed = 0
@@ -241,7 +313,9 @@ for (const kind of kinds) {
         }
         let found
         try {
-            found = await resolve(entry, kind)
+            found = fileTitle
+                ? { info: await commonsInfo(fileTitle.replace(/^File:/, '')), article: `https://commons.wikimedia.org/wiki/${encodeURIComponent(fileTitle.replace(/ /g, '_'))}`, term: fileTitle }
+                : await resolve(entry, kind)
         } catch (error) {
             console.log(`REJECT ${entry.name} request failed: ${error.message}`)
             missed += 1
