@@ -734,6 +734,60 @@
       "license": "CC BY 2.0",
       "artist": "Karen and Brad Emerson",
       "article": "https://commons.wikimedia.org/wiki/File%3AGrapefruit_Soba_Noodle_Salad_with_Spicy_Peanut_Sauce_(3252903979).jpg"
+    },
+    "Ginger braised chicken": {
+      "slug": "ga-kho-gung",
+      "term": "File:Gà kho ngũ vị hương cúng đưa Tết 2018.jpg",
+      "file": "public/pictures/dishes/ga-kho-gung.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:G%C3%A0_kho_ng%C5%A9_v%E1%BB%8B_h%C6%B0%C6%A1ng_c%C3%BAng_%C4%91%C6%B0a_T%E1%BA%BFt_2018.jpg",
+      "license": "Public domain",
+      "artist": "Phương Huy (thảo luận)",
+      "article": "https://commons.wikimedia.org/wiki/File%3AG%C3%A0_kho_ng%C5%A9_v%E1%BB%8B_h%C6%B0%C6%A1ng_c%C3%BAng_%C4%91%C6%B0a_T%E1%BA%BFt_2018.jpg"
+    },
+    "Cabbage and pork soup": {
+      "slug": "canh-cai",
+      "term": "File:Pork & White Cabbage Soup.jpg",
+      "file": "public/pictures/dishes/canh-cai.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pork_%26_White_Cabbage_Soup.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Ralff Nestor Nacor",
+      "article": "https://commons.wikimedia.org/wiki/File%3APork_%26_White_Cabbage_Soup.jpg"
+    },
+    "Sour shrimp soup": {
+      "slug": "canh-chua-tom",
+      "term": "File:Canhchua1.jpg",
+      "file": "public/pictures/dishes/canh-chua-tom.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Canhchua1.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "stu_spivack",
+      "article": "https://commons.wikimedia.org/wiki/File%3ACanhchua1.jpg"
+    },
+    "Steamed fish with ginger": {
+      "slug": "ca-hap-gung",
+      "term": "File:Steam fish in home.jpg",
+      "file": "public/pictures/dishes/ca-hap-gung.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Steam_fish_in_home.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Peachyeung316",
+      "article": "https://commons.wikimedia.org/wiki/File%3ASteam_fish_in_home.jpg"
+    },
+    "Lotus root salad": {
+      "slug": "goi-ngo-sen",
+      "term": "File:Lotussalat (5808937273).jpg",
+      "file": "public/pictures/dishes/goi-ngo-sen.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lotussalat_(5808937273).jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "cyclonebill from Copenhagen, Denmark",
+      "article": "https://commons.wikimedia.org/wiki/File%3ALotussalat_(5808937273).jpg"
+    },
+    "Pork and ginger congee": {
+      "slug": "chao-thit-heo-gung",
+      "term": "File:05 Pork Congee rice porridge - Congee Village House.jpg",
+      "file": "public/pictures/dishes/chao-thit-heo-gung.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:05_Pork_Congee_rice_porridge_-_Congee_Village_House.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "jasonlam",
+      "article": "https://commons.wikimedia.org/wiki/File%3A05_Pork_Congee_rice_porridge_-_Congee_Village_House.jpg"
     }
   },
   "ingredients": {
@@ -1600,6 +1654,24 @@
       "license": "CC0",
       "artist": "Daderot",
       "article": "https://commons.wikimedia.org/wiki/File%3AScallions_-_Massachusetts.jpg"
+    },
+    "Japanese short-grain rice": {
+      "slug": "japanese-short-grain-rice",
+      "term": "File:Short-grain rice (japonica).jpg",
+      "file": "public/pictures/ingredients/japanese-short-grain-rice.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Short-grain_rice_(japonica).jpg",
+      "license": "CC0",
+      "artist": "ch1310",
+      "article": "https://commons.wikimedia.org/wiki/File%3AShort-grain_rice_(japonica).jpg"
+    },
+    "Green papaya": {
+      "slug": "green-papaya",
+      "term": "File:Carica papaya unripe fruit from Tirupur IMG 20180502 110248534.jpg",
+      "file": "public/pictures/ingredients/green-papaya.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Carica_papaya_unripe_fruit_from_Tirupur_IMG_20180502_110248534.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "P Jeganathan",
+      "article": "https://commons.wikimedia.org/wiki/File%3ACarica_papaya_unripe_fruit_from_Tirupur_IMG_20180502_110248534.jpg"
     }
   }
 }

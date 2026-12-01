@@ -61,6 +61,33 @@ non-commercial licence, or missing an author.
   dropped file or credit row fails the suite.
 - Server suite: 244 pass.
 
+## Second pass (2026-12-02)
+
+The seven dishes and three ingredients above were searched again, this time with the Vietnamese
+terms on Commons and an explicit `--file` for every accepted photo.
+
+| | Before | After |
+|---|---|---|
+| Dishes with a photo | 83 of 90 | 89 of 90 |
+| Ingredients with a photo | 98 of 101 | 100 of 101 |
+
+Filled: `Ginger braised chicken` (`Gà kho ngũ vị hương`, public domain), `Cabbage and pork soup`
+(`Pork & White Cabbage Soup`, CC BY-SA 4.0), `Sour shrimp soup` (`Canhchua1`, CC BY-SA 2.0),
+`Steamed fish with ginger` (`Steam fish in home`, CC BY-SA 4.0), `Lotus root salad`
+(`Lotussalat`, CC BY-SA 2.0), `Pork and ginger congee` (`05 Pork Congee rice porridge`,
+CC BY-SA 2.0), `Japanese short-grain rice` (`Short-grain rice (japonica)`, CC0), `Green papaya`
+(`Carica papaya unripe fruit from Tirupur`, CC BY-SA 4.0).
+
+Bottle gourd shrimp soup keeps the placeholder: no Commons result shows a bottle-gourd soup, and
+the only gourd soups found use a different gourd (wax gourd) or a different dish.
+
+Dashi stock keeps the placeholder: every dashi photo found is a bottle, a vending machine, a
+sauce, or an empty bowl; none shows the clear stock itself.
+
+Rejected along the way: a waterfall tagged `Bàu` for the gourd soup, cabbage rolls with pork
+(`Canh bap cai cuon thit`) for the cabbage soup, a fish `canh chua` for the shrimp soup, a
+branded poster labelled `NÔM LIÊN NGẪU` for the lotus salad, and an empty metal bowl for dashi.
+
 ## Rerun
 
 ```bash

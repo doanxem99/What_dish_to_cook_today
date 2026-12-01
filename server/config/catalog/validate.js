@@ -7,8 +7,8 @@ const MIN_INGREDIENTS = 85
 const MIN_DISHES = 90
 //Every entry must keep a photo once it has one; a lower count means a file or
 //credit row was dropped. Placeholders are allowed, silence is not.
-const MIN_INGREDIENT_IMAGES = 98
-const MIN_DISH_IMAGES = 83
+const MIN_INGREDIENT_IMAGES = 100
+const MIN_DISH_IMAGES = 89
 
 const duplicateNames = function(rows)
 {
