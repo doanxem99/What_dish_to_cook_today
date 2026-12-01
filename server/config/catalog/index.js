@@ -52,12 +52,13 @@ const loadImages = function()
     return imagesCache
 }
 
-//Credit for one catalog photo, or null when the entry has none (user uploads, placeholders).
-const imageCredit = function(kind, name)
+//Credit for one catalog photo. Keyed by name alone would credit a user's upload that reuses
+//a catalog name, so the stored path must match the catalog file too.
+const imageCredit = function(kind, name, imagePath)
 {
     const group = kind === 'ingredient' ? 'ingredients' : 'dishes'
     const entry = loadImages()[group][name]
-    if (!entry) {
+    if (!entry || entry.file !== imagePath) {
         return null
     }
     return {

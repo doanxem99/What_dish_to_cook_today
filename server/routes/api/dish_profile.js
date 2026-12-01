@@ -309,7 +309,7 @@ const getDishPostDetail = async function(_dishPostId) {
             data.username = author ? author.username : null;
         }
         if (data) {
-            data.image_credit = imageCredit('dish', data.name);
+            data.image_credit = imageCredit('dish', data.name, data.profile_image);
         }
 
         return {

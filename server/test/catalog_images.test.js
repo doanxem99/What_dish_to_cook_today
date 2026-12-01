@@ -59,12 +59,13 @@ test('creditRow refuses a missing source or artist', () => {
 })
 
 test('imageCredit returns the credit for a known photo and null otherwise', () => {
-    const credit = imageCredit('dish', 'Hue beef noodle soup')
+    const credit = imageCredit('dish', 'Hue beef noodle soup', 'public/pictures/dishes/bun-bo-hue.jpg')
     assert.strictEqual(credit.license, 'CC BY 3.0')
     assert.strictEqual(credit.artist, 'Kham Tran - www.khamtran.com')
     assert.match(credit.source, /^https:\/\/commons\.wikimedia\.org\//)
-    assert.strictEqual(imageCredit('dish', 'A user dish with no photo'), null)
-    assert.strictEqual(imageCredit('ingredient', 'Dashi stock'), null)
+    assert.strictEqual(imageCredit('dish', 'Hue beef noodle soup', 'public/gallery/dishes/1/1/0.png'), null)
+    assert.strictEqual(imageCredit('dish', 'A user dish with no photo', 'public/gallery/dishes/1/1/0.png'), null)
+    assert.strictEqual(imageCredit('ingredient', 'Dashi stock', 'public/gallery/ingredients/1/1/0.png'), null)
 })
 
 test('every stored image has an allowed licence and a matching credit row', () => {

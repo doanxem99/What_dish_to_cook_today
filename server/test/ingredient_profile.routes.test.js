@@ -68,8 +68,17 @@ async function fetchIngredientPost() {
     }
 }
 
+function ingredientPost(name, profileImage) {
+    return {
+        _id: 'p1',
+        name: name,
+        profile_image: profileImage,
+        toObject: function() { return { _id: 'p1', name: name, profile_image: profileImage }; }
+    };
+}
+
 test('an ingredient post with a catalog photo carries its credit', async () => {
-    stubIngredientPost = { _id: 'p1', name: 'Tomato', toObject: function() { return { _id: 'p1', name: 'Tomato' }; } };
+    stubIngredientPost = ingredientPost('Tomato', 'public/pictures/ingredients/tomato.jpg');
 
     const body = await fetchIngredientPost();
 
@@ -78,7 +87,15 @@ test('an ingredient post with a catalog photo carries its credit', async () => {
 });
 
 test('an ingredient post with a user photo has no credit', async () => {
-    stubIngredientPost = { _id: 'p2', name: 'A user ingredient', toObject: function() { return { _id: 'p2', name: 'A user ingredient' }; } };
+    stubIngredientPost = ingredientPost('A user ingredient', 'public/gallery/ingredients/1/1/0.png');
+
+    const body = await fetchIngredientPost();
+
+    assert.strictEqual(body.data.image_credit, null);
+});
+
+test('a catalog name with a user-uploaded photo has no credit', async () => {
+    stubIngredientPost = ingredientPost('Tomato', 'public/gallery/ingredients/1/1/0.png');
 
     const body = await fetchIngredientPost();
 

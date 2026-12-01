@@ -282,7 +282,7 @@ const getIngredientPostDetail = async function(_ingredientPostId)
 
         const data = _response ? _response.toObject() : null;
         if (data) {
-            data.image_credit = imageCredit('ingredient', data.name);
+            data.image_credit = imageCredit('ingredient', data.name, data.profile_image);
         }
 
         return {

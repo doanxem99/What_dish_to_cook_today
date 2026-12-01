@@ -95,36 +95,36 @@ class _IngredientDetailScreenState extends State<IngredientDetailScreen> {
             Text(state.t('common.emptyTitle'), style: TextStyle(fontSize: 13, color: tokens.dim))
           else ...[
             Text(_ingredient!.label(state.locale), style: Theme.of(context).textTheme.titleLarge),
-            if (_ingredient!.image.isNotEmpty) ...[
+            if (_post != null && _post!.image.isNotEmpty) ...[
               const SizedBox(height: 12),
               BoardImage(
-                url: state.api.imageUrl(_ingredient!.image),
+                url: state.api.imageUrl(_post!.image),
                 width: double.infinity,
                 height: 220,
               ),
-            ],
-            if (_post?.imageCredit != null) ...[
-              const SizedBox(height: 4),
-              Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Text(
-                    state.t('dish.photoCredit', {
-                      'author': _post!.imageCredit!['artist'] ?? '',
-                      'license': _post!.imageCredit!['license'] ?? '',
-                    }),
-                    style: TextStyle(fontSize: 12, color: tokens.dim),
-                  ),
-                  const SizedBox(width: 4),
-                  InkWell(
-                    onTap: () => openExternal(_post!.imageCredit!['source'] ?? ''),
-                    child: Text(
-                      state.t('dish.photoSource'),
-                      style: TextStyle(fontSize: 12, color: tokens.dim, decoration: TextDecoration.underline),
+              if (_post!.imageCredit != null) ...[
+                const SizedBox(height: 4),
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      state.t('dish.photoCredit', {
+                        'author': _post!.imageCredit!['artist'] ?? '',
+                        'license': _post!.imageCredit!['license'] ?? '',
+                      }),
+                      style: TextStyle(fontSize: 12, color: tokens.dim),
                     ),
-                  ),
-                ],
-              ),
+                    const SizedBox(width: 4),
+                    InkWell(
+                      onTap: () => openExternal(_post!.imageCredit!['source'] ?? ''),
+                      child: Text(
+                        state.t('dish.photoSource'),
+                        style: TextStyle(fontSize: 12, color: tokens.dim, decoration: TextDecoration.underline),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ],
             if (!_ingredient!.nutrition.isEmpty) ...[
               const SizedBox(height: 12),
