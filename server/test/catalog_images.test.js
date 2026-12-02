@@ -2,8 +2,9 @@ const test = require('node:test')
 const assert = require('node:assert')
 const fs = require('node:fs')
 const path = require('node:path')
+const { spawnSync } = require('node:child_process')
 const { slugify, isAllowedLicence, normaliseLicence, creditRow } = require('../config/catalog/images')
-const { loadCatalog } = require('../config/catalog')
+const { loadCatalog, imageCredit } = require('../config/catalog')
 
 test('slugify folds Vietnamese diacritics', () => {
     assert.strictEqual(slugify('Bún bò Huế'), 'bun-bo-hue')
@@ -56,6 +57,53 @@ test('creditRow refuses a missing source or artist', () => {
     assert.throws(() => creditRow({ ...input, artist: '  ' }), /artist/)
     assert.throws(() => creditRow({ ...input, file: '' }), /file/)
     assert.throws(() => creditRow({ ...input, article: '' }), /article/)
+})
+
+test('imageCredit returns the credit for a known photo and null otherwise', () => {
+    const credit = imageCredit('dish', 'Hue beef noodle soup', 'public/pictures/dishes/bun-bo-hue.jpg')
+    assert.strictEqual(credit.license, 'CC BY 3.0')
+    assert.strictEqual(credit.artist, 'Kham Tran - www.khamtran.com')
+    assert.match(credit.source, /^https:\/\/commons\.wikimedia\.org\//)
+    assert.strictEqual(imageCredit('dish', 'Hue beef noodle soup', 'public/gallery/dishes/1/1/0.png'), null)
+    assert.strictEqual(imageCredit('dish', 'A user dish with no photo', 'public/gallery/dishes/1/1/0.png'), null)
+    assert.strictEqual(imageCredit('ingredient', 'Dashi stock', 'public/gallery/ingredients/1/1/0.png'), null)
+})
+
+test('a leading slash on the stored path still matches the catalog photo', () => {
+    const credit = imageCredit('dish', 'Hue beef noodle soup', '/public/pictures/dishes/bun-bo-hue.jpg')
+    assert.strictEqual(credit.license, 'CC BY 3.0')
+    assert.strictEqual(credit.artist, 'Kham Tran - www.khamtran.com')
+    assert.strictEqual(imageCredit('dish', 'Hue beef noodle soup', '/public/gallery/dishes/1/1/0.png'), null)
+})
+
+test('every script-written credit is hosted on Commons', () => {
+    // Credits written before the script stored `article` are legacy and exempt:
+    // their `source` may point at the wiki that supplied the lead image.
+    const catalog = loadCatalog()
+    for (const [kind, credits] of [
+        ['dish', catalog.images.dishes],
+        ['ingredient', catalog.images.ingredients]
+    ]) {
+        for (const [name, credit] of Object.entries(credits)) {
+            if (!credit.article) {
+                continue
+            }
+            assert.strictEqual(
+                new URL(credit.source).hostname,
+                'commons.wikimedia.org',
+                `${kind} credit "${name}" source ${credit.source} is not on Commons`
+            )
+        }
+    }
+})
+
+test('an unknown --kind exits before fetching anything', () => {
+    const result = spawnSync(process.execPath, ['scripts/fetch-catalog-images.mjs', '--kind=dish'], {
+        cwd: path.join(__dirname, '..'),
+        encoding: 'utf8'
+    })
+    assert.strictEqual(result.status, 1)
+    assert.match(result.stderr, /Unknown --kind "dish"; use dishes or ingredients/)
 })
 
 test('every stored image has an allowed licence and a matching credit row', () => {

@@ -63,6 +63,18 @@ class Nutrition {
 
 String _text(dynamic value) => value == null ? '' : value.toString();
 
+//The API sends {artist, license, source} for catalog photos, null for user uploads.
+Map<String, String>? _credit(dynamic value) {
+  if (value is! Map) {
+    return null;
+  }
+  return {
+    'artist': _text(value['artist']),
+    'license': _text(value['license']),
+    'source': _text(value['source']),
+  };
+}
+
 int _number(dynamic value) {
   if (value is int) {
     return value;
@@ -277,6 +289,7 @@ class DishPost {
     this.blocks = const [],
     this.points = 0,
     this.ingredientIds = const [],
+    this.imageCredit,
   });
 
   final String id;
@@ -296,6 +309,7 @@ class DishPost {
   final List<DisplayBlock> blocks;
   final int points;
   final List<String> ingredientIds;
+  final Map<String, String>? imageCredit;
 
   factory DishPost.fromJson(dynamic json, {String fallbackName = ''}) {
     if (json is! Map) {
@@ -325,6 +339,7 @@ class DishPost {
       ingredientIds: ingredientIds is List
           ? ingredientIds.map(_ingredientId).where((item) => item.isNotEmpty).toList()
           : [],
+      imageCredit: _credit(json['image_credit']),
     );
   }
 

@@ -8,6 +8,7 @@ const profileEnum = require('../../config/enum/profile_enum');
 const { verifyToken } = require('./verifyToken');
 const { recordAudit } = require('../../config/admin/audit');
 const indexJob = require('../../config/ai/index_job');
+const { imageCredit } = require('../../config/catalog');
 
 const AUDIT_DETAIL_MAX = 80;
 
@@ -279,10 +280,15 @@ const getIngredientPostDetail = async function(_ingredientPostId)
         const _response = await database.collections.IngredientPost.findById(_ingredientPostId, 
         "name name_vi ingredient_id user_id is_best_post date_time points type nutrition short_detail short_detail_vi profile_image display_blocks");
 
+        const data = _response ? _response.toObject() : null;
+        if (data) {
+            data.image_credit = imageCredit('ingredient', data.name, data.profile_image);
+        }
+
         return {
             'status' : profileEnum.ProfileStatus_PostDetail.Success,
             'status_code': profileEnum.Status_Code_Website.Success,
-            'data' : _response
+            'data' : data
         };
     } catch (_err) {
         return {

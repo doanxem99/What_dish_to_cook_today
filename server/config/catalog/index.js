@@ -42,4 +42,37 @@ const loadCatalog = function()
     }
 }
 
-module.exports = { loadCatalog, validateCatalog }
+//Images are read once per process: credit lookups run on every detail request.
+let imagesCache = null
+const loadImages = function()
+{
+    if (!imagesCache) {
+        imagesCache = readJson('images.json')
+    }
+    return imagesCache
+}
+
+//Seed paths and stored uploads differ only by a leading slash or ./; anything else is a
+//different file (a gallery copy is not the catalog photo) and gets no credit.
+const normaliseImagePath = function(value)
+{
+    return String(value == null ? '' : value).trim().replace(/^(\.\/|\/)+/, '')
+}
+
+//Credit for one catalog photo. Keyed by name alone would credit a user's upload that reuses
+//a catalog name, so the stored path must match the catalog file too.
+const imageCredit = function(kind, name, imagePath)
+{
+    const group = kind === 'ingredient' ? 'ingredients' : 'dishes'
+    const entry = loadImages()[group][name]
+    if (!entry || normaliseImagePath(entry.file) !== normaliseImagePath(imagePath)) {
+        return null
+    }
+    return {
+        artist: entry.artist,
+        license: entry.license,
+        source: entry.source
+    }
+}
+
+module.exports = { loadCatalog, validateCatalog, imageCredit }

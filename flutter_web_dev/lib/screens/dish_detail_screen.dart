@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../api/api_client.dart';
 import '../api/models.dart';
+import '../platform/external_link.dart';
 import '../shell/app_shell.dart';
 import '../state/app_state.dart';
 import '../theme/tokens.dart';
@@ -430,6 +431,29 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
                   width: double.infinity,
                   height: 260,
                   fit: BoxFit.cover,
+                ),
+              ],
+              if (post.imageCredit != null) ...[
+                const SizedBox(height: 4),
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      state.t('dish.photoCredit', {
+                        'author': post.imageCredit!['artist'] ?? '',
+                        'license': post.imageCredit!['license'] ?? '',
+                      }),
+                      style: TextStyle(fontSize: 12, color: tokens.dim),
+                    ),
+                    const SizedBox(width: 4),
+                    InkWell(
+                      onTap: () => openExternal(post.imageCredit!['source'] ?? ''),
+                      child: Text(
+                        state.t('dish.photoSource'),
+                        style: TextStyle(fontSize: 12, color: tokens.dim, decoration: TextDecoration.underline),
+                      ),
+                    ),
+                  ],
                 ),
               ],
               if (post.extraImages.isNotEmpty) ...[

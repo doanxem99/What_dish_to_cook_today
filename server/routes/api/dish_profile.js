@@ -9,6 +9,7 @@ const profileEnum = require('../../config/enum/profile_enum');
 const { verifyToken } = require('./verifyToken');
 const { recordAudit } = require('../../config/admin/audit');
 const indexJob = require('../../config/ai/index_job');
+const { imageCredit } = require('../../config/catalog');
 
 const AUDIT_DETAIL_MAX = 80;
 
@@ -306,6 +307,9 @@ const getDishPostDetail = async function(_dishPostId) {
         if (data && data.user_id) {
             const author = await database.collections.User.findById(data.user_id, "username");
             data.username = author ? author.username : null;
+        }
+        if (data) {
+            data.image_credit = imageCredit('dish', data.name, data.profile_image);
         }
 
         return {

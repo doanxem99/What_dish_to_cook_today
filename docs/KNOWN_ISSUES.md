@@ -1,22 +1,30 @@
 # Known issues and deliberate gaps
 
-State after the audit, cleanup and backend-foundations pass. Each item names the failing case so it
-can be picked up without re-reading the codebase.
+State after the audit, cleanup and backend-foundations pass. Items 1-4 record behaviour confirmed
+to work; every other item names the failing or missing case so it can be picked up without
+re-reading the codebase.
 
 ## Correctness
 
-1. **Flutter display blocks are parsed but never drawn.** 
-   `flutter_web_dev/lib/classes/data/dish_detail.dart` fills `displayBlocks`, but
-   `dish_detail_page.dart` renders only name, short detail and ingredients. A dish with
-   paragraphs and images shows none of them. Add a widget that walks `displayBlocks`.
-2. **Comments have a backend but no working UI yet.**
-   `web_ui/src/components/comment_section.vue` is still a textarea with two dead buttons; the API
-   routes exist (`GET/POST/DELETE /api/dish/profile/comment*`). Plan 2 of the UI design wires it.
-3. **Votes have a backend but no UI yet.** `POST /api/dish/profile/vote/:dish_post_id` exists;
-   nothing in either client calls it. Plan 2 adds the control to dish detail.
-4. **Search box in the Vue navbar is still decorative.**
-   `web_ui/src/components/navbar.vue` has an input with no model or handler, although
-   `dish_server_action.searchDish` and the server routes now work. Plan 2 wires it.
+1. **Flutter display blocks are drawn on the routed screen.**
+   `flutter_web_dev/lib/screens/dish_detail_screen.dart:502` walks `post.blocks`, `:503` renders a
+   `text` block and `:518` renders an `image` block. The unrouted `lib/pages/` tree, whose
+   `dish_detail_page.dart` stopped at the name, detail and ingredients, had no inbound reference;
+   `lib/pages/dish_detail_page/` was deleted in the Phase 4 cleanup. Its `lib/pages/` siblings are
+   still unreferenced and were left in place.
+2. **Comments work in both clients.** `web_ui/src/views/dish_detail_view.vue:298` renders the
+   form and `:124` submits to `POST /api/dish/profile/comment/:id` (`:129`); the list follows at
+   `:315` and each own row deletes through `deleteComment` (`:137`). Flutter matches: the field is at
+   `flutter_web_dev/lib/screens/dish_detail_screen.dart:548` and `_submitComment` (`:183`) posts
+   the same route. The dead `web_ui/src/components/comment_section.vue` stub is deleted.
+3. **Votes work in both clients.** `web_ui/src/views/dish_detail_view.vue:215` binds the button to
+   `toggleVote` (`:147`), which posts `/api/dish/profile/vote/:id` (`:151`) and refreshes the
+   count. Flutter posts the same route from `_vote`
+   (`flutter_web_dev/lib/screens/dish_detail_screen.dart:285`), wired at `:409`.
+4. **The navbar search reaches the server.** `web_ui/src/components/navbar.vue:29` pushes
+   `/dishes?q=`, and `web_ui/src/views/dishes_view.vue:99` runs
+   `GET /api/dish/search/keyword/:q`. The unused `dish_server_action.searchDish` wrapper was
+   removed; `flutter_web_dev/lib/screens/dishes_screen.dart:73` calls the same endpoint directly.
 5. **Views count every read.** `getDishPostDetail` increments `views` even when the page is the
    editor loading the same post, so editing inflates views.
 
@@ -70,9 +78,10 @@ can be picked up without re-reading the codebase.
     `ingredient_profile.js`. They must change together today.
 12. **Reserved fields that nothing uses:** `ingredient.is_need_update`,
     `dish.is_need_update`, the legacy AI metric columns on `admin_job`, and `role.description`.
-13. **`web_ui/src/views/homemade_dishes_view.vue`, `about_view.vue`, `profile_view.vue` are
-    placeholders** ("Hello", "About"). They are linked from the header, so users can reach an
-    empty page.
+13. **None of the linked views are placeholders.** `web_ui/src/views/homemade_dishes_view.vue`
+    lists the homemade selection from `GET /api/dish/selection/homemade`, `about_view.vue`
+    renders the translated about copy, and `web_ui/src/views/profile_view.vue` shows the signed-in
+    account with cover upload, AI capability, history and the user's dishes and ingredients.
 
 ## AI assistant
 
@@ -143,4 +152,8 @@ can be picked up without re-reading the codebase.
 
 ## Licences
 
-6. **CC BY / CC BY-SA photos are credited in the repository, not on the page.** `docs/IMAGE_CREDITS.md` lists author, licence and source for every photo, but neither client shows that line. Those licences require attribution where the work appears, so add a credit line to the dish and ingredient pages before a public launch.
+6. **CC BY / CC BY-SA photos are credited on the page.** Both clients render author, licence and a
+   source link under the photo on the dish and ingredient pages, and `docs/IMAGE_CREDITS.md` keeps
+   the repository record. The remaining gap is the allowlist: NC and ND files are rejected by
+   `server/config/catalog/images.js` because a commercial project may not redistribute them, so
+   that allowlist is the safeguard.

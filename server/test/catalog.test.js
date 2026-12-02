@@ -137,8 +137,8 @@ test('validateCatalog reports photo counts below the floor', () => {
         catalog.dishes[0].image = ''
     })
     assert.ok(problems.length > 0)
-    assert.ok(problems.some(row => /ingredient photos are 97, expected at least 98/i.test(row)))
-    assert.ok(problems.some(row => /dish photos are 82, expected at least 83/i.test(row)))
+    assert.ok(problems.some(row => /ingredient photos are 99, expected at least 100/i.test(row)))
+    assert.ok(problems.some(row => /dish photos are 87, expected at least 88/i.test(row)))
 })
 
 test('validateCatalog reports nutrition copies that diverge', () => {

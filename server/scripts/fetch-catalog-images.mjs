@@ -79,7 +79,12 @@ const option = name => {
     const hit = args.find(arg => arg.startsWith(`--${name}=`))
     return hit ? hit.slice(name.length + 3) : null
 }
-const kinds = option('kind') === 'dishes' ? ['dishes'] : option('kind') === 'ingredients' ? ['ingredients'] : ['dishes', 'ingredients']
+const kindOption = option('kind')
+if (kindOption !== null && kindOption !== 'dishes' && kindOption !== 'ingredients') {
+    console.error(`Unknown --kind "${kindOption}"; use dishes or ingredients`)
+    process.exit(1)
+}
+const kinds = kindOption ? [kindOption] : ['dishes', 'ingredients']
 const only = option('only')
 const fileTitle = option('file')
 const docOnly = Boolean(flag('doc-only'))
@@ -236,7 +241,7 @@ const resolve = async (entry, kind) => {
     return { rejected: lastRejected }
 }
 
-const download = async (info, filePath) => {
+const download = async (info, filePath, previousPath) => {
     const url = info.thumburl || info.url
     const response = await fetch(url, { headers: HEADERS })
     if (!response.ok) {
@@ -252,12 +257,22 @@ const download = async (info, filePath) => {
         throw new Error(`file too small (${buffer.length} bytes)`)
     }
     const target = filePath.replace(/\.(jpg|png|webp)$/, `.${extension}`)
-    await fs.writeFile(target, buffer)
-    return { target, extension, bytes: buffer.length }
+    const temporary = `${target}.tmp`
+    //Write beside the target, then rename: a failed download never truncates
+    //the photo that is already in place.
+    await fs.writeFile(temporary, buffer)
+    await fs.rename(temporary, target)
+    const stale = previousPath && previousPath !== target ? previousPath : null
+    return { target, extension, bytes: buffer.length, stale }
 }
 
 const readJson = async name => JSON.parse(await fs.readFile(path.join(catalogDir, name), 'utf8'))
-const writeJson = async (name, value) => fs.writeFile(path.join(catalogDir, name), JSON.stringify(value, null, 2) + '\n')
+const writeJson = async (name, value) => {
+    const target = path.join(catalogDir, name)
+    const temporary = `${target}.tmp`
+    await fs.writeFile(temporary, JSON.stringify(value, null, 2) + '\n')
+    await fs.rename(temporary, target)
+}
 
 const writeCreditsDoc = async images => {
     const table = (title, rows) => {
@@ -304,6 +319,7 @@ if (docOnly) {
     process.exit(0)
 }
 const taken = usedSlugs(images)
+const stalePaths = []
 let worked = 0
 let missed = 0
 
@@ -370,10 +386,11 @@ for (const kind of kinds) {
             continue
         }
         const filePath = path.join(outDir, `${slug}.jpg`)
+        const previousPath = existing && existing.file ? path.join(serverRoot, existing.file) : null
         let saved
         try {
             await sleep(DELAY_MS)
-            saved = await download(info, filePath)
+            saved = await download(info, filePath, previousPath)
         } catch (error) {
             console.log(`REJECT ${entry.name} ${error.message}`)
             missed += 1
@@ -386,6 +403,9 @@ for (const kind of kinds) {
             source: info.descriptionurl, licence, artist, article: found.article
         })
         taken.add(slug)
+        if (saved.stale) {
+            stalePaths.push(saved.stale)
+        }
         worked += 1
         console.log(`OK ${entry.name} ${licence} ${found.article} ${Math.round(saved.bytes / 1024)} KB`)
         await sleep(DELAY_MS)
@@ -396,6 +416,11 @@ if (!dryRun) {
     await writeJson('dishes.json', catalog.dishes)
     await writeJson('ingredients.json', catalog.ingredients)
     await writeJson('images.json', images)
+    //Delete replaced photos only after the JSON that stops pointing at them is
+    //on disk: an interrupt leaves an orphan file, never a broken credit.
+    for (const stale of stalePaths) {
+        await fs.rm(stale, { force: true })
+    }
     await writeCreditsDoc(images)
 }
 console.log(`Done: ${worked} fetched, ${missed} left on the placeholder`)

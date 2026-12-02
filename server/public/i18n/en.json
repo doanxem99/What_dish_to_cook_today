@@ -67,6 +67,8 @@
   "dish.yourVersion": "You wrote a version of this dish.",
   "dish.showYours": "Open your version",
   "dish.notFound": "This dish does not exist any more.",
+  "dish.photoCredit": "Photo: {author} · {license}",
+  "dish.photoSource": "Source",
   "edit.newDish": "New dish",
   "edit.nameEn": "Name (English)",
   "edit.nameVi": "Name (Vietnamese)",

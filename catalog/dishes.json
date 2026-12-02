@@ -951,7 +951,7 @@
       "Cooking oil",
       "Shallot"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/ga-kho-gung.jpg"
   },
   {
     "name": "Braised pork with eggs",
@@ -1194,7 +1194,7 @@
       "Garlic",
       "Chili"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/canh-chua-tom.jpg"
   },
   {
     "name": "Lemongrass fried fish",
@@ -1279,7 +1279,7 @@
       "Cilantro",
       "Chili"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/ca-hap-gung.jpg"
   },
   {
     "name": "Caramelised shrimp",
@@ -1718,7 +1718,7 @@
       "Garlic",
       "Cilantro"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/goi-ngo-sen.jpg"
   },
   {
     "name": "Sesame mung bean balls",
@@ -2259,7 +2259,7 @@
       "Sesame oil",
       "Salt"
     ],
-    "image": ""
+    "image": "public/pictures/dishes/chao-thit-heo-gung.jpg"
   },
   {
     "name": "Scallion pancakes",

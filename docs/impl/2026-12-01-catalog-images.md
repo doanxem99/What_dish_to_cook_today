@@ -9,7 +9,7 @@ Plan: [docs/superpowers/plans/2026-12-01-catalog-images.md](../superpowers/plans
 |---|---|---|
 | Dishes with a photo | 12 | 83 of 90 |
 | Ingredients with a photo | 32 | 98 of 101 |
-| Files from Wikimedia Commons | 0 new | 137 new |
+| Files from Wikimedia Commons | 0 new | 134 new + 3 replaced |
 
 Seven dishes and three ingredients keep the placeholder. That was the agreed fallback: no photo
 beats a wrong one.
@@ -55,11 +55,49 @@ non-commercial licence, or missing an author.
 
 ## Tests
 
-- `server/test/catalog_images.test.js`: helper rules, licence allowlist, and a check that every
-  stored photo has a credit row with the same path and an allowed licence.
+- `server/test/catalog_images.test.js`: helper rules, licence allowlist, a check that every
+  stored photo has a credit row with the same path and an allowed licence, and a check that
+  every script-written credit links to a file page on Commons.
 - `server/config/catalog/validate.js`: floors at 83 dish photos and 98 ingredient photos, so a
   dropped file or credit row fails the suite.
-- Server suite: 244 pass.
+- Server suite: 257 pass.
+
+## Second pass (2026-12-02)
+
+The seven dishes and three ingredients above were searched again, this time with the Vietnamese
+terms on Commons and an explicit `--file` for every accepted photo.
+
+| | Before | After |
+|---|---|---|
+| Dishes with a photo | 83 of 90 | 88 of 90 |
+| Ingredients with a photo | 98 of 101 | 100 of 101 |
+
+Filled: `Ginger braised chicken` (`Gà kho ngũ vị hương`, public domain), `Sour shrimp soup`
+(`Canhchua1`, CC BY-SA 2.0), `Steamed fish with ginger` (`Steam fish in home`, CC BY-SA 4.0),
+`Lotus root salad` (`Lotussalat`, CC BY-SA 2.0), `Pork and ginger congee`
+(`05 Pork Congee rice porridge`, CC BY-SA 2.0), `Japanese short-grain rice`
+(`Short-grain rice (japonica)`, CC0), `Green papaya`
+(`Carica papaya unripe fruit from Tirupur`, CC BY-SA 4.0).
+
+Bottle gourd shrimp soup keeps the placeholder: no Commons result shows a bottle-gourd soup, and
+the only gourd soups found use a different gourd (wax gourd) or a different dish.
+
+Cabbage and pork soup keeps the placeholder: every cabbage-and-pork photo found is either cabbage
+rolls in broth or a Chinese ham soup, not the clear `Canh cải` soup with pork ribs.
+
+Dashi stock keeps the placeholder: every dashi photo found is a bottle, a vending machine, a
+sauce, or an empty bowl; none shows the clear stock itself.
+
+Final placeholders after the second pass: `Bottle gourd shrimp soup`, `Cabbage and pork soup`,
+and `Dashi stock`.
+
+Rejected along the way: a waterfall tagged `Bàu` for the gourd soup, cabbage rolls with pork
+(`Canh bap cai cuon thit`) for the cabbage soup, a fish `canh chua` for the shrimp soup, a
+branded poster labelled `NÔM LIÊN NGẪU` for the lotus salad, and an empty metal bowl for dashi.
+
+First `Cabbage and pork soup` attempt used `Pork & White Cabbage Soup`, which turned out to be
+stuffed cabbage rolls in broth. A review caught it; the file and its credit row were removed and
+the floor set to 88.
 
 ## Rerun
 

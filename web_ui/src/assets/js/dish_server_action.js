@@ -2,13 +2,6 @@ import axios from 'axios';
 import serverInfo from './server_info.js'
 
 export default {
-    searchDish : function(_keySearch, _callBack){
-        axios.get(serverInfo.serverUrl + 'api/dish/search/keyword/' + encodeURIComponent(_keySearch)).then(response => {
-            if(response.status == 200){
-                _callBack(response.data);
-            }
-        });
-    },
     searchDishSelection : function(_ingredientIds, _callBack){
         axios.get(serverInfo.serverUrl + 'api/dish/selection/ingredients/' + _ingredientIds).then(response => {
             if(response.status == 200){
