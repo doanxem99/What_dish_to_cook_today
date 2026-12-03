@@ -187,7 +187,6 @@ export default {
         class="input"
         type="search"
         :placeholder="t('home.pickerPlaceholder')"
-        style="max-width: 320px"
       />
       <div v-if="addQuery.trim() && addOptions().length" class="flex flex-wrap gap-2 mt-2">
         <button
@@ -248,24 +247,24 @@ export default {
 
     <ul v-else class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <li v-for="row in rows" :key="row.id" class="flex">
-        <router-link class="ruled flex flex-col w-full overflow-hidden" :to="{ path: '/dish_detail', query: { dish_id: row.id } }">
+        <router-link class="ruled flex flex-col w-full overflow-hidden h-[320px] lg:h-[300px]" :to="{ path: '/dish_detail', query: { dish_id: row.id } }">
           <img
             v-if="row.profile_image"
-            class="w-full h-36 object-cover"
+            class="w-full h-36 shrink-0 object-cover"
             :src="image(row.profile_image)"
             alt=""
           />
-          <div class="p-3 flex-1">
-            <div class="flex items-center gap-2">
-              <span class="lamp" :class="lampClass(row)" aria-hidden="true"></span>
-              <span class="font-bold">{{ localName(row) }}</span>
-              <span v-if="row.total_ingredients" class="ml-auto text-xs" style="color: var(--board-dim)">
-                {{ row.match_count }}/{{ row.total_ingredients }}
-              </span>
+          <div class="p-3 flex-1 min-h-0 flex flex-col">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="lamp shrink-0" :class="lampClass(row)" aria-hidden="true"></span>
+              <span class="font-bold truncate min-w-0">{{ localName(row) }}</span>
             </div>
             <p class="text-xs mt-1 line-clamp-2" :title="detail(row)" style="color: var(--board-dim)">
               {{ detail(row) }}
             </p>
+            <span v-if="row.total_ingredients" class="mt-auto self-end text-xs" style="color: var(--board-dim)">
+              {{ row.match_count }}/{{ row.total_ingredients }}
+            </span>
           </div>
         </router-link>
       </li>

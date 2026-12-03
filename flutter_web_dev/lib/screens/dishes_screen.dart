@@ -221,11 +221,16 @@ class _DishesScreenState extends State<DishesScreen> {
               if (state.view == 'grid') {
                 final columns = constraints.maxWidth >= 1024 ? 3 : (wide ? 2 : 1);
                 final cardWidth = ((constraints.maxWidth - (columns - 1) * 12) / columns).floorToDouble();
+                final cardHeight = constraints.maxWidth >= 1024 ? 300.0 : 320.0;
                 return Wrap(
                   spacing: 12,
                   runSpacing: 12,
                   children: [
-                    for (final row in _rows) SizedBox(width: cardWidth, child: _gridCard(row, state, tokens)),
+                    for (final row in _rows)
+                      SizedBox(
+                        width: cardWidth,
+                        child: _gridCard(row, state, tokens, cardHeight),
+                      ),
                   ],
                 );
               }
@@ -449,59 +454,69 @@ class _DishesScreenState extends State<DishesScreen> {
     );
   }
 
-  Widget _gridCard(DishPreview row, AppState state, BoardTokens tokens) {
+  Widget _gridCard(DishPreview row, AppState state, BoardTokens tokens, double height) {
     final detail = row.detail(state.locale);
-    return Container(
-      key: ValueKey('card-${row.id}'),
-      decoration: BoxDecoration(
-        color: tokens.raised,
-        border: Border.all(color: tokens.line),
-        borderRadius: BorderRadius.circular(BoardTokens.radius),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => _open(row),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            BoardImage(url: AppScope.of(context).api.imageUrl(row.image), width: double.infinity, height: 128),
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+    return SizedBox(
+      height: height,
+      child: Container(
+        key: ValueKey('card-${row.id}'),
+        decoration: BoxDecoration(
+          color: tokens.raised,
+          border: Border.all(color: tokens.line),
+          borderRadius: BorderRadius.circular(BoardTokens.radius),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => _open(row),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              BoardImage(url: AppScope.of(context).api.imageUrl(row.image), width: double.infinity, height: 144),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      MatchLamp(kind: _lamp(row)),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          row.label(state.locale),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: tokens.ink),
-                        ),
+                      Row(
+                        children: [
+                          MatchLamp(kind: _lamp(row)),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              row.label(state.locale),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: tokens.ink),
+                            ),
+                          ),
+                        ],
                       ),
+                      if (detail.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Tooltip(
+                          message: detail,
+                          child: Text(
+                            detail,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(fontSize: 12, height: 1.4, color: tokens.dim),
+                          ),
+                        ),
+                      ],
+                      const Spacer(),
                       if (row.totalIngredients > 0)
-                        Text('${row.matchCount}/${row.totalIngredients}', style: TextStyle(fontSize: 12, color: tokens.dim)),
+                        Align(
+                          alignment: Alignment.bottomRight,
+                          child: Text('${row.matchCount}/${row.totalIngredients}',
+                              style: TextStyle(fontSize: 12, color: tokens.dim)),
+                        ),
                     ],
                   ),
-                  if (detail.isNotEmpty) ...[
-                    const SizedBox(height: 6),
-                    Tooltip(
-                      message: detail,
-                      child: Text(
-                        detail,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 12, height: 1.4, color: tokens.dim),
-                      ),
-                    ),
-                  ],
-                ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

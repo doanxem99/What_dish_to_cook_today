@@ -143,6 +143,25 @@ void main() {
     final description = tester.widget<Text>(find.text('Long-simmered broth with aromatics and herbs.'));
     expect(description.maxLines, 2);
     expect(description.overflow, TextOverflow.ellipsis);
+    expect(tester.getSize(find.byKey(const ValueKey('card-d1'))).height, 300);
+    final name = tester.widget<Text>(find.text('Beef noodle soup'));
+    expect(name.maxLines, 1);
+    expect(name.overflow, TextOverflow.ellipsis);
+  });
+
+  testWidgets('grid cards keep the phone height without overflowing', (tester) async {
+    tester.view.physicalSize = const Size(320, 900);
+    tester.view.devicePixelRatio = 1;
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Dishes').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Grid view'));
+    await tester.pumpAndSettle();
+
+    expect(tester.getSize(find.byKey(const ValueKey('card-d1'))).height, 320);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a URL seeds the dishes screen with filters', (tester) async {
