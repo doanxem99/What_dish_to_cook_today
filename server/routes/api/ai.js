@@ -11,7 +11,7 @@ const { verifyToken } = require('./verifyToken');
 const MODES = ['cook', 'walkthrough', 'help'];
 const CAPABILITIES = ['read_only', 'prepare', 'act_freely'];
 const LOCALES = ['en', 'vi'];
-const USER_EVENT_TYPES = ['dish_viewed', 'dish_cooked', 'ingredient_picked'];
+const USER_EVENT_TYPES = ['dish_viewed', 'dish_cooked', 'dish_saved', 'ingredient_picked'];
 const MAX_MESSAGE_LENGTH = 2000;
 
 const fail = (res, status, code, message, extra) => res.status(status).send({
@@ -144,7 +144,18 @@ router.post('/capability', verifyToken, wrap(async (req, res) => {
 router.post('/events', verifyToken, wrap(async (req, res) => {
     const body = req.body || {};
     if (!USER_EVENT_TYPES.includes(body.type)) {
-        return fail(res, 400, 'invalid_event', 'type must be dish_viewed, dish_cooked or ingredient_picked');
+        return fail(res, 400, 'invalid_event', 'type must be dish_viewed, dish_cooked, dish_saved or ingredient_picked');
+    }
+    if (body.type === 'dish_saved') {
+        const result = await events.toggleDishSaved({
+            userId: req.current_user._id,
+            targetId: body.target_id,
+            dishPostId: body.dish_post_id
+        });
+        if (!result) {
+            return fail(res, 400, 'invalid_target', 'target_id does not resolve to a catalog row');
+        }
+        return res.status(200).send({ status: 'ok', saved: result.saved });
     }
     const row = await events.recordUserEvent({
         userId: req.current_user._id,
@@ -159,9 +170,14 @@ router.post('/events', verifyToken, wrap(async (req, res) => {
 }));
 
 router.get('/events', verifyToken, wrap(async (req, res) => {
+    const type = req.query.type;
+    if (type !== undefined && !events.EVENT_TYPES.includes(String(type))) {
+        return fail(res, 400, 'invalid_event', 'type is not a known user event type');
+    }
     const page = Number.parseInt(req.query.page, 10);
     const result = await events.listUserEvents(req.current_user._id, {
-        page: Number.isInteger(page) && page > 0 ? page : 1
+        page: Number.isInteger(page) && page > 0 ? page : 1,
+        type: type ? String(type) : null
     });
     return res.status(200).send(result);
 }));

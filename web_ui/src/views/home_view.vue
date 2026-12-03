@@ -321,7 +321,7 @@ export default {
 
     <div class="mt-6 flex flex-wrap gap-2">
       <router-link class="btn" to="/dishes">{{ t('home.closingBoard') }}</router-link>
-      <router-link v-if="auth.isLogin" class="btn" to="/profile">{{ t('home.closingCta') }}</router-link>
+      <router-link v-if="auth.isLogin" class="btn" to="/cookbook">{{ t('home.closingCta') }}</router-link>
     </div>
   </section>
 </template>

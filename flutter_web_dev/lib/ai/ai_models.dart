@@ -320,6 +320,7 @@ String errorStateKey(int? status, String? code) {
 String eventTypeKey(String type) {
   if (type == 'dish_viewed') return 'profile.event.dish_viewed';
   if (type == 'dish_cooked') return 'profile.event.dish_cooked';
+  if (type == 'dish_saved') return 'profile.event.dish_saved';
   if (type == 'ingredient_picked') return 'profile.event.ingredient_picked';
   if (type == 'chat_message') return 'profile.event.chat_message';
   return 'profile.event.other';

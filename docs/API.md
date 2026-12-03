@@ -140,8 +140,8 @@ maintenance gate answers 503 like any other public `/api/*` route. Errors use
 | GET | `/conversation` | - | `{messages, capability, quota}`; each message carries `role, content, mode, mode_source, citations, tool_summary, stopped, created_at` |
 | DELETE | `/conversation` | - | `{status:"ok"}` |
 | POST | `/capability` | `{capability}` | `{status:"ok", capability}`; 400 for an unknown level |
-| POST | `/events` | `{type, target_id, dish_post_id?}` | `{status:"ok"}`; `type` is `dish_viewed`, `dish_cooked` or `ingredient_picked`; 400 when the target does not resolve |
-| GET | `/events` | `?page=` | `{rows, total, page}`, 25 per page, newest first, names hydrated |
+| POST | `/events` | `{type, target_id, dish_post_id?}` | `{status:"ok"}`; `type` is `dish_viewed`, `dish_cooked`, `dish_saved` or `ingredient_picked`; 400 when the target does not resolve. `dish_saved` toggles per user, dish and UTC day: the first call saves and answers `{status:"ok", saved:true}`, the second unsaves and answers `{saved:false}` |
+| GET | `/events` | `?page=&type=` | `{rows, total, page}`, 25 per page, newest first, names hydrated; `type` narrows to one event type and the rows are always the caller's own, unknown types answer 400 |
 | DELETE | `/events` | - | `{status:"ok", deleted}` |
 
 `POST /chat` accepts an optional `mode` (`cook`, `walkthrough`, `help`), `capability`

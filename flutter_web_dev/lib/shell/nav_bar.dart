@@ -145,6 +145,8 @@ class _NavBarState extends State<NavBar> {
                       _askLink(state.t('nav.ask'), tokens),
                     _navLink('/', state.t('nav.home'), tokens),
                     _navLink('/dishes', state.t('nav.dishes'), tokens),
+                    _navLink('/cuisines', state.t('nav.cuisines'), tokens),
+                    _navLink('/cookbook', state.t('nav.cookbook'), tokens),
                     _navLink('/homemade', state.t('nav.homemade'), tokens),
                     _navLink('/ingredients', state.t('nav.ingredients'), tokens),
                     _navLink('/about', state.t('nav.about'), tokens),

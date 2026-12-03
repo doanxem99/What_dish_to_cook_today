@@ -23,6 +23,9 @@ export default {
       voted: false,
       cooked: false,
       cookedError: false,
+      saved: false,
+      savedBusy: false,
+      savedError: false,
       viewRecorded: false,
       ownPostId: null
     }
@@ -156,6 +159,19 @@ export default {
         this.voteError = true
       }
     },
+    async toggleSave() {
+      if (!this.auth.isLogin || !this.dishId || this.savedBusy) return
+      this.savedBusy = true
+      this.savedError = false
+      try {
+        this.saved = await aiApi.toggleSaved(this.dishId)
+      } catch (error) {
+        //The label keeps its last answer; the row reports the failure
+        this.savedError = true
+      } finally {
+        this.savedBusy = false
+      }
+    },
     async markCooked() {
       if (!this.auth.isLogin || !this.dishId || this.cooked) return
       this.cookedError = false
@@ -217,6 +233,14 @@ export default {
               <button
                 v-if="auth.isLogin && dishId"
                 class="btn sm:mt-2"
+                :class="{ 'is-active': saved }"
+                type="button"
+                :disabled="savedBusy"
+                @click="toggleSave"
+              >{{ saved ? t('dish.saved') : t('dish.save') }}</button>
+              <button
+                v-if="auth.isLogin && dishId"
+                class="btn sm:mt-2"
                 :class="{ 'is-active': cooked }"
                 type="button"
                 :disabled="cooked"
@@ -230,6 +254,7 @@ export default {
             </div>
             <p v-if="voteError" class="text-xs mt-2" role="alert" style="color: var(--board-danger)">{{ t('common.errorBody') }}</p>
             <p v-if="cookedError" class="text-xs mt-2" role="alert" style="color: var(--board-danger)">{{ t('common.errorBody') }}</p>
+            <p v-if="savedError" class="text-xs mt-2" role="alert" style="color: var(--board-danger)">{{ t('common.errorBody') }}</p>
             <p v-if="!auth.isLogin" class="text-xs mt-2" style="color: var(--board-dim)">
               <router-link class="link" to="/signin">{{ t('nav.signIn') }}</router-link>
             </p>

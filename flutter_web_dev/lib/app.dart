@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'api/api_client.dart';
 import 'i18n/i18n.dart';
 import 'screens/about_screen.dart';
+import 'screens/cookbook_screen.dart';
+import 'screens/cuisines_screen.dart';
 import 'screens/dish_detail_screen.dart';
 import 'screens/dish_editor_screen.dart';
 import 'screens/dishes_screen.dart';
@@ -152,6 +154,12 @@ class _BoardAppState extends State<BoardApp> {
     switch (uri.path) {
       case '/dishes':
         page = DishesScreen(query: query, filters: DishFilters.fromQuery(uri.queryParameters));
+        break;
+      case '/cuisines':
+        page = const CuisinesScreen();
+        break;
+      case '/cookbook':
+        page = const CookbookScreen();
         break;
       case '/dish':
         page = DishDetailScreen(dishId: id, postId: postId);

@@ -30,6 +30,9 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
   bool _voteBusy = false;
   bool _voteError = false;
   bool _cooked = false;
+  bool _saved = false;
+  bool _saveBusy = false;
+  bool _saveError = false;
   bool _commentBusy = false;
   bool _deleteBusy = false;
   bool _commentError = false;
@@ -282,6 +285,35 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
     setState(() => _cooked = true);
   }
 
+  Future<void> _save() async {
+    final state = AppScope.of(context);
+    final post = _post;
+    final dishId = post == null || post.dishId.isEmpty ? widget.dishId : post.dishId;
+    if (!state.isSignedIn) {
+      Navigator.pushNamed(context, '/signin', arguments: {'next': _dishNext()});
+      return;
+    }
+    if (dishId.isEmpty || _saveBusy) {
+      return;
+    }
+    setState(() {
+      _saveBusy = true;
+      _saveError = false;
+    });
+    final saved = await state.toggleSaved(dishId);
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _saveBusy = false;
+      if (saved == null) {
+        _saveError = true;
+      } else {
+        _saved = saved;
+      }
+    });
+  }
+
   Future<void> _vote() async {
     final state = AppScope.of(context);
     final post = _post;
@@ -411,6 +443,15 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
                   if (state.isSignedIn) ...[
                     const SizedBox(width: 8),
                     BoardButton(
+                      key: const ValueKey('save-button'),
+                      label: _saved ? state.t('dish.saved') : state.t('dish.save'),
+                      active: _saved,
+                      onPressed: _saveBusy ? null : _save,
+                    ),
+                  ],
+                  if (state.isSignedIn) ...[
+                    const SizedBox(width: 8),
+                    BoardButton(
                       key: const ValueKey('cooked-button'),
                       label: _cooked ? state.t('dish.cookedToday') : state.t('dish.cookAction'),
                       active: _cooked,
@@ -420,6 +461,11 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
                 ],
               ),
               if (_voteError)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(state.t('common.errorBody'), style: TextStyle(fontSize: 12, color: tokens.danger)),
+                ),
+              if (_saveError)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(state.t('common.errorBody'), style: TextStyle(fontSize: 12, color: tokens.danger)),

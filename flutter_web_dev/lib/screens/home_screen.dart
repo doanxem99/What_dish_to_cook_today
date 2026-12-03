@@ -393,7 +393,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               BoardButton(label: state.t('home.closingBoard'), onPressed: () => Navigator.pushNamed(context, '/dishes')),
               if (state.isSignedIn)
-                BoardButton(label: state.t('home.closingCta'), onPressed: () => Navigator.pushNamed(context, '/profile')),
+                BoardButton(label: state.t('home.closingCta'), onPressed: () => Navigator.pushNamed(context, '/cookbook')),
             ],
           ),
         ],
