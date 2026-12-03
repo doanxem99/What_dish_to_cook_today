@@ -20,6 +20,29 @@ const _catalogue = {
   'dishes.view': 'View',
   'dishes.listView': 'List view',
   'dishes.gridView': 'Grid view',
+  'dishes.filters': 'Filters',
+  'dishes.filtersTitle': 'Narrow the board',
+  'dishes.cuisine': 'Cuisine',
+  'dishes.cuisineThai': 'Thai',
+  'dishes.cookTime': 'Cook time',
+  'dishes.timeAny': 'Any',
+  'dishes.timeUnder30': 'Under 30 min',
+  'dishes.time30to60': '30-60 min',
+  'dishes.timeOver60': 'Over 60 min',
+  'dishes.cookable': 'I can cook it now',
+  'dishes.hasPhoto': 'Has a photo',
+  'dishes.missing': 'Missing ingredients',
+  'dishes.missingAny': 'Any',
+  'dishes.missingZero': '0',
+  'dishes.missingOne': '1',
+  'dishes.missingTwo': '2+',
+  'dishes.sort': 'Sort',
+  'dishes.sortMatch': 'Best match',
+  'dishes.sortName': 'Name',
+  'dishes.sortQuickest': 'Quickest',
+  'dishes.apply': 'Apply',
+  'dishes.reset': 'Reset',
+  'dishes.noFilterMatches': 'No dish matches these filters.',
   'common.loading': 'Loading',
   'common.errorTitle': 'Something broke',
   'common.errorBody': 'Try again.',
@@ -35,8 +58,9 @@ const _catalogue = {
   'footer.rights': '{year}',
 };
 
-ApiClient _api() {
+ApiClient _api({List<Uri>? requests}) {
   return ApiClient('http://test', client: MockClient((request) async {
+    requests?.add(request.url);
     if (request.url.path.startsWith('/api/dish/selection')) {
       return http.Response(
           json.encode({
@@ -80,10 +104,10 @@ ApiClient _api() {
   }));
 }
 
-Widget _app() {
+Widget _app({List<Uri>? requests}) {
   return BoardApp(
     catalogues: {'en': I18n(_catalogue), 'vi': I18n(const {})},
-    api: _api(),
+    api: _api(requests: requests),
   );
 }
 
@@ -119,5 +143,36 @@ void main() {
     final description = tester.widget<Text>(find.text('Long-simmered broth with aromatics and herbs.'));
     expect(description.maxLines, 2);
     expect(description.overflow, TextOverflow.ellipsis);
+  });
+
+  testWidgets('the filter sheet narrows the board and counts active filters', (tester) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    final requests = <Uri>[];
+    await tester.pumpWidget(_app(requests: requests));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Dishes').first);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('filter-button')));
+    await tester.pumpAndSettle();
+    expect(find.text('Narrow the board'), findsOneWidget);
+
+    await tester.tap(find.text('Thai'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('filter-time')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Under 30 min').last);
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.byKey(const ValueKey('filter-apply')));
+    await tester.tap(find.byKey(const ValueKey('filter-apply')));
+    await tester.pumpAndSettle();
+
+    final last = requests.last;
+    expect(last.queryParameters['cuisine'], 'thai');
+    expect(last.queryParameters['max_time'], '30');
+    expect(find.text('2'), findsOneWidget);
   });
 }

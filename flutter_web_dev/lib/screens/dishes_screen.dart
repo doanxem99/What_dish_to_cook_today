@@ -5,6 +5,7 @@ import '../shell/app_shell.dart';
 import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/board_card.dart';
+import '../widgets/dish_filter_sheet.dart';
 
 class DishesScreen extends StatefulWidget {
   const DishesScreen({super.key, this.query = ''});
@@ -23,6 +24,7 @@ class _DishesScreenState extends State<DishesScreen> {
   bool _loading = true;
   bool _failed = false;
   bool _started = false;
+  DishFilters _filters = const DishFilters();
 
   @override
   void didChangeDependencies() {
@@ -68,23 +70,34 @@ class _DishesScreenState extends State<DishesScreen> {
       _failed = false;
     });
     try {
+      final params = Map<String, String>.from(_filters.toQuery());
+      //Keyword rows do not know the pantry, so cookable and missing need the ids as well
+      if (widget.query.trim().isNotEmpty && state.basket.isNotEmpty) {
+        params['ingredient_ids'] = state.basket.map((item) => item.id).join('-');
+      }
+      final suffix = params.isEmpty ? '' : '?${Uri(queryParameters: params).query}';
       final dynamic payload;
       if (widget.query.trim().isNotEmpty) {
-        payload = await state.api.getJson('/api/dish/search/keyword/${Uri.encodeComponent(widget.query.trim())}');
+        payload = await state.api.getJson('/api/dish/search/keyword/${Uri.encodeComponent(widget.query.trim())}$suffix');
       } else if (state.basket.isNotEmpty) {
         final ids = state.basket.map((item) => item.id).join('-');
-        payload = await state.api.getJson('/api/dish/selection/ingredients/$ids');
+        payload = await state.api.getJson('/api/dish/selection/ingredients/$ids$suffix');
       } else {
-        payload = await state.api.getJson('/api/dish/selection/');
+        payload = await state.api.getJson('/api/dish/selection/$suffix');
       }
       if (!mounted) {
         return;
       }
-      final rows = DishPreview.listFromJson(payload)
-        ..sort((a, b) {
-          final byMatch = b.matchCount.compareTo(a.matchCount);
-          return byMatch != 0 ? byMatch : a.label(state.locale).compareTo(b.label(state.locale));
-        });
+      //The API can cap time only, so the lower edge of a bucket is trimmed here
+      final visible = _filters.minTime == null
+          ? payload
+          : (payload is List ? payload.whereType<Map>() : const <Map>[])
+              .where((row) {
+                final minutes = row['cook_time_minutes'];
+                return minutes is num && minutes >= _filters.minTime!;
+              })
+              .toList();
+      final rows = DishPreview.listFromJson(visible);
       setState(() {
         _rows
           ..clear()
@@ -100,6 +113,26 @@ class _DishesScreenState extends State<DishesScreen> {
         setState(() => _loading = false);
       }
     }
+  }
+
+  Future<void> _openFilters() async {
+    final tokens = BoardTokens.of(AppScope.of(context).isLight);
+    final chosen = await showModalBottomSheet<DishFilters>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: tokens.raised,
+      builder: (context) => DishFilterSheet(filters: _filters),
+    );
+    if (chosen == null || !mounted) {
+      return;
+    }
+    setState(() => _filters = chosen);
+    _load();
+  }
+
+  void _resetFilters() {
+    setState(() => _filters = const DishFilters());
+    _load();
   }
 
   void _open(DishPreview row) {
@@ -144,6 +177,8 @@ class _DishesScreenState extends State<DishesScreen> {
                 ),
               ),
               const SizedBox(width: 12),
+              _filterButton(state, tokens),
+              const SizedBox(width: 4),
               _viewSwitch(state, tokens),
               if (state.isSignedIn) ...[
                 const SizedBox(width: 8),
@@ -169,9 +204,17 @@ class _DishesScreenState extends State<DishesScreen> {
               ],
             )
           else if (_rows.isEmpty)
-            _stateLine(widget.query.trim().isNotEmpty
-                ? state.t('dishes.noMatches', {'q': widget.query})
-                : state.t('dishes.emptyCatalog'))
+            _filters.activeCount > 0
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _stateLine(state.t('dishes.noFilterMatches')),
+                      BoardButton(label: state.t('dishes.reset'), onPressed: _resetFilters),
+                    ],
+                  )
+                : _stateLine(widget.query.trim().isNotEmpty
+                    ? state.t('dishes.noMatches', {'q': widget.query})
+                    : state.t('dishes.emptyCatalog'))
           else
             LayoutBuilder(builder: (context, constraints) {
               final wide = constraints.maxWidth >= 640;
@@ -258,6 +301,49 @@ class _DishesScreenState extends State<DishesScreen> {
             ),
           ),
       ],
+    );
+  }
+
+  Widget _filterButton(AppState state, BoardTokens tokens) {
+    final active = _filters.activeCount;
+    return Tooltip(
+      message: state.t('dishes.filters'),
+      child: InkWell(
+        onTap: _openFilters,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              key: const ValueKey('filter-button'),
+              width: 32,
+              height: 28,
+              decoration: BoxDecoration(
+                border: Border.all(color: active > 0 ? tokens.amber : tokens.line),
+                borderRadius: BorderRadius.circular(BoardTokens.radius),
+              ),
+              child: Icon(Icons.filter_list, size: 16, color: active > 0 ? tokens.amber : tokens.dim),
+            ),
+            if (active > 0)
+              Positioned(
+                right: -5,
+                top: -5,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  constraints: const BoxConstraints(minWidth: 15),
+                  decoration: BoxDecoration(
+                    color: tokens.amber,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    '$active',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: tokens.raised),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 

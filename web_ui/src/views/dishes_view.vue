@@ -5,10 +5,13 @@ import { useI18n } from '../i18n'
 import { usePantryStore } from '../assets/store/pantry_store'
 import { useAuthStore } from '../assets/store/auth_store'
 import serverInfo from '../assets/js/server_info.js'
+import DishFilterPanel from '../components/dish_filter_panel.vue'
+import { activeFilterCount, parseFilters, refineRows, toQuery } from '../assets/js/dish_filter_state.js'
 
 const VIEW_KEY = 'dishes-view'
 
 export default {
+  components: { DishFilterPanel },
   data() {
     return { rows: [], catalog: [], addQuery: '', loading: true, failed: false, view: 'list' }
   },
@@ -19,6 +22,8 @@ export default {
     auth() { return useAuthStore() },
     chosen() { return this.pantry.items },
     query() { return this.$route.query.q || '' },
+    filters() { return parseFilters(this.$route.query) },
+    filterCount() { return activeFilterCount(this.filters) },
     heading() {
       if (this.query) return this.t('dishes.resultsFor', { q: this.query })
       if (this.chosen.length) return this.t('dishes.board')
@@ -94,17 +99,24 @@ export default {
       this.loading = true
       this.failed = false
       try {
+        const params = new URLSearchParams(toQuery(this.filters))
+        //Keyword rows do not know the pantry, so cookable and missing need the ids as well
+        if (this.query && this.pantry.ids.length) {
+          params.set('ingredient_ids', this.pantry.ids.join('-'))
+        }
+        const suffix = params.toString() ? `?${params}` : ''
         let payload
         if (this.query) {
-          payload = await api.get(`/api/dish/search/keyword/${encodeURIComponent(this.query)}`)
-          this.rows = Array.isArray(payload) ? payload : []
+          payload = await api.get(`/api/dish/search/keyword/${encodeURIComponent(this.query)}${suffix}`)
+          this.rows = refineRows(Array.isArray(payload) ? payload : [], this.filters)
         } else if (this.chosen.length) {
-          payload = await api.get(`/api/dish/selection/ingredients/${this.pantry.ids.join('-')}`)
+          payload = await api.get(`/api/dish/selection/ingredients/${this.pantry.ids.join('-')}${suffix}`)
           const rows = payload && Array.isArray(payload.data) ? payload.data : []
-          this.rows = rows.sort((a, b) => (b.match_count - a.match_count) || a.name.localeCompare(b.name))
+          this.rows = refineRows(rows, this.filters)
         } else {
-          payload = await api.get('/api/dish/selection/')
-          this.rows = payload && Array.isArray(payload.data) ? payload.data : []
+          payload = await api.get(`/api/dish/selection/${suffix}`)
+          const rows = payload && Array.isArray(payload.data) ? payload.data : []
+          this.rows = refineRows(rows, this.filters)
         }
       } catch (error) {
         this.rows = []
@@ -112,6 +124,12 @@ export default {
       } finally {
         this.loading = false
       }
+    },
+    applyFilter(filters) {
+      this.$router.push({ path: this.$route.path, query: { ...(this.query ? { q: this.query } : {}), ...toQuery(filters) } })
+    },
+    resetFilters() {
+      this.$router.push({ path: this.$route.path, query: this.query ? { q: this.query } : {} })
     },
     openNew() { this.$router.push('/dish_edit') }
   }
@@ -126,6 +144,7 @@ export default {
         <p class="board-sub">{{ t('dishes.subtitle') }}</p>
       </div>
       <div class="flex items-center gap-2">
+        <dish-filter-panel :filters="filters" @apply="applyFilter" @reset="resetFilters" />
         <div class="view-switch" role="group" :aria-label="t('dishes.view')">
           <button
             class="icon-btn"
@@ -188,7 +207,11 @@ export default {
       <button class="btn mt-3" type="button" @click="load">{{ t('common.retry') }}</button>
     </div>
     <div v-else-if="rows.length === 0" class="state">
-      <p>{{ query ? t('dishes.noMatches', { q: query }) : t('dishes.emptyCatalog') }}</p>
+      <template v-if="filterCount">
+        <p>{{ t('dishes.noFilterMatches') }}</p>
+        <button class="btn mt-3" type="button" @click="resetFilters">{{ t('dishes.reset') }}</button>
+      </template>
+      <p v-else>{{ query ? t('dishes.noMatches', { q: query }) : t('dishes.emptyCatalog') }}</p>
     </div>
 
     <ul v-else-if="view === 'list'" class="mt-4 ruled">
