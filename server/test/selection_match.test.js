@@ -12,11 +12,9 @@ require.cache[connectionPath] = {
         mongoose: {},
         collections: {
             DishPost: {
-                find: () => ({
-                    limit: async () => [
-                        { dish_id: 'd1', short_detail: 'Broth', short_detail_vi: 'Nước dùng', profile_image: 'a.png', ingredients: ['i1', 'i2', 'i3'] }
-                    ]
-                })
+                find: async () => [
+                    { dish_id: 'd1', short_detail: 'Broth', short_detail_vi: 'Nước dùng', profile_image: 'a.png', ingredients: ['i1', 'i2', 'i3'] }
+                ]
             },
             Dish: {
                 find: async () => [{ _id: 'd1', name: 'Phở', name_vi: 'Phở bò' }]

@@ -10,21 +10,24 @@ const dishes = [
     { _id: 'd1', name: 'Pad thai', name_vi: 'Pad Thái' },
     { _id: 'd2', name: 'Mapo tofu', name_vi: 'Đậu hũ ma bà' },
     { _id: 'd3', name: 'Beef noodle soup', name_vi: 'Phở bò' },
-    { _id: 'd4', name: "Grandma's mystery stew", name_vi: null }
+    { _id: 'd4', name: "Grandma's mystery stew", name_vi: null },
+    { _id: 'd5', name: 'Green curry', name_vi: 'Cà ri xanh' }
 ];
 
+//The unknown-time row comes first so sorting cannot pass by accident
 const posts = [
-    { dish_id: 'd1', ingredients: ['i1', 'i2', 'i3'], short_detail: 'Thai noodles', profile_image: 'public/gallery/pad-thai.jpg' },
+    { dish_id: 'd4', ingredients: ['i9'], short_detail: 'Unknown dish', profile_image: 'public/gallery/mystery.jpg' },
     { dish_id: 'd2', ingredients: ['i4', 'i5'], short_detail: 'Sichuan tofu', profile_image: '' },
     { dish_id: 'd3', ingredients: ['i6', 'i7', 'i8'], short_detail: 'Beef pho', profile_image: 'public/gallery/pho-bo.jpg' },
-    { dish_id: 'd4', ingredients: ['i9'], short_detail: 'Unknown dish', profile_image: 'public/gallery/mystery.jpg' }
+    { dish_id: 'd1', ingredients: ['i1', 'i2', 'i3'], short_detail: 'Thai noodles', profile_image: 'public/gallery/pad-thai.jpg' },
+    { dish_id: 'd5', ingredients: ['i10', 'i11'], short_detail: 'Thai curry', profile_image: '' }
 ];
 
 const ingredientNames = {
     i1: 'Rice noodle', i2: 'Tamarind', i3: 'Peanuts',
     i4: 'Tofu', i5: 'Doubanjiang',
     i6: 'Beef', i7: 'Ginger', i8: 'Star anise',
-    i9: 'Mystery'
+    i9: 'Mystery', i10: 'Coconut milk', i11: 'Green curry paste'
 };
 
 require.cache[connectionPath] = {
@@ -38,7 +41,7 @@ require.cache[connectionPath] = {
                 find: async () => dishes
             },
             DishPost: {
-                find: () => ({ limit: async () => posts })
+                find: async () => posts
             },
             Ingredient: {
                 find: async () => Object.entries(ingredientNames).map(([id, name]) => ({ _id: id, name }))
@@ -72,6 +75,10 @@ test('cuisine and max_time narrow the board and stay combined', async () => {
 
     assert.strictEqual(status, 200);
     assert.deepStrictEqual(body.data.map(row => row.name), ['Pad thai']);
+
+    //max_time alone also drops the 45-minute Thai dish and the unknown-time row
+    const timeOnly = await board('?max_time=30&sort=name');
+    assert.deepStrictEqual(timeOnly.body.data.map(row => row.name), ['Mapo tofu', 'Pad thai']);
 });
 
 test('cookable returns only rows with no missing ingredient', async () => {
@@ -93,8 +100,20 @@ test('missing caps the number of absent ingredients', async () => {
 test('photo and sort=quickest order and filter as named', async () => {
     const { body } = await board('?photo=1&sort=quickest');
 
+    //The stub starts with the unknown-time row; quickest must move it last
     assert.deepStrictEqual(body.data.map(row => row.name), ['Pad thai', 'Beef noodle soup', "Grandma's mystery stew"]);
+    assert.deepStrictEqual(body.data.map(row => row.cook_time_minutes), [30, 180, null]);
     assert.ok(body.data.every(row => row.profile_image));
+
+    //Without the photo filter the 45-minute Thai dish sorts between 30 and 180
+    const all = await board('?sort=quickest');
+    assert.deepStrictEqual(all.body.data.map(row => row.name), ['Mapo tofu', 'Pad thai', 'Green curry', 'Beef noodle soup', "Grandma's mystery stew"]);
+});
+
+test('sort=name orders the board by name', async () => {
+    const { body } = await board('?sort=name');
+
+    assert.deepStrictEqual(body.data.map(row => row.name), ['Beef noodle soup', "Grandma's mystery stew", 'Green curry', 'Mapo tofu', 'Pad thai']);
 });
 
 test('a dish with no catalog metadata stays in an unfiltered board', async () => {

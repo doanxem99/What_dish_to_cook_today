@@ -15,13 +15,11 @@ require.cache[connectionPath] = {
         mongoose: {},
         collections: {
             Dish: {
-                find(filter, fields) {
+                async find(filter, fields) {
                     call.dish = { filter, fields };
-                    return {
-                        limit: async () => [
-                            { _id: 'a', name: 'Beef stew', name_vi: 'Bò hầm', best_post_id: 'p1' }
-                        ]
-                    };
+                    return [
+                        { _id: 'a', name: 'Beef stew', name_vi: 'Bò hầm', best_post_id: 'p1' }
+                    ];
                 }
             },
             DishPost: { find: async () => [{ _id: 'p1', short_detail: 'Rich stew', short_detail_vi: 'Hầm đậm' }] },

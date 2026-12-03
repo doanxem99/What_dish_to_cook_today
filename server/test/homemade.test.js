@@ -22,15 +22,13 @@ require.cache[connectionPath] = {
                 }
             },
             DishPost: {
-                find: (filter) => {
+                find: async (filter) => {
                     captured.filter = filter;
-                    return {
-                        limit: async () => [
-                            { dish_id: 'd1', user_id: 'u9', short_detail: 'Weeknight dinner', short_detail_vi: 'Bữa tối', profile_image: 'a.png' },
-                            //A legacy post without an author must not appear as homemade
-                            { dish_id: 'd1', short_detail: 'No author', short_detail_vi: null, profile_image: 'b.png' }
-                        ]
-                    };
+                    return [
+                        { dish_id: 'd1', user_id: 'u9', short_detail: 'Weeknight dinner', short_detail_vi: 'Bữa tối', profile_image: 'a.png' },
+                        //A legacy post without an author must not appear as homemade
+                        { dish_id: 'd1', short_detail: 'No author', short_detail_vi: null, profile_image: 'b.png' }
+                    ];
                 }
             },
             Dish: {
