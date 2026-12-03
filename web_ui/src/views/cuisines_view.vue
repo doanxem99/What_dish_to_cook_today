@@ -45,7 +45,7 @@ export default {
     <h1 class="board-title">{{ t('cuisines.title') }}</h1>
     <p class="board-sub measure">{{ t('cuisines.subtitle') }}</p>
 
-    <div class="mt-4 grid gap-4">
+    <div class="mt-4 grid grid-cols-1 gap-4">
       <cuisine-rail
         v-for="cuisine in cuisines"
         :key="cuisine"

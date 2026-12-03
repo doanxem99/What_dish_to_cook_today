@@ -260,7 +260,7 @@ export default {
 
     <section class="mt-6" aria-labelledby="browse-title">
       <h2 id="browse-title" class="board-title" style="font-size: 20px">{{ t('home.browseTitle') }}</h2>
-      <div class="mt-3 grid gap-4">
+      <div class="mt-3 grid grid-cols-1 gap-4">
         <cuisine-rail
           v-for="cuisine in cuisines"
           :key="cuisine"
