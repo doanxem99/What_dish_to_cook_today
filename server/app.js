@@ -52,6 +52,7 @@ app.use('/api/health', require('./routes/api/health'));
 app.use('/api/admin', require('./routes/api/admin'));
 app.use('/api/ingredient', require('./routes/api/ingredient'));
 app.use('/api/dish', require('./routes/api/dish'));
+app.use('/api/catalog', require('./routes/api/catalog'));
 app.use('/api/template', require('./routes/api/template'));
 app.use('/api/gallery_upload', require('./routes/api/gallery_upload'));
 app.use('/api/translate', require('./routes/api/translate'));

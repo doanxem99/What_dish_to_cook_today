@@ -37,6 +37,27 @@ const _catalogue = {
   'footer.rights': '{year}',
 };
 
+//Sections added to the front door in phase 4
+const _sectionCatalogue = {
+  ..._catalogue,
+  'home.browseTitle': 'Browse by cuisine',
+  'home.browseSeeAll': 'See all',
+  'home.dishCount': '{n} dishes',
+  'home.statsTitle': 'In the catalog',
+  'home.statsDishes': 'dishes',
+  'home.statsIngredients': 'ingredients',
+  'home.statsCuisines': 'cuisines',
+  'home.popularTitle': 'Popular this week',
+  'home.popularNote': 'Ranked by votes',
+  'home.votes': '{n} votes',
+  'home.closingBoard': 'Open the full board',
+  'dishes.cuisineVietnamese': 'Vietnamese',
+  'dishes.cuisineChinese': 'Chinese',
+  'dishes.cuisineThai': 'Thai',
+  'dishes.cuisineKorean': 'Korean',
+  'dishes.cuisineJapanese': 'Japanese',
+};
+
 ApiClient _client() {
   return ApiClient('http://test', client: MockClient((request) async {
     final path = request.url.path;
@@ -68,6 +89,54 @@ Widget _app() {
   );
 }
 
+ApiClient _sectionClient() {
+  const headers = {'content-type': 'application/json; charset=utf-8'};
+  Map<String, dynamic> envelope(dynamic data) => {'isSuccess': true, 'data': data};
+
+  return ApiClient('http://test', client: MockClient((request) async {
+    final path = request.url.path;
+    if (path == '/api/catalog/stats') {
+      return http.Response(json.encode(envelope({
+        'dishes': 90,
+        'ingredients': 101,
+        'cuisines': [
+          {'cuisine': 'vietnamese', 'count': 50},
+          {'cuisine': 'chinese', 'count': 10},
+          {'cuisine': 'thai', 'count': 10},
+          {'cuisine': 'korean', 'count': 10},
+          {'cuisine': 'japanese', 'count': 10},
+        ],
+      })), 200, headers: headers);
+    }
+    if (path == '/api/dish/selection/') {
+      final cuisine = request.url.queryParameters['cuisine'];
+      if (cuisine == 'thai') {
+        return http.Response(json.encode(envelope([
+          {'id': 't1', 'name': 'Pad thai'},
+          {'id': 't2', 'name': 'Green curry'},
+          {'id': 't3', 'name': 'Tom yum'},
+        ])), 200, headers: headers);
+      }
+      if (cuisine == null) {
+        return http.Response(json.encode(envelope([
+          {'id': 'p1', 'name': 'Warm dish', 'points': 1},
+          {'id': 'p2', 'name': 'Hot dish', 'points': 4},
+          {'id': 'p3', 'name': 'Zero dish', 'points': 0},
+          {'id': 'p4', 'name': 'Cold dish', 'points': 2},
+        ])), 200, headers: headers);
+      }
+      return http.Response(json.encode(envelope(const [])), 200, headers: headers);
+    }
+    if (path.startsWith('/api/ingredient/selection')) {
+      return http.Response(json.encode(envelope(const [])), 200, headers: headers);
+    }
+    if (path.startsWith('/api/dish/profile/get_best_dish_post')) {
+      return http.Response(json.encode({'status': 1, 'data': null}), 200, headers: headers);
+    }
+    return http.Response('{}', 200, headers: headers);
+  }));
+}
+
 void main() {
   testWidgets('CTA without a basket asks for one ingredient', (tester) async {
     tester.view.physicalSize = const Size(360, 720);
@@ -93,5 +162,35 @@ void main() {
     await tester.pump();
 
     expect(find.text('1 INGREDIENT READY'), findsOneWidget);
+  });
+
+  testWidgets('rails, catalog counts and the vote-ranked row read the real payloads', (tester) async {
+    tester.view.physicalSize = const Size(1280, 2400);
+    tester.view.devicePixelRatio = 1;
+    await tester.pumpWidget(BoardApp(
+      catalogues: {'en': I18n(_sectionCatalogue), 'vi': I18n(const {})},
+      api: _sectionClient(),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Browse by cuisine'), findsOneWidget);
+    expect(find.text('Thai'), findsOneWidget);
+    expect(find.text('See all'), findsNWidgets(5));
+    expect(find.text('50 dishes'), findsOneWidget);
+    expect(find.text('10 dishes'), findsNWidgets(4));
+    expect(find.text('Pad thai'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('IN THE CATALOG'));
+    expect(find.text('90'), findsOneWidget);
+    expect(find.text('101'), findsOneWidget);
+    expect(find.text('5'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Popular this week'));
+    expect(find.text('4 votes'), findsOneWidget);
+    expect(find.text('Zero dish'), findsNothing);
+    expect(
+      tester.getTopLeft(find.text('Hot dish')).dy,
+      lessThan(tester.getTopLeft(find.text('Cold dish')).dy),
+    );
   });
 }

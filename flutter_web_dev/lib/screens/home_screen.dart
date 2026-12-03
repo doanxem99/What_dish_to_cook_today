@@ -10,6 +10,16 @@ import '../widgets/board_card.dart';
 
 const _types = ['Food', 'Spice', 'Fruit', 'Other'];
 
+const _cuisines = ['vietnamese', 'chinese', 'thai', 'korean', 'japanese'];
+
+const _cuisineKeys = {
+  'vietnamese': 'dishes.cuisineVietnamese',
+  'chinese': 'dishes.cuisineChinese',
+  'thai': 'dishes.cuisineThai',
+  'korean': 'dishes.cuisineKorean',
+  'japanese': 'dishes.cuisineJapanese',
+};
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -22,6 +32,12 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<IngredientRef> _catalog = [];
   final List<IngredientRef> _found = [];
   DishPost? _best;
+  Map<String, List<DishPreview>> _rails = {};
+  final List<DishPreview> _popular = [];
+  Map<String, int> _cuisineCounts = {};
+  int? _statsDishes;
+  int? _statsIngredients;
+  int? _statsCuisines;
 
   bool _loading = true;
   bool _failed = false;
@@ -39,6 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _started = true;
     _loadCatalog();
     _loadBest();
+    _loadSections();
   }
 
   @override
@@ -91,6 +108,73 @@ class _HomeScreenState extends State<HomeScreen> {
       if (mounted) {
         setState(() => _loadingBest = false);
       }
+    }
+  }
+
+  Future<void> _loadSections() async {
+    await Future.wait([_loadStats(), _loadRails(), _loadPopular()]);
+  }
+
+  Future<void> _loadStats() async {
+    try {
+      final payload = await AppScope.of(context).api.getJson('/api/catalog/stats');
+      if (!mounted || payload is! Map) {
+        return;
+      }
+      final dishes = payload['dishes'];
+      final ingredients = payload['ingredients'];
+      final cuisines = payload['cuisines'];
+      if (dishes is! num || ingredients is! num || cuisines is! List) {
+        return;
+      }
+      final counts = <String, int>{};
+      for (final row in cuisines.whereType<Map>()) {
+        final cuisine = row['cuisine'];
+        final count = row['count'];
+        if (cuisine is String && count is num) {
+          counts[cuisine] = count.toInt();
+        }
+      }
+      setState(() {
+        _statsDishes = dishes.toInt();
+        _statsIngredients = ingredients.toInt();
+        _statsCuisines = counts.length;
+        _cuisineCounts = counts;
+      });
+    } catch (_) {
+      //The picker and the rails still work without the strip.
+    }
+  }
+
+  Future<void> _loadRails() async {
+    final loaded = <String, List<DishPreview>>{for (final cuisine in _cuisines) cuisine: const <DishPreview>[]};
+    await Future.wait(_cuisines.map((cuisine) async {
+      try {
+        final payload = await AppScope.of(context).api.getJson('/api/dish/selection/?cuisine=$cuisine&sort=name');
+        loaded[cuisine] = DishPreview.listFromJson(payload);
+      } catch (_) {
+        //An empty rail is a state, not a crash.
+      }
+    }));
+    if (!mounted) {
+      return;
+    }
+    setState(() => _rails = loaded);
+  }
+
+  Future<void> _loadPopular() async {
+    try {
+      final payload = await AppScope.of(context).api.getJson('/api/dish/selection/');
+      if (!mounted) {
+        return;
+      }
+      //Votes live on the best post; the row is ranked by them and says so.
+      final rows = DishPreview.listFromJson(payload)..sort((a, b) => b.points.compareTo(a.points));
+      setState(() => _popular
+        ..clear()
+        ..addAll(rows.take(3)));
+    } catch (_) {
+      //No votes to show: the section stays hidden rather than inventing a rank.
     }
   }
 
@@ -251,10 +335,6 @@ class _HomeScreenState extends State<HomeScreen> {
               onPressed: () => Navigator.pushNamed(context, '/dish', arguments: {'post_id': _best!.id}),
             ),
           ],
-          const SizedBox(height: 20),
-          Text(state.t('home.howTitle').toUpperCase(), style: TextStyle(fontSize: 11, letterSpacing: 0.8, color: tokens.dim)),
-          const SizedBox(height: 8),
-          Text('1. ${state.t('home.how1')}\n2. ${state.t('home.how2')}\n3. ${state.t('home.how3')}', style: TextStyle(fontSize: 13, height: 1.6, color: tokens.dim)),
         ],
       ),
     );
@@ -287,8 +367,187 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [picker, const SizedBox(height: 16), aside],
             );
           }),
+          const SizedBox(height: 24),
+          Text(state.t('home.browseTitle'), style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 10),
+          for (final cuisine in _cuisines) ...[
+            _rail(cuisine, state, tokens),
+            const SizedBox(height: 12),
+          ],
+          if (_statsDishes != null) ...[
+            const SizedBox(height: 12),
+            _statsStrip(state, tokens),
+          ],
+          if (_popular.isNotEmpty) ...[
+            const SizedBox(height: 24),
+            _popularRow(state, tokens),
+          ],
+          const SizedBox(height: 24),
+          Text(state.t('home.howTitle').toUpperCase(), style: TextStyle(fontSize: 11, letterSpacing: 0.8, color: tokens.dim)),
+          const SizedBox(height: 8),
+          Text('1. ${state.t('home.how1')}\n2. ${state.t('home.how2')}\n3. ${state.t('home.how3')}', style: TextStyle(fontSize: 13, height: 1.6, color: tokens.dim)),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              BoardButton(label: state.t('home.closingBoard'), onPressed: () => Navigator.pushNamed(context, '/dishes')),
+              if (state.isSignedIn)
+                BoardButton(label: state.t('home.closingSaved'), onPressed: () => Navigator.pushNamed(context, '/profile')),
+            ],
+          ),
         ],
       ),
+    );
+  }
+
+  Widget _rail(String cuisine, AppState state, BoardTokens tokens) {
+    final rows = (_rails[cuisine] ?? const <DishPreview>[]).take(3).toList();
+    final count = _cuisineCounts[cuisine];
+    return BoardCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  state.t(_cuisineKeys[cuisine] ?? cuisine),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: tokens.ink),
+                ),
+              ),
+              if (count != null) ...[
+                Text(state.t('home.dishCount', {'n': '$count'}), style: TextStyle(fontSize: 12, color: tokens.dim)),
+                const SizedBox(width: 8),
+              ],
+              BoardButton(
+                dense: true,
+                label: state.t('home.browseSeeAll'),
+                onPressed: () => Navigator.pushNamed(context, '/dishes?cuisine=$cuisine'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          if (rows.isEmpty)
+            Text(state.t('common.emptyTitle'), style: TextStyle(fontSize: 13, color: tokens.dim))
+          else
+            SizedBox(
+              height: 150,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: rows.length,
+                separatorBuilder: (context, index) => const SizedBox(width: 10),
+                itemBuilder: (context, index) => _railCard(rows[index], state, tokens),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _railCard(DishPreview row, AppState state, BoardTokens tokens) {
+    return SizedBox(
+      width: 160,
+      child: InkWell(
+        onTap: () => Navigator.pushNamed(context, '/dish', arguments: {'dish_id': row.id}),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            BoardImage(url: AppScope.of(context).api.imageUrl(row.image), width: 160, height: 96),
+            const SizedBox(height: 6),
+            Text(
+              row.label(state.locale),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: tokens.ink),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _statsStrip(AppState state, BoardTokens tokens) {
+    Widget item(int value, String label) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('$value', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, height: 1, color: tokens.ink)),
+          Text(label.toUpperCase(), style: TextStyle(fontSize: 11, letterSpacing: 0.8, color: tokens.dim)),
+        ],
+      );
+    }
+
+    return BoardCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(state.t('home.statsTitle').toUpperCase(), style: TextStyle(fontSize: 11, letterSpacing: 0.8, color: tokens.dim)),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 32,
+            runSpacing: 12,
+            children: [
+              item(_statsDishes!, state.t('home.statsDishes')),
+              item(_statsIngredients!, state.t('home.statsIngredients')),
+              item(_statsCuisines!, state.t('home.statsCuisines')),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _popularRow(AppState state, BoardTokens tokens) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(child: Text(state.t('home.popularTitle'), style: Theme.of(context).textTheme.titleMedium)),
+            Text(state.t('home.popularNote').toUpperCase(), style: TextStyle(fontSize: 11, letterSpacing: 0.8, color: tokens.dim)),
+          ],
+        ),
+        const SizedBox(height: 8),
+        BoardCard(
+          padding: EdgeInsets.zero,
+          child: Column(
+            children: [
+              for (var index = 0; index < _popular.length; index++)
+                InkWell(
+                  onTap: () => Navigator.pushNamed(context, '/dish', arguments: {'dish_id': _popular[index].id}),
+                  child: Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(border: Border(bottom: BorderSide(color: tokens.line))),
+                    child: Row(
+                      children: [
+                        Text('${index + 1}', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: tokens.dim)),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                _popular[index].label(state.locale),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: tokens.ink),
+                              ),
+                              Text(
+                                state.t('home.votes', {'n': '${_popular[index].points}'}),
+                                style: TextStyle(fontSize: 12, color: tokens.dim),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 

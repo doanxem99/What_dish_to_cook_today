@@ -1,0 +1,84 @@
+<script>
+import { useI18n } from '../i18n'
+import serverInfo from '../assets/js/server_info.js'
+
+const CUISINE_LABELS = {
+  vietnamese: 'dishes.cuisineVietnamese',
+  chinese: 'dishes.cuisineChinese',
+  thai: 'dishes.cuisineThai',
+  korean: 'dishes.cuisineKorean',
+  japanese: 'dishes.cuisineJapanese'
+}
+
+export default {
+  name: 'cuisine_rail',
+  props: {
+    cuisine: { type: String, required: true },
+    count: { type: Number, default: null },
+    rows: { type: Array, default: () => [] }
+  },
+  computed: {
+    t() { return useI18n().t },
+    locale() { return useI18n().locale.value },
+    label() { return this.t(CUISINE_LABELS[this.cuisine] || this.cuisine) },
+    titleId() { return `rail-${this.cuisine}` },
+    visible() { return this.rows.slice(0, 3) },
+    seeAll() { return { path: '/dishes', query: { cuisine: this.cuisine } } }
+  },
+  methods: {
+    localName(row) {
+      return (this.locale === 'vi' && row.name_vi) ? row.name_vi : row.name
+    },
+    image(path) { return serverInfo.getImage(path, 'dish') }
+  }
+}
+</script>
+
+<template>
+  <section class="ruled p-4" :aria-labelledby="titleId">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h3 :id="titleId" class="font-bold" style="font-size: 18px">{{ label }}</h3>
+      <span v-if="count !== null" class="eyebrow">{{ t('home.dishCount', { n: count }) }}</span>
+      <router-link class="btn text-xs" :to="seeAll">{{ t('home.browseSeeAll') }}</router-link>
+    </div>
+
+    <ul v-if="visible.length" class="rail-row mt-3">
+      <li v-for="row in visible" :key="row.id" class="rail-item">
+        <router-link class="rail-card" :to="{ path: '/dish_detail', query: { dish_id: row.id } }">
+          <img v-if="row.profile_image" class="rail-image" :src="image(row.profile_image)" alt="" loading="lazy" />
+          <span class="rail-name">{{ localName(row) }}</span>
+        </router-link>
+      </li>
+    </ul>
+    <p v-else class="state">{{ t('common.emptyTitle') }}</p>
+  </section>
+</template>
+
+<style scoped>
+.rail-row {
+  display: flex;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 2px;
+  overflow-x: auto;
+}
+.rail-item { flex: 1 1 140px; min-width: 140px; }
+.rail-card {
+  display: block;
+  border: 1px solid var(--board-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.rail-card:hover { border-color: var(--board-line-strong); }
+.rail-image { display: block; width: 100%; height: 96px; object-fit: cover; }
+.rail-name {
+  display: block;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+</style>

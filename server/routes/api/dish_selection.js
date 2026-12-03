@@ -38,6 +38,8 @@ const toPreviews = async function(_dishPosts, _selectedIds = [], _filters = pars
                 "missing_ids": ingredientIds.filter(id => !selected.has(id)),
                 "cuisine": meta ? meta.cuisine : null,
                 "cook_time_minutes": meta ? meta.cook_time_minutes : null,
+                //Votes on the best post: the home page ranks popular rows on this
+                "points": Number(post.points) || 0,
             };
         });
 
@@ -74,7 +76,7 @@ const findDishSelectionByIds = async function(_ingredientIds, _filters){
     }
     const dishPosts = await database.collections.DishPost.find(
         filter,
-        "dish_id ingredients short_detail short_detail_vi profile_image servings nutrition"
+        "dish_id ingredients short_detail short_detail_vi profile_image servings nutrition points"
     );
 
     return toPreviews(dishPosts, _ingredientIds, _filters);

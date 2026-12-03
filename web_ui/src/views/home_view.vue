@@ -5,11 +5,13 @@ import { useI18n } from '../i18n'
 import { usePantryStore } from '../assets/store/pantry_store'
 import { useAuthStore } from '../assets/store/auth_store'
 import forYouStrip from '../components/for_you_strip.vue'
+import CuisineRail from '../components/cuisine_rail.vue'
+import { CUISINES } from '../assets/js/dish_filter_state.js'
 
 const TYPES = ['Food', 'Spice', 'Fruit', 'Other']
 
 export default {
-  components: { forYouStrip },
+  components: { forYouStrip, CuisineRail },
   data() {
     return {
       q: '',
@@ -19,7 +21,10 @@ export default {
       loadingBest: true,
       searchError: false,
       needIngredient: false,
-      searchTimer: null
+      searchTimer: null,
+      stats: null,
+      rails: {},
+      popular: []
     }
   },
   computed: {
@@ -28,6 +33,7 @@ export default {
     pantry() { return usePantryStore() },
     auth() { return useAuthStore() },
     askAvailable() { return askAvailable.value },
+    cuisines() { return CUISINES },
     chosen() { return this.pantry.items },
     groups() {
       const source = this.q.trim() ? this.found : this.catalog
@@ -46,6 +52,9 @@ export default {
   mounted() {
     this.loadBest()
     this.loadCatalog()
+    this.loadStats()
+    this.loadRails()
+    this.loadPopular()
     ensureAskAvailable()
   },
   beforeUnmount() {
@@ -73,6 +82,41 @@ export default {
       } catch (error) {
         this.catalog = []
         this.searchError = true
+      }
+    },
+    async loadStats() {
+      try {
+        const payload = await api.get('/api/catalog/stats')
+        this.stats = payload && payload.data ? payload.data : null
+      } catch (error) {
+        this.stats = null
+      }
+    },
+    cuisineCount(value) {
+      if (!this.stats || !Array.isArray(this.stats.cuisines)) return null
+      const row = this.stats.cuisines.find(entry => entry.cuisine === value)
+      return row ? row.count : 0
+    },
+    async loadRails() {
+      const rails = {}
+      await Promise.all(CUISINES.map(async cuisine => {
+        try {
+          const payload = await api.get(`/api/dish/selection/?cuisine=${cuisine}&sort=name`)
+          rails[cuisine] = payload && Array.isArray(payload.data) ? payload.data : []
+        } catch (error) {
+          rails[cuisine] = []
+        }
+      }))
+      this.rails = rails
+    },
+    async loadPopular() {
+      try {
+        //Votes live on the best post; the row is explicitly ranked by them, nothing else
+        const payload = await api.get('/api/dish/selection/')
+        const rows = payload && Array.isArray(payload.data) ? payload.data : []
+        this.popular = rows.slice().sort((a, b) => (b.points || 0) - (a.points || 0)).slice(0, 3)
+      } catch (error) {
+        this.popular = []
       }
     },
     queueSearch() {
@@ -211,14 +255,79 @@ export default {
           >{{ t('common.open') }}</router-link>
         </div>
         <p v-else class="state">{{ t('common.emptyTitle') }}</p>
-
-        <h2 class="eyebrow mt-5">{{ t('home.howTitle') }}</h2>
-        <ol class="mt-2 text-sm grid gap-1" style="color: var(--board-dim)">
-          <li>1. {{ t('home.how1') }}</li>
-          <li>2. {{ t('home.how2') }}</li>
-          <li>3. {{ t('home.how3') }}</li>
-        </ol>
       </aside>
+    </div>
+
+    <section class="mt-6" aria-labelledby="browse-title">
+      <h2 id="browse-title" class="board-title" style="font-size: 20px">{{ t('home.browseTitle') }}</h2>
+      <div class="mt-3 grid gap-4">
+        <cuisine-rail
+          v-for="cuisine in cuisines"
+          :key="cuisine"
+          :cuisine="cuisine"
+          :count="cuisineCount(cuisine)"
+          :rows="rails[cuisine] || []"
+        />
+      </div>
+    </section>
+
+    <section v-if="stats" class="ruled mt-6 p-4" :aria-label="t('home.statsTitle')">
+      <p class="eyebrow">{{ t('home.statsTitle') }}</p>
+      <div class="stats-strip mt-2">
+        <div class="stat">
+          <span class="stat-number">{{ stats.dishes }}</span>
+          <span class="eyebrow">{{ t('home.statsDishes') }}</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">{{ stats.ingredients }}</span>
+          <span class="eyebrow">{{ t('home.statsIngredients') }}</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">{{ stats.cuisines.length }}</span>
+          <span class="eyebrow">{{ t('home.statsCuisines') }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section v-if="popular.length" class="mt-6" aria-labelledby="popular-title">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="popular-title" class="board-title" style="font-size: 20px">{{ t('home.popularTitle') }}</h2>
+        <span class="eyebrow">{{ t('home.popularNote') }}</span>
+      </div>
+      <ol class="mt-3 ruled">
+        <li v-for="(row, index) in popular" :key="row.id" class="row-line">
+          <router-link
+            class="flex items-center gap-3 p-3"
+            :to="{ path: '/dish_detail', query: { dish_id: row.id } }"
+          >
+            <span class="match-number">{{ index + 1 }}</span>
+            <span class="flex-1 min-w-0">
+              <span class="block font-bold truncate">{{ localName(row) }}</span>
+              <span class="text-xs" style="color: var(--board-dim)">{{ t('home.votes', { n: row.points || 0 }) }}</span>
+            </span>
+          </router-link>
+        </li>
+      </ol>
+    </section>
+
+    <section class="mt-6" aria-labelledby="how-title">
+      <h2 id="how-title" class="eyebrow">{{ t('home.howTitle') }}</h2>
+      <ol class="mt-2 text-sm grid gap-1" style="color: var(--board-dim)">
+        <li>1. {{ t('home.how1') }}</li>
+        <li>2. {{ t('home.how2') }}</li>
+        <li>3. {{ t('home.how3') }}</li>
+      </ol>
+    </section>
+
+    <div class="mt-6 flex flex-wrap gap-2">
+      <router-link class="btn" to="/dishes">{{ t('home.closingBoard') }}</router-link>
+      <router-link v-if="auth.isLogin" class="btn" to="/profile">{{ t('home.closingSaved') }}</router-link>
     </div>
   </section>
 </template>
+
+<style scoped>
+.stats-strip { display: flex; flex-wrap: wrap; gap: 32px; }
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.stat-number { font-size: 28px; font-weight: 800; line-height: 1; }
+</style>
