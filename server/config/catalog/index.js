@@ -75,4 +75,23 @@ const imageCredit = function(kind, name, imagePath)
     }
 }
 
-module.exports = { loadCatalog, validateCatalog, imageCredit }
+//Cuisine and cook time are read once per process: every board row asks for them.
+let dishMetaCache = null
+const loadDishMeta = function()
+{
+    if (!dishMetaCache) {
+        dishMetaCache = new Map(readJson('dishes.json').map(dish => [dish.name, {
+            cuisine: dish.cuisine,
+            cook_time_minutes: dish.cook_time_minutes
+        }]))
+    }
+    return dishMetaCache
+}
+
+//Metadata for one catalog dish; null when the name is not in the catalog.
+const dishMeta = function(name)
+{
+    return loadDishMeta().get(name) || null
+}
+
+module.exports = { loadCatalog, validateCatalog, imageCredit, dishMeta }

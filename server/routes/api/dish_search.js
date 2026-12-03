@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const database = require('../../config/database/connection');
+const { dishMeta } = require('../../config/catalog/index');
 
 //Escape user input so a keyword like "a.*b" is matched as plain text
 const escapeRegex = function(_text){
@@ -25,12 +26,15 @@ const findDishsByKeyword = async function(_keyword)
 
     return dishs.map(dish => {
         const post = dishPostDetails.get(dish.best_post_id.toString());
+        const meta = dishMeta(dish.name);
         return {
             "id" : dish._id,
             "name" : dish.name,
             "name_vi" : dish.name_vi || null,
             "short_detail" : post ? post.short_detail : null,
             "short_detail_vi" : post ? (post.short_detail_vi || null) : null,
+            "cuisine" : meta ? meta.cuisine : null,
+            "cook_time_minutes" : meta ? meta.cook_time_minutes : null,
         };
     });
 }
