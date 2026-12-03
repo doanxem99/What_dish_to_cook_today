@@ -94,4 +94,23 @@ const dishMeta = function(name)
     return loadDishMeta().get(name) || null
 }
 
-module.exports = { loadCatalog, validateCatalog, imageCredit, dishMeta }
+//Catalog names matching the board filters; null when neither filter narrows the set.
+const dishNamesMatching = function(cuisine, maxTime)
+{
+    if (!cuisine && maxTime === null) {
+        return null
+    }
+    const names = []
+    for (const [name, meta] of loadDishMeta()) {
+        if (cuisine && meta.cuisine !== cuisine) {
+            continue
+        }
+        if (maxTime !== null && !(meta.cook_time_minutes <= maxTime)) {
+            continue
+        }
+        names.push(name)
+    }
+    return names
+}
+
+module.exports = { loadCatalog, validateCatalog, imageCredit, dishMeta, dishNamesMatching }

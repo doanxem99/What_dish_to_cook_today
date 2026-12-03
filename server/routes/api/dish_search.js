@@ -1,8 +1,11 @@
 const express = require('express');
 const router = express.Router();
 const database = require('../../config/database/connection');
-const { dishMeta } = require('../../config/catalog/index');
+const { dishMeta, dishNamesMatching } = require('../../config/catalog/index');
 const { parseFilters, applyFilters } = require('../../config/dish_filters');
+
+//shortcut: capped candidates instead of pagination; add a paginated query when the catalog outgrows a few hundred dishes
+const CANDIDATE_LIMIT = 200;
 
 //Escape user input so a keyword like "a.*b" is matched as plain text
 const escapeRegex = function(_text){
@@ -20,16 +23,18 @@ const findDishsByKeyword = async function(_keyword, _filters, _selectedIds = [])
     //- Only get result have bestPost
     const selected = new Set(_selectedIds.map(String));
     const nameFilter = { "$regex": escapeRegex(_keyword), "$options": "i" };
-    //No cap before filtering: matches past the response cap must still be filterable
-    const dishs = await database.collections.Dish.find(
-        { $or: [ { name: nameFilter }, { name_vi: nameFilter } ], best_post_id: { $exists: true, $ne: "" } },
-        'name name_vi best_post_id'
-    );
+    const query = { $or: [ { name: nameFilter }, { name_vi: nameFilter } ], best_post_id: { $exists: true, $ne: "" } };
+    //Cuisine and time narrow the dish query itself, so catalog matches are not left past a candidate cap
+    const names = dishNamesMatching(_filters.cuisine, _filters.max_time);
+    if (names) {
+        query.name = { $in: names };
+    }
+    const dishs = await database.collections.Dish.find(query, 'name name_vi best_post_id');
 
     const dishPosts = await database.collections.DishPost.find(
         { _id: { $in: dishs.map(dish => dish.best_post_id) } },
         'short_detail short_detail_vi profile_image ingredients'
-    );
+    ).limit(CANDIDATE_LIMIT);
     const dishPostDetails = new Map(dishPosts.map(post => [post._id.toString(), post]));
 
     const rows = dishs.map(dish => {
