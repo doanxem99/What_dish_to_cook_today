@@ -9,8 +9,12 @@ const connectionPath = require.resolve('../config/database/connection');
 const thaiNames = ['Pad thai', 'Green curry', 'Massaman curry', 'Tom yum'];
 const calls = { dishFilter: null, dishLimit: null, postCandidates: 0 };
 
+//This dish is inside the cap but its post is missing, so only the drop branch hides it
+const noPostDish = { _id: 'lost', name: 'Missing post soup', name_vi: null, best_post_id: 'missing-post' };
+
 //Hundreds of rows sit ahead of the Thai rows, so filtering before the caps matters
 const dishes = [
+    noPostDish,
     ...Array.from({ length: 240 }, (_, index) => ({
         _id: `u${index}`,
         name: `Mystery dish ${index}`,
@@ -25,7 +29,7 @@ const dishes = [
     }))
 ];
 
-const posts = dishes.map(dish => ({
+const posts = dishes.filter(dish => dish._id !== noPostDish._id).map(dish => ({
     _id: dish.best_post_id,
     dish_id: dish._id,
     short_detail: 'A dish',
@@ -103,7 +107,8 @@ test('search bounds candidates before the 24-row slice', async () => {
     const { body } = await search('/keyword/soup');
 
     assert.strictEqual(calls.dishLimit, 200);
-    assert.strictEqual(calls.postCandidates, 200);
+    //One of the 200 candidates has no post in the stub
+    assert.strictEqual(calls.postCandidates, 199);
     assert.strictEqual(body.length, 24);
 
     const filtered = await search('/keyword/soup?cuisine=thai');
@@ -117,6 +122,13 @@ test('a dish beyond the cap cannot fake an empty ingredient list', async () => {
     assert.deepStrictEqual(body.map(row => row.name), ['Mystery dish 0']);
     assert.deepStrictEqual(body.filter(row => row.total_ingredients === 0).map(row => row.name), ['Mystery dish 0']);
     assert.ok(body.every(row => row.name !== 'Mystery dish 220'));
+});
+
+test('a dish whose post is not loaded produces no row', async () => {
+    const { body } = await search('/keyword/soup?cookable=1');
+
+    assert.ok(body.every(row => row.name !== noPostDish.name));
+    assert.deepStrictEqual(body.map(row => row.name), ['Mystery dish 0']);
 });
 
 test('search applies max_time, sort and row metadata', async () => {
