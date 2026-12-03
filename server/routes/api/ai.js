@@ -175,9 +175,13 @@ router.get('/events', verifyToken, wrap(async (req, res) => {
         return fail(res, 400, 'invalid_event', 'type is not a known user event type');
     }
     const page = Number.parseInt(req.query.page, 10);
+    const pageSize = Number.parseInt(req.query.pageSize, 10);
+    const targetId = req.query.target_id;
     const result = await events.listUserEvents(req.current_user._id, {
         page: Number.isInteger(page) && page > 0 ? page : 1,
-        type: type ? String(type) : null
+        pageSize: Number.isInteger(pageSize) && pageSize > 0 ? pageSize : 25,
+        type: type ? String(type) : null,
+        targetId: targetId ? String(targetId) : null
     });
     return res.status(200).send(result);
 }));

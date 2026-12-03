@@ -19,6 +19,16 @@ and the server overwrites the user id from the token.
 | POST | `/background` (auth) | `{background_image}` | `{message, background_image}`; 400 unless the value starts with `public/gallery/` |
 | POST | `/signout` | – | `{message}` and clears the cookie |
 
+## Catalog — `/api/catalog`
+
+| Method | Path | Answer |
+|---|---|---|
+| GET | `/stats` | `{isSuccess, data:{dishes, ingredients, cuisines:[{cuisine, count}]}}` |
+
+Public counts from the canonical catalog only: no user, job, audit or admin numbers.
+`cuisines` keeps the fixed display order `vietnamese, chinese, thai, korean, japanese`.
+The payload is cached for the life of the process, so it changes only with a deploy or reset.
+
 ## Dishes — `/api/dish`
 
 ### Search — `/api/dish/search`
@@ -27,16 +37,42 @@ and the server overwrites the user id from the token.
 |---|---|---|
 | GET | `/` | `[{id, name, short_detail}]` |
 | GET | `/keyword` | same (empty keyword) |
-| GET | `/keyword/:keyword` | same, regex match on the name, max 10, only dishes with a best post |
+| GET | `/keyword/:keyword` | same, regex match on English or Vietnamese name, only dishes with a best post, max 24 after filters |
+
+Search accepts the same filter query as selection (`cuisine`, `max_time`, `min_time`, `cookable`,
+`missing`, `photo`, `sort`) plus optional `ingredient_ids`: pantry ids joined with `-`, so
+`cookable` and `missing` mean the same as on the selection board.
 
 ### Selection — `/api/dish/selection`
 
 | Method | Path | Answer |
 |---|---|---|
-| GET | `/` | `{isSuccess, data:[{id, name, short_detail, profile_image}]}` |
+| GET | `/` | `{isSuccess, data:[preview]}` |
 | GET | `/ingredients/` | same |
 | GET | `/ingredients/:ids` | same, `ids` = Mongo ids joined with `-` |
 | GET | `/homemade` | `{isSuccess, data:[preview]}` — best posts whose author is neither the seed admin nor `unknow` |
+
+Every route accepts the filter query, all combined with AND:
+
+| Query | Meaning |
+|---|---|
+| `cuisine` | one of `vietnamese`, `chinese`, `thai`, `korean`, `japanese`; any other value is 400 |
+| `max_time` | keep dishes with `cook_time_minutes <= max_time` |
+| `min_time` | keep dishes with `cook_time_minutes >= min_time` |
+| `cookable` | `1` or `true`: only dishes with no missing pantry ingredient |
+| `missing` | non-negative number: keep dishes missing at most this many ingredients |
+| `photo` | `1` or `true`: only dishes with a profile image |
+| `sort` | `match` (default, by pantry match), `quickest` (cook time, unknown last), or `name` |
+
+Bad filter input answers `400 {isSuccess:false, detail}`, not the route's usual 500.
+A dish with no catalog metadata (a user-created dish) has `cuisine` and `cook_time_minutes` null,
+so a cuisine or time filter hides it rather than dropping the rest of the board.
+
+A preview carries `id, name, name_vi, short_detail, short_detail_vi, profile_image, servings,
+nutrition, match_count, total_ingredients, matched_ids, missing_ids, cuisine, cook_time_minutes,
+points, ingredients_detail, missing`. `points` is the vote count on the best post;
+`cuisine` and `cook_time_minutes` come from the catalog metadata by dish name and are null when
+unknown.
 
 ### Suggestions — `/api/dish/suggestions`
 
@@ -141,7 +177,7 @@ maintenance gate answers 503 like any other public `/api/*` route. Errors use
 | DELETE | `/conversation` | - | `{status:"ok"}` |
 | POST | `/capability` | `{capability}` | `{status:"ok", capability}`; 400 for an unknown level |
 | POST | `/events` | `{type, target_id, dish_post_id?}` | `{status:"ok"}`; `type` is `dish_viewed`, `dish_cooked`, `dish_saved` or `ingredient_picked`; 400 when the target does not resolve. `dish_saved` toggles: the first call saves with today's row and answers `{status:"ok", saved:true}`, the second unsaves, removes every saved row for that dish and answers `{saved:false}` |
-| GET | `/events` | `?page=&type=` | `{rows, total, page}`, 25 per page, newest first, names hydrated; `type` narrows to one event type and the rows are always the caller's own, unknown types answer 400 |
+| GET | `/events` | `?page=&type=&target_id=&pageSize=` | `{rows, total, page}`, newest first, names hydrated; `pageSize` is 1–100 (default 25); `type` and `target_id` narrow within the caller's own rows, and unknown types answer 400 |
 | DELETE | `/events` | - | `{status:"ok", deleted}` |
 
 `POST /chat` accepts an optional `mode` (`cook`, `walkthrough`, `help`), `capability`

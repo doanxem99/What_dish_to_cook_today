@@ -28,8 +28,8 @@ export default {
       this.failed = false
       try {
         const [saved, cooked] = await Promise.all([
-          aiApi.listEvents(1, 'dish_saved'),
-          aiApi.listEvents(1, 'dish_cooked')
+          aiApi.listEvents(1, 'dish_saved', null, 100),
+          aiApi.listEvents(1, 'dish_cooked', null, 100)
         ])
         this.saved = normaliseCookbook(Array.isArray(saved.rows) ? saved.rows : [])
         this.cooked = normaliseCookbook(Array.isArray(cooked.rows) ? cooked.rows : [])

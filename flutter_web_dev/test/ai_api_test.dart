@@ -95,7 +95,7 @@ void main() {
     expect(await ai.setCapability('act_freely'), 'act_freely');
     await ai.clearConversation();
 
-    final events = await ai.listEvents(1);
+    final events = await ai.listEvents(1, type: 'dish_saved', targetId: _dishId, pageSize: 100);
     expect(events.total, 1);
     expect(events.rows.first.label('vi'), 'Pho bo');
     expect(await ai.clearEvents(), 1);
@@ -106,7 +106,7 @@ void main() {
       'GET /api/ai/conversation',
       'POST /api/ai/capability',
       'DELETE /api/ai/conversation',
-      'GET /api/ai/events?page=1',
+      'GET /api/ai/events?page=1&type=dish_saved&target_id=$_dishId&pageSize=100',
       'DELETE /api/ai/events',
       'POST /api/ai/events',
     ]));

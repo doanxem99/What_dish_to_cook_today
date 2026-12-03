@@ -57,8 +57,8 @@ class _CookbookScreenState extends State<CookbookScreen> {
     });
     try {
       final api = AiApi(state.api);
-      final saved = await api.listEvents(1, type: 'dish_saved');
-      final cooked = await api.listEvents(1, type: 'dish_cooked');
+      final saved = await api.listEvents(1, type: 'dish_saved', pageSize: 100);
+      final cooked = await api.listEvents(1, type: 'dish_cooked', pageSize: 100);
       if (!mounted) {
         return;
       }

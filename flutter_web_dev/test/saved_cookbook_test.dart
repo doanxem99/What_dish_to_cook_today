@@ -67,8 +67,8 @@ http.Response _guest() {
       headers: {'content-type': 'application/json; charset=utf-8'});
 }
 
-ApiClient _detailApi({List<Map<String, dynamic>>? bodies, bool signedIn = true}) {
-  var saved = false;
+ApiClient _detailApi({List<Map<String, dynamic>>? bodies, bool signedIn = true, bool alreadySaved = false}) {
+  var saved = alreadySaved;
   return ApiClient('http://test', client: MockClient((request) async {
     final path = request.url.path;
     if (path == '/api/auth/me') {
@@ -90,6 +90,22 @@ ApiClient _detailApi({List<Map<String, dynamic>>? bodies, bool signedIn = true})
       });
     }
     if (path == '/api/ai/events') {
+      if (request.method == 'GET') {
+        final targetId = request.url.queryParameters['target_id'];
+        final rows = saved && targetId == 'd1'
+            ? [
+                {
+                  'id': 'e1',
+                  'type': 'dish_saved',
+                  'target_type': 'dish',
+                  'target_id': 'd1',
+                  'target_name': 'Beef noodle soup',
+                  'created_at': '2026-11-25T08:00:00Z'
+                }
+              ]
+            : <Map<String, dynamic>>[];
+        return _ok({'rows': rows, 'total': rows.length, 'page': 1});
+      }
       final body = Map<String, dynamic>.from(json.decode(request.body) as Map);
       bodies?.add(body);
       if (body['type'] == 'dish_saved') {
@@ -196,6 +212,24 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('save-button')));
     await tester.pumpAndSettle();
+    expect(find.text('Save'), findsOneWidget);
+  });
+
+  testWidgets('a saved dish starts as Saved and a second press unsaves it', (tester) async {
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1;
+    final bodies = <Map<String, dynamic>>[];
+    final state = _state(_detailApi(bodies: bodies, alreadySaved: true));
+    await state.refreshAccount();
+    await tester.pumpWidget(_shell(state, const DishDetailScreen(postId: 'p1')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Saved'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('save-button')));
+    await tester.pumpAndSettle();
+
+    expect(bodies.any((body) => body['type'] == 'dish_saved' && body['target_id'] == 'd1'), isTrue);
     expect(find.text('Save'), findsOneWidget);
   });
 

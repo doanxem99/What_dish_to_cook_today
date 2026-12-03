@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../ai/ai_api.dart';
 import '../api/api_client.dart';
 import '../api/models.dart';
 import '../platform/external_link.dart';
@@ -123,6 +124,14 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
       });
       final resolvedDishId = post.dishId.isNotEmpty ? post.dishId : widget.dishId;
       if (state.isSignedIn && resolvedDishId.isNotEmpty) {
+        //The button starts truthful: an existing saved row means this dish is in the cookbook.
+        //A failed read keeps the unsaved label instead of hiding the whole page.
+        try {
+          final savedPage = await AiApi(state.api).listEvents(1, type: 'dish_saved', targetId: resolvedDishId);
+          if (mounted && savedPage.total > 0) {
+            setState(() => _saved = true);
+          }
+        } catch (_) {}
         state.recordEvent('dish_viewed', resolvedDishId);
       }
     } catch (_) {

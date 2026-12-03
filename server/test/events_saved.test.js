@@ -122,6 +122,39 @@ test('dish_saved rows are private to the caller token', async () => {
     assert.deepStrictEqual(anaAll.body.rows.map(row => row.type).sort(), ['dish_cooked', 'dish_saved']);
 });
 
+test('target_id narrows the caller own rows and pageSize lifts the 25-row page', async () => {
+    await call(ana, 'POST', '/api/ai/events', { type: 'dish_saved', target_id: String(dishA._id) });
+    await call(ana, 'POST', '/api/ai/events', { type: 'dish_saved', target_id: String(dishB._id) });
+    await call(bao, 'POST', '/api/ai/events', { type: 'dish_saved', target_id: String(dishA._id) });
+
+    const mine = await call(ana, 'GET', `/api/ai/events?type=dish_saved&target_id=${dishA._id}`);
+    assert.strictEqual(mine.status, 200);
+    assert.strictEqual(mine.body.total, 1);
+    assert.deepStrictEqual(mine.body.rows.map(row => row.target_id), [String(dishA._id)]);
+
+    //A target id still only searches the caller's own book
+    const notMine = await call(bao, 'GET', `/api/ai/events?type=dish_saved&target_id=${dishB._id}`);
+    assert.strictEqual(notMine.body.total, 0);
+
+    const events = require('../config/ai/events');
+    for (let index = 0; index < 30; index += 1) {
+        await events.recordUserEvent({
+            userId: anaId,
+            type: 'dish_cooked',
+            targetId: String(dishA._id),
+            now: new Date(Date.UTC(2026, 0, 1 + index))
+        });
+    }
+
+    const firstPage = await call(ana, 'GET', '/api/ai/events?type=dish_cooked');
+    assert.strictEqual(firstPage.body.total, 30);
+    assert.strictEqual(firstPage.body.rows.length, 25);
+
+    const largerPage = await call(ana, 'GET', '/api/ai/events?type=dish_cooked&pageSize=100');
+    assert.strictEqual(largerPage.body.total, 30);
+    assert.strictEqual(largerPage.body.rows.length, 30);
+});
+
 test('unsaving removes every saved day for the dish, not only today', async () => {
     const userId = new mongoose.Types.ObjectId(anaId);
     await collections.UserEvent.collection.insertMany([

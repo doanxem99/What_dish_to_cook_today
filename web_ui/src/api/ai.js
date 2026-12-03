@@ -74,8 +74,8 @@ export const aiApi = {
             return null
         }
     },
-    listEvents: (page, type) => api.get(
-        `/api/ai/events?page=${Math.max(1, Number(page) || 1)}${type ? `&type=${encodeURIComponent(type)}` : ''}`
+    listEvents: (page, type, targetId, pageSize) => api.get(
+        `/api/ai/events?page=${Math.max(1, Number(page) || 1)}${type ? `&type=${encodeURIComponent(type)}` : ''}${targetId ? `&target_id=${encodeURIComponent(targetId)}` : ''}${pageSize ? `&pageSize=${Math.max(1, Number(pageSize) || 1)}` : ''}`
     ),
     //Saves toggle on the server; the answer says whether the dish is saved now.
     toggleSaved: async (dishId) => {

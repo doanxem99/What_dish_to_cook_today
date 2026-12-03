@@ -69,9 +69,14 @@ class AiApi {
     return '${body?['capability'] ?? capability}';
   }
 
-  Future<AiEventPage> listEvents(int page, {String type = ''}) async {
-    final filter = type.isEmpty ? '' : '&type=$type';
-    final body = await _json('GET', '/api/ai/events?page=$page$filter');
+  Future<AiEventPage> listEvents(int page, {String type = '', String targetId = '', int pageSize = 25}) async {
+    final events = [
+      'page=$page',
+      if (type.isNotEmpty) 'type=$type',
+      if (targetId.isNotEmpty) 'target_id=${Uri.encodeQueryComponent(targetId)}',
+      'pageSize=$pageSize',
+    ].join('&');
+    final body = await _json('GET', '/api/ai/events?$events');
     return AiEventPage.fromJson(body);
   }
 

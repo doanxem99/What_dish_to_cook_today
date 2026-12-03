@@ -551,7 +551,7 @@
   "cuisines.title": "Cook by cuisine",
   "cuisines.subtitle": "Five kitchens, one board. Open a cuisine to see every dish in it.",
   "cookbook.title": "Your cookbook",
-  "cookbook.subtitle": "Dishes you saved, and dishes you cooked in the last 90 days.",
+  "cookbook.subtitle": "Dishes you saved in the last 90 days, and dishes you cooked.",
   "cookbook.savedTitle": "Saved",
   "cookbook.savedEmpty": "Nothing saved yet. Open a dish and press Save.",
   "cookbook.cookedTitle": "Cooked",

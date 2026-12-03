@@ -106,11 +106,13 @@ const toggleDishSaved = async ({ userId, targetId, dishPostId, now = new Date() 
     return { saved: true };
 };
 
-const listUserEvents = async (userId, { page = 1, pageSize = 25, type = null } = {}) => {
+const listUserEvents = async (userId, { page = 1, pageSize = 25, type = null, targetId = null } = {}) => {
     const currentPage = Math.max(1, Number(page) || 1);
     const size = Math.min(100, Math.max(1, Number(pageSize) || 25));
+    //Always scoped to the caller: target_id narrows their rows, never widens them.
     const filter = { user_id: userKey(userId) };
     if (type) filter.type = type;
+    if (targetId) filter.target_id = String(targetId);
     const collection = collections.UserEvent.collection;
     const [total, docs] = await Promise.all([
         collection.countDocuments(filter),
