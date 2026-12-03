@@ -145,6 +145,23 @@ void main() {
     expect(description.overflow, TextOverflow.ellipsis);
   });
 
+  testWidgets('a URL seeds the dishes screen with filters', (tester) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    final requests = <Uri>[];
+    await tester.pumpWidget(_app(requests: requests));
+    await tester.pumpAndSettle();
+
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator).first);
+    navigator.pushNamed('/dishes?cuisine=thai&max_time=30');
+    await tester.pumpAndSettle();
+
+    final last = requests.last;
+    expect(last.queryParameters['cuisine'], 'thai');
+    expect(last.queryParameters['max_time'], '30');
+    expect(find.text('2'), findsOneWidget);
+  });
+
   testWidgets('the filter sheet narrows the board and counts active filters', (tester) async {
     tester.view.physicalSize = const Size(1200, 900);
     tester.view.devicePixelRatio = 1;

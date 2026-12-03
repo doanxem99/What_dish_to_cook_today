@@ -8,9 +8,10 @@ import '../widgets/board_card.dart';
 import '../widgets/dish_filter_sheet.dart';
 
 class DishesScreen extends StatefulWidget {
-  const DishesScreen({super.key, this.query = ''});
+  const DishesScreen({super.key, this.query = '', this.filters = const DishFilters()});
 
   final String query;
+  final DishFilters filters;
 
   @override
   State<DishesScreen> createState() => _DishesScreenState();
@@ -24,8 +25,7 @@ class _DishesScreenState extends State<DishesScreen> {
   bool _loading = true;
   bool _failed = false;
   bool _started = false;
-  DishFilters _filters = const DishFilters();
-
+  late DishFilters _filters = widget.filters;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();

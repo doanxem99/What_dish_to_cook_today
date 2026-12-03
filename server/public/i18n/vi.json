@@ -75,7 +75,7 @@
   "dishes.missingAny": "Bất kỳ",
   "dishes.missingZero": "0",
   "dishes.missingOne": "1",
-  "dishes.missingTwo": "2+",
+  "dishes.missingTwo": "Tối đa 2",
   "dishes.sort": "Sắp xếp",
   "dishes.sortMatch": "Khớp nhất",
   "dishes.sortName": "Tên",

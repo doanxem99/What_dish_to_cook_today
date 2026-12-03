@@ -138,6 +138,26 @@ test('search applies max_time, sort and row metadata', async () => {
     assert.deepStrictEqual(body.map(row => row.cook_time_minutes), [30, 30]);
 });
 
+test('search applies the lower time edge before the slice', async () => {
+    const over = await search('/keyword/curry?min_time=61');
+
+    assert.deepStrictEqual(over.body.map(row => row.name), ['Massaman curry']);
+    //The lower edge reached the dish query, so the cap is not spent on short dishes
+    assert.ok(calls.dishFilter.name.$in.includes('Massaman curry'));
+    assert.ok(!calls.dishFilter.name.$in.includes('Green curry'));
+
+    const middle = await search('/keyword/curry?min_time=31&max_time=60');
+    assert.deepStrictEqual(middle.body.map(row => row.name), ['Green curry']);
+});
+
+test('search rejects a non-numeric min_time with the shared 400 shape', async () => {
+    const { status, body } = await search('/keyword/soup?min_time=soon');
+
+    assert.strictEqual(status, 400);
+    assert.strictEqual(body.isSuccess, false);
+    assert.ok(body.detail);
+});
+
 test('search rejects an unknown cuisine with the shared 400 shape', async () => {
     const { status, body } = await search('/keyword/soup?cuisine=italian');
 

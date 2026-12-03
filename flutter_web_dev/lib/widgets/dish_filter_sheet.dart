@@ -26,6 +26,26 @@ class DishFilters {
 
   static const cuisines = ['vietnamese', 'chinese', 'thai', 'korean', 'japanese'];
 
+  static int? _minutes(String? value) {
+    final parsed = int.tryParse(value ?? '');
+    return parsed != null && parsed >= 0 ? parsed : null;
+  }
+
+  ///Reads the shareable URL query into the same six fields the sheet edits.
+  factory DishFilters.fromQuery(Map<String, String> query) {
+    final cuisine = query['cuisine'];
+    final sort = query['sort'];
+    return DishFilters(
+      cuisine: cuisines.contains(cuisine) ? cuisine : null,
+      maxTime: _minutes(query['max_time']),
+      minTime: _minutes(query['min_time']),
+      cookable: query['cookable'] == '1' || query['cookable'] == 'true',
+      missing: _minutes(query['missing']),
+      photo: query['photo'] == '1' || query['photo'] == 'true',
+      sort: const ['name', 'quickest', 'match'].contains(sort) ? sort! : 'match',
+    );
+  }
+
   String get timeBucket {
     if (minTime == 61) {
       return 'over60';

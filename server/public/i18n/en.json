@@ -75,7 +75,7 @@
   "dishes.missingAny": "Any",
   "dishes.missingZero": "0",
   "dishes.missingOne": "1",
-  "dishes.missingTwo": "2+",
+  "dishes.missingTwo": "2 or fewer",
   "dishes.sort": "Sort",
   "dishes.sortMatch": "Best match",
   "dishes.sortName": "Name",

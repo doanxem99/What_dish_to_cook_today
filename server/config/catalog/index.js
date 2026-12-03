@@ -95,9 +95,9 @@ const dishMeta = function(name)
 }
 
 //Catalog names matching the board filters; null when neither filter narrows the set.
-const dishNamesMatching = function(cuisine, maxTime)
+const dishNamesMatching = function(cuisine, maxTime, minTime = null)
 {
-    if (!cuisine && maxTime === null) {
+    if (!cuisine && maxTime === null && minTime === null) {
         return null
     }
     const names = []
@@ -106,6 +106,9 @@ const dishNamesMatching = function(cuisine, maxTime)
             continue
         }
         if (maxTime !== null && !(meta.cook_time_minutes <= maxTime)) {
+            continue
+        }
+        if (minTime !== null && !(meta.cook_time_minutes >= minTime)) {
             continue
         }
         names.push(name)

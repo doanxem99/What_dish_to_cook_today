@@ -81,6 +81,13 @@ test('cuisine and max_time narrow the board and stay combined', async () => {
     assert.deepStrictEqual(timeOnly.body.data.map(row => row.name), ['Mapo tofu', 'Pad thai']);
 });
 
+test('min_time keeps only rows at or above the lower edge', async () => {
+    const { status, body } = await board('?min_time=61&sort=name');
+
+    assert.strictEqual(status, 200);
+    assert.deepStrictEqual(body.data.map(row => row.name), ['Beef noodle soup']);
+});
+
 test('cookable returns only rows with no missing ingredient', async () => {
     const { status, body } = await board('/ingredients/i1-i2-i3?cookable=1');
 
@@ -135,4 +142,9 @@ test('unknown cuisine or a non-numeric time answers 400', async () => {
     assert.strictEqual(badTime.status, 400);
     assert.strictEqual(badTime.body.isSuccess, false);
     assert.ok(badTime.body.detail);
+
+    const badMinTime = await board('?min_time=soon');
+    assert.strictEqual(badMinTime.status, 400);
+    assert.strictEqual(badMinTime.body.isSuccess, false);
+    assert.ok(badMinTime.body.detail);
 });

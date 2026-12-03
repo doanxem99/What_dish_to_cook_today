@@ -13,7 +13,7 @@ const truthy = function(value) {
 }
 
 const parseFilters = function(query) {
-    const filters = { cuisine: null, max_time: null, cookable: false, missing: null, photo: false, sort: 'match' };
+    const filters = { cuisine: null, max_time: null, min_time: null, cookable: false, missing: null, photo: false, sort: 'match' };
 
     if (query.cuisine) {
         filters.cuisine = String(query.cuisine);
@@ -25,6 +25,12 @@ const parseFilters = function(query) {
         filters.max_time = Number(query.max_time);
         if (!Number.isFinite(filters.max_time)) {
             throw filterError(`max_time must be a number, got "${query.max_time}"`);
+        }
+    }
+    if (query.min_time !== undefined && query.min_time !== '') {
+        filters.min_time = Number(query.min_time);
+        if (!Number.isFinite(filters.min_time)) {
+            throw filterError(`min_time must be a number, got "${query.min_time}"`);
         }
     }
     if (query.missing !== undefined && query.missing !== '') {
@@ -48,6 +54,9 @@ const applyFilters = function(rows, filters) {
             return false;
         }
         if (filters.max_time !== null && (!meta || !(meta.cook_time_minutes <= filters.max_time))) {
+            return false;
+        }
+        if (filters.min_time !== null && (!meta || !(meta.cook_time_minutes >= filters.min_time))) {
             return false;
         }
         if (filters.cookable && row.missing_ids.length !== 0) {

@@ -20,6 +20,7 @@ import 'state/app_state.dart';
 import 'storages/app_storage.dart';
 import 'theme/app_theme.dart';
 import 'theme/tokens.dart';
+import 'widgets/dish_filter_sheet.dart';
 
 ///Loads the shared catalogues once, then renders the board.
 class BoardApp extends StatefulWidget {
@@ -150,7 +151,7 @@ class _BoardAppState extends State<BoardApp> {
     final Widget page;
     switch (uri.path) {
       case '/dishes':
-        page = DishesScreen(query: query);
+        page = DishesScreen(query: query, filters: DishFilters.fromQuery(uri.queryParameters));
         break;
       case '/dish':
         page = DishDetailScreen(dishId: id, postId: postId);

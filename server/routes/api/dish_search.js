@@ -25,7 +25,7 @@ const findDishsByKeyword = async function(_keyword, _filters, _selectedIds = [])
     const nameFilter = { "$regex": escapeRegex(_keyword), "$options": "i" };
     const query = { $or: [ { name: nameFilter }, { name_vi: nameFilter } ], best_post_id: { $exists: true, $ne: "" } };
     //Cuisine and time narrow the dish query itself, so catalog matches are not left past a candidate cap
-    const names = dishNamesMatching(_filters.cuisine, _filters.max_time);
+    const names = dishNamesMatching(_filters.cuisine, _filters.max_time, _filters.min_time);
     if (names) {
         query.name = { $in: names };
     }
