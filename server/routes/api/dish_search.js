@@ -29,33 +29,40 @@ const findDishsByKeyword = async function(_keyword, _filters, _selectedIds = [])
     if (names) {
         query.name = { $in: names };
     }
-    const dishs = await database.collections.Dish.find(query, 'name name_vi best_post_id');
+    const dishs = await database.collections.Dish.find(query, 'name name_vi best_post_id').limit(CANDIDATE_LIMIT);
 
+    //Fetch only the best posts of the capped dishes; a missing post drops the row instead of faking one
     const dishPosts = await database.collections.DishPost.find(
-        { _id: { $in: dishs.map(dish => dish.best_post_id) } },
-        'short_detail short_detail_vi profile_image ingredients'
-    ).limit(CANDIDATE_LIMIT);
+        {
+            _id: { $in: dishs.map(dish => dish.best_post_id) },
+            dish_id: { $in: dishs.map(dish => dish._id) }
+        },
+        'dish_id short_detail short_detail_vi profile_image ingredients'
+    );
     const dishPostDetails = new Map(dishPosts.map(post => [post._id.toString(), post]));
 
-    const rows = dishs.map(dish => {
+    const rows = dishs.flatMap(dish => {
         const post = dishPostDetails.get(dish.best_post_id.toString());
-        const ingredientIds = ((post && post.ingredients) || []).map(String);
+        if (!post) {
+            return [];
+        }
+        const ingredientIds = (post.ingredients || []).map(String);
         const matchedIds = ingredientIds.filter(id => selected.has(id));
         const meta = dishMeta(dish.name);
-        return {
+        return [{
             "id" : dish._id,
             "name" : dish.name,
             "name_vi" : dish.name_vi || null,
-            "short_detail" : post ? post.short_detail : null,
-            "short_detail_vi" : post ? (post.short_detail_vi || null) : null,
-            "profile_image" : post ? (post.profile_image || null) : null,
+            "short_detail" : post.short_detail,
+            "short_detail_vi" : post.short_detail_vi || null,
+            "profile_image" : post.profile_image || null,
             "match_count" : matchedIds.length,
             "total_ingredients" : ingredientIds.length,
             "matched_ids" : matchedIds,
             "missing_ids" : ingredientIds.filter(id => !selected.has(id)),
             "cuisine" : meta ? meta.cuisine : null,
             "cook_time_minutes" : meta ? meta.cook_time_minutes : null,
-        };
+        }];
     });
 
     return applyFilters(rows, _filters).slice(0, 24);
