@@ -105,6 +105,9 @@ ApiClient _api({List<String>? calls, bool signedIn = false, bool withComment = f
       });
     }
     if (path == '/api/ai/events') {
+      if (request.method == 'GET') {
+        return _ok({'rows': [], 'total': 0, 'page': 1});
+      }
       bodies?.add(Map<String, dynamic>.from(json.decode(request.body) as Map));
       return _ok({'ok': true});
     }

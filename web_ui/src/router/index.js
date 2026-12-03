@@ -36,6 +36,19 @@ const router = createRouter({
       component: () => import('../views/dishes_view.vue')
     },
     {
+      path: '/cuisines',
+      name: 'cuisines',
+      component: () => import('../views/cuisines_view.vue')
+    },
+    {
+      path: '/cookbook',
+      name: 'cookbook',
+      component: () => import('../views/cookbook_view.vue'),
+      meta: {
+        requiresAuth: true
+      }
+    },
+    {
       path: '/dish_selection',
       redirect: '/'
     },
@@ -132,6 +145,8 @@ const router = createRouter({
 const titleKeys = {
   home: 'nav.home',
   dishes: 'nav.dishes',
+  cuisines: 'nav.cuisines',
+  cookbook: 'nav.cookbook',
   dish_detail: 'nav.dishes',
   dish_edit: 'common.edit',
   ingredients: 'nav.ingredients',

@@ -154,6 +154,13 @@ marked `none` in the fdcId column.
 - Massaman curry uses potato, som tam uses green papaya and doenjang jjigae uses doenjang. The
   earlier substitute versions are gone.
 
+## Dish cuisine and cook time
+
+The `cuisine` and `cook_time_minutes` values in `catalog/dishes.json` are our own estimates, not
+measured facts. Cuisine records which cooking tradition the dish belongs to, and the cook time
+is a home-cook estimate rounded to five minutes, based on the dish's own steps. Treat the time as
+a rough guide for filtering, not as a promise about how long a particular cook will need.
+
 ## Foreign dish sources (phase 3)
 
 Each dish was checked against Vietnamese and English Wikipedia plus a cooking reference. Where

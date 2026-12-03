@@ -1,11 +1,13 @@
 const express = require('express');
 const router = express.Router();
 const database = require('../../config/database/connection');
+const { dishMeta } = require('../../config/catalog/index');
+const { parseFilters, applyFilters } = require('../../config/dish_filters');
 
 //The seed tools author their posts as this user; anything else is a user contribution
 const SEED_ADMIN_USERNAME = 'moonshine@gmail.com';
 
-const toPreviews = async function(_dishPosts, _selectedIds = []) {
+const toPreviews = async function(_dishPosts, _selectedIds = [], _filters = parseFilters({})) {
     const selected = new Set(_selectedIds.map(String));
     const dishes = await database.collections.Dish.find(
         { _id: { $in: _dishPosts.map(post => post.dish_id) } },
@@ -19,6 +21,7 @@ const toPreviews = async function(_dishPosts, _selectedIds = []) {
             const dish = dishById.get(post.dish_id.toString());
             const ingredientIds = (post.ingredients || []).map(String);
             const matchedIds = ingredientIds.filter(id => selected.has(id));
+            const meta = dishMeta(dish.name);
             return {
                 "id": dish._id,
                 "name": dish.name,
@@ -33,6 +36,10 @@ const toPreviews = async function(_dishPosts, _selectedIds = []) {
                 "total_ingredients": ingredientIds.length,
                 "matched_ids": matchedIds,
                 "missing_ids": ingredientIds.filter(id => !selected.has(id)),
+                "cuisine": meta ? meta.cuisine : null,
+                "cook_time_minutes": meta ? meta.cook_time_minutes : null,
+                //Votes on the best post: the home page ranks popular rows on this
+                "points": Number(post.points) || 0,
             };
         });
 
@@ -57,29 +64,29 @@ const toPreviews = async function(_dishPosts, _selectedIds = []) {
         }
     }
 
-    return previews;
+    return applyFilters(previews, _filters);
 }
 
-const findDishSelectionByIds = async function(_ingredientIds){
+const findDishSelectionByIds = async function(_ingredientIds, _filters){
     //- Read all dish post is best post and contain _ingredientId
-    //Limit 10 item
+    //No cap: filters run after the query and must see every best post
     const filter = { is_best_post: true };
     if (_ingredientIds.length > 0) {
         filter.ingredients = { $in: _ingredientIds };
     }
     const dishPosts = await database.collections.DishPost.find(
         filter,
-        "dish_id ingredients short_detail short_detail_vi profile_image servings nutrition"
-    ).limit(24);
+        "dish_id ingredients short_detail short_detail_vi profile_image servings nutrition points"
+    );
 
-    return toPreviews(dishPosts, _ingredientIds);
+    return toPreviews(dishPosts, _ingredientIds, _filters);
 }
 
-const findDishSelection = async function(){
-    return findDishSelectionByIds([]);
+const findDishSelection = async function(_filters){
+    return findDishSelectionByIds([], _filters);
 }
 
-const findHomemadeDishSelection = async function(){
+const findHomemadeDishSelection = async function(_filters){
     const seedAdmin = await database.collections.User.findOne({ username: SEED_ADMIN_USERNAME }, '_id');
     if (!seedAdmin) {
         //Without the seed admin the filter would show seed content as homemade
@@ -90,43 +97,51 @@ const findHomemadeDishSelection = async function(){
     const dishPosts = await database.collections.DishPost.find(
         { is_best_post: true, user_id: { $exists: true, $nin: ['unknow', seedAdminId] } },
         "dish_id user_id short_detail short_detail_vi profile_image servings nutrition"
-    ).limit(24);
+    );
 
     //Belt and braces: a legacy ObjectId-typed user id slips past the string filter
     return toPreviews(dishPosts.filter(post =>
         post.user_id != null &&
         String(post.user_id) !== 'unknow' &&
         String(post.user_id) !== seedAdminId
-    ));
+    ), [], _filters);
+}
+
+const sendError = function(res, err) {
+    if (err.statusCode === 400) {
+        res.status(400).send({ 'isSuccess': false, 'detail': err.detail });
+        return;
+    }
+    res.status(500).send({ 'isSuccess': false, 'status': err.toString() });
 }
 
 router.get('/', async function(req, res){
     try {
-        res.send({ 'isSuccess': true, 'data': await findDishSelection() });
+        res.send({ 'isSuccess': true, 'data': await findDishSelection(parseFilters(req.query)) });
     } catch (err) {
-        res.status(500).send({ 'isSuccess': false, 'status': err.toString() });
+        sendError(res, err);
     }
 });
 router.get('/ingredients/', async function(req, res){
     try {
-        res.send({ 'isSuccess': true, 'data': await findDishSelection() });
+        res.send({ 'isSuccess': true, 'data': await findDishSelection(parseFilters(req.query)) });
     } catch (err) {
-        res.status(500).send({ 'isSuccess': false, 'status': err.toString() });
+        sendError(res, err);
     }
 });
 router.get('/homemade', async function(req, res){
     try {
-        res.send({ 'isSuccess': true, 'data': await findHomemadeDishSelection() });
+        res.send({ 'isSuccess': true, 'data': await findHomemadeDishSelection(parseFilters(req.query)) });
     } catch (err) {
-        res.status(500).send({ 'isSuccess': false, 'status': err.toString() });
+        sendError(res, err);
     }
 });
 router.get('/ingredients/:ingredientIds', async function(req, res){
     try {
         const ingredientIds = req.params.ingredientIds.split('-').filter(id => id.length > 0);
-        res.send({ 'isSuccess': true, 'data': await findDishSelectionByIds(ingredientIds) });
+        res.send({ 'isSuccess': true, 'data': await findDishSelectionByIds(ingredientIds, parseFilters(req.query)) });
     } catch (err) {
-        res.status(500).send({ 'isSuccess': false, 'status': err.toString() });
+        sendError(res, err);
     }
 });
 

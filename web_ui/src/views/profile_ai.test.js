@@ -5,11 +5,14 @@ describe('profile AI and history helpers', () => {
   it('maps user_event types to i18n keys and target links', () => {
     expect(eventTypeKey('dish_viewed')).toBe('profile.event.dish_viewed')
     expect(eventTypeKey('dish_cooked')).toBe('profile.event.dish_cooked')
+    expect(eventTypeKey('dish_saved')).toBe('profile.event.dish_saved')
     expect(eventTypeKey('ingredient_picked')).toBe('profile.event.ingredient_picked')
     expect(eventTypeKey('chat_message')).toBe('profile.event.chat_message')
     expect(eventTypeKey('something_else')).toBe('profile.event.other')
 
     expect(eventTargetHref({ type: 'dish_cooked', target_id: '64b000000000000000000001' }))
+      .toBe('/dish_detail?dish_id=64b000000000000000000001')
+    expect(eventTargetHref({ type: 'dish_saved', target_id: '64b000000000000000000001' }))
       .toBe('/dish_detail?dish_id=64b000000000000000000001')
     expect(eventTargetHref({ type: 'ingredient_picked', target_id: '64b000000000000000000002' }))
       .toBe('/ingredient_detail?ingredient_id=64b000000000000000000002')

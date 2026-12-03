@@ -3,16 +3,17 @@
 //still stores the parent dish.
 const { mongoose, collections } = require('../database/connection');
 
-const EVENT_TYPES = ['dish_viewed', 'dish_cooked', 'ingredient_picked', 'chat_message'];
+const EVENT_TYPES = ['dish_viewed', 'dish_cooked', 'dish_saved', 'ingredient_picked', 'chat_message'];
 const EVENT_TTL_DAYS = 90;
 const TARGET_TYPES = {
     dish_viewed: 'dish',
     dish_cooked: 'dish',
+    dish_saved: 'dish',
     ingredient_picked: 'ingredient',
     chat_message: 'chat'
 };
-const SIGNAL_WEIGHTS = { dish_cooked: 3, ingredient_picked: 2, dish_viewed: 1 };
-const SIGNAL_REASONS = { dish_cooked: 'cooked', ingredient_picked: 'picked', dish_viewed: 'viewed' };
+const SIGNAL_WEIGHTS = { dish_cooked: 3, dish_saved: 2, ingredient_picked: 2, dish_viewed: 1 };
+const SIGNAL_REASONS = { dish_cooked: 'cooked', dish_saved: 'saved', ingredient_picked: 'picked', dish_viewed: 'viewed' };
 
 const HEX_ID = /^[0-9a-f]{24}$/i;
 
@@ -48,7 +49,7 @@ const recordUserEvent = async ({ userId, type, targetId, dishPostId, now = new D
     }
     const targetType = TARGET_TYPES[type];
     let resolvedId = targetId == null ? '' : String(targetId);
-    if (type === 'dish_viewed' || type === 'dish_cooked') {
+    if (type === 'dish_viewed' || type === 'dish_cooked' || type === 'dish_saved') {
         const dishId = await resolveDishId(targetId, dishPostId);
         if (!dishId) return null;
         resolvedId = dishId;
@@ -83,10 +84,35 @@ const recordUserEvent = async ({ userId, type, targetId, dishPostId, now = new D
     }
 };
 
-const listUserEvents = async (userId, { page = 1, pageSize = 25 } = {}) => {
+//Saves toggle: the first call for a dish on a UTC day creates the row, the second removes it.
+//The unsave clears every day for that dish, so a save made on an older day still leaves the book.
+//shortcut: delete then insert, so two racing calls on the same day can both answer "saved"; add a transaction if the store stops being per-day rows
+const toggleDishSaved = async ({ userId, targetId, dishPostId, now = new Date() }) => {
+    if (!userId) {
+        throw new Error('A user event needs a user id');
+    }
+    const dishId = await resolveDishId(targetId, dishPostId);
+    if (!dishId) return null;
+    const removed = await collections.UserEvent.collection.deleteMany({
+        user_id: userKey(userId),
+        type: 'dish_saved',
+        target_id: dishId
+    });
+    if (removed && removed.deletedCount > 0) {
+        return { saved: false };
+    }
+    //The daily key below still applies: a new save starts with today's row.
+    await recordUserEvent({ userId, type: 'dish_saved', targetId: dishId, now });
+    return { saved: true };
+};
+
+const listUserEvents = async (userId, { page = 1, pageSize = 25, type = null, targetId = null } = {}) => {
     const currentPage = Math.max(1, Number(page) || 1);
     const size = Math.min(100, Math.max(1, Number(pageSize) || 25));
+    //Always scoped to the caller: target_id narrows their rows, never widens them.
     const filter = { user_id: userKey(userId) };
+    if (type) filter.type = type;
+    if (targetId) filter.target_id = String(targetId);
     const collection = collections.UserEvent.collection;
     const [total, docs] = await Promise.all([
         collection.countDocuments(filter),
@@ -199,6 +225,7 @@ const loadUserSignals = async (userId) => {
 module.exports = {
     EVENT_TYPES,
     recordUserEvent,
+    toggleDishSaved,
     listUserEvents,
     clearUserEvents,
     loadUserSignals

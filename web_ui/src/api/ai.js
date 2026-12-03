@@ -74,7 +74,14 @@ export const aiApi = {
             return null
         }
     },
-    listEvents: page => api.get(`/api/ai/events?page=${Math.max(1, Number(page) || 1)}`),
+    listEvents: (page, type, targetId, pageSize) => api.get(
+        `/api/ai/events?page=${Math.max(1, Number(page) || 1)}${type ? `&type=${encodeURIComponent(type)}` : ''}${targetId ? `&target_id=${encodeURIComponent(targetId)}` : ''}${pageSize ? `&pageSize=${Math.max(1, Number(pageSize) || 1)}` : ''}`
+    ),
+    //Saves toggle on the server; the answer says whether the dish is saved now.
+    toggleSaved: async (dishId) => {
+        const body = await api.post('/api/ai/events', { type: 'dish_saved', target_id: String(dishId) })
+        return !!(body && body.saved === true)
+    },
     clearEvents: () => api.del('/api/ai/events'),
     streamChat
 }

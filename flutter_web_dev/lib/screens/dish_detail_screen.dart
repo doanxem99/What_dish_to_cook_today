@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../ai/ai_api.dart';
 import '../api/api_client.dart';
 import '../api/models.dart';
 import '../platform/external_link.dart';
@@ -30,6 +31,9 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
   bool _voteBusy = false;
   bool _voteError = false;
   bool _cooked = false;
+  bool _saved = false;
+  bool _saveBusy = false;
+  bool _saveError = false;
   bool _commentBusy = false;
   bool _deleteBusy = false;
   bool _commentError = false;
@@ -120,6 +124,14 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
       });
       final resolvedDishId = post.dishId.isNotEmpty ? post.dishId : widget.dishId;
       if (state.isSignedIn && resolvedDishId.isNotEmpty) {
+        //The button starts truthful: an existing saved row means this dish is in the cookbook.
+        //A failed read keeps the unsaved label instead of hiding the whole page.
+        try {
+          final savedPage = await AiApi(state.api).listEvents(1, type: 'dish_saved', targetId: resolvedDishId);
+          if (mounted && savedPage.total > 0) {
+            setState(() => _saved = true);
+          }
+        } catch (_) {}
         state.recordEvent('dish_viewed', resolvedDishId);
       }
     } catch (_) {
@@ -282,6 +294,35 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
     setState(() => _cooked = true);
   }
 
+  Future<void> _save() async {
+    final state = AppScope.of(context);
+    final post = _post;
+    final dishId = post == null || post.dishId.isEmpty ? widget.dishId : post.dishId;
+    if (!state.isSignedIn) {
+      Navigator.pushNamed(context, '/signin', arguments: {'next': _dishNext()});
+      return;
+    }
+    if (dishId.isEmpty || _saveBusy) {
+      return;
+    }
+    setState(() {
+      _saveBusy = true;
+      _saveError = false;
+    });
+    final saved = await state.toggleSaved(dishId);
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _saveBusy = false;
+      if (saved == null) {
+        _saveError = true;
+      } else {
+        _saved = saved;
+      }
+    });
+  }
+
   Future<void> _vote() async {
     final state = AppScope.of(context);
     final post = _post;
@@ -411,6 +452,15 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
                   if (state.isSignedIn) ...[
                     const SizedBox(width: 8),
                     BoardButton(
+                      key: const ValueKey('save-button'),
+                      label: _saved ? state.t('dish.saved') : state.t('dish.save'),
+                      active: _saved,
+                      onPressed: _saveBusy ? null : _save,
+                    ),
+                  ],
+                  if (state.isSignedIn) ...[
+                    const SizedBox(width: 8),
+                    BoardButton(
                       key: const ValueKey('cooked-button'),
                       label: _cooked ? state.t('dish.cookedToday') : state.t('dish.cookAction'),
                       active: _cooked,
@@ -420,6 +470,11 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
                 ],
               ),
               if (_voteError)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(state.t('common.errorBody'), style: TextStyle(fontSize: 12, color: tokens.danger)),
+                ),
+              if (_saveError)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(state.t('common.errorBody'), style: TextStyle(fontSize: 12, color: tokens.danger)),

@@ -18,6 +18,7 @@ const TOOL_KEYS = {
 const EVENT_KEYS = {
     dish_viewed: 'profile.event.dish_viewed',
     dish_cooked: 'profile.event.dish_cooked',
+    dish_saved: 'profile.event.dish_saved',
     ingredient_picked: 'profile.event.ingredient_picked',
     chat_message: 'profile.event.chat_message'
 }
@@ -104,7 +105,7 @@ export function eventTargetHref(event) {
     if (event.type === 'ingredient_picked') {
         return '/ingredient_detail?ingredient_id=' + id
     }
-    if (event.type === 'dish_viewed' || event.type === 'dish_cooked') {
+    if (event.type === 'dish_viewed' || event.type === 'dish_cooked' || event.type === 'dish_saved') {
         return '/dish_detail?dish_id=' + id
     }
     return ''

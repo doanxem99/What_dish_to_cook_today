@@ -24,7 +24,7 @@ require.cache[connectionPath] = {
                     };
                 }
             },
-            DishPost: { find: async () => [{ _id: 'p1', short_detail: 'Rich stew', short_detail_vi: 'Hầm đậm' }] },
+            DishPost: { find: async () => [{ _id: 'p1', dish_id: 'a', short_detail: 'Rich stew', short_detail_vi: 'Hầm đậm' }] },
             Ingredient: {
                 find(filter, fields) {
                     call.ingredient = { filter, fields };

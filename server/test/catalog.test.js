@@ -33,6 +33,16 @@ test('catalog keeps Vietnamese text and file order', () => {
     assert.strictEqual(catalog.dishes[catalog.dishes.length - 1].name, 'Tamagoyaki')
 })
 
+test('every catalog dish names a cuisine and a cook time', () => {
+    const catalog = loadCatalog()
+    const allowed = ['vietnamese', 'chinese', 'thai', 'korean', 'japanese']
+    for (const dish of catalog.dishes) {
+        assert.ok(allowed.includes(dish.cuisine), `${dish.name} has cuisine "${dish.cuisine}"`)
+        assert.ok(Number.isInteger(dish.cook_time_minutes) && dish.cook_time_minutes > 0, `${dish.name} has no cook time`)
+    }
+    assert.strictEqual(catalog.dishes.filter(d => d.cuisine === 'vietnamese').length >= 50, true)
+})
+
 test('catalog names are unique', () => {
     const catalog = loadCatalog()
     assert.strictEqual(new Set(catalog.ingredients.map(row => row.name)).size, catalog.ingredients.length)

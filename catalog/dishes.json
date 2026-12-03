@@ -35,7 +35,9 @@
       "Fish sauce",
       "Salt"
     ],
-    "image": "public/pictures/dishes/pho-bo.jpg"
+    "image": "public/pictures/dishes/pho-bo.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 180
   },
   {
     "name": "Grilled pork with noodles",
@@ -73,7 +75,9 @@
       "Carrot",
       "Cilantro"
     ],
-    "image": "public/pictures/dishes/bun-cha.jpg"
+    "image": "public/pictures/dishes/bun-cha.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 40
   },
   {
     "name": "Grilled pork vermicelli bowl",
@@ -111,7 +115,9 @@
       "Fish sauce",
       "Cilantro"
     ],
-    "image": "public/pictures/dishes/bun-thit-nuong.jpg"
+    "image": "public/pictures/dishes/bun-thit-nuong.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 40
   },
   {
     "name": "Broken rice with pork",
@@ -148,7 +154,9 @@
       "Daikon",
       "Fish sauce"
     ],
-    "image": "public/pictures/dishes/com-tam.jpg"
+    "image": "public/pictures/dishes/com-tam.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 45
   },
   {
     "name": "Fresh spring rolls",
@@ -185,7 +193,9 @@
       "Cilantro",
       "Fish sauce"
     ],
-    "image": "public/pictures/dishes/goi-cuon.jpg"
+    "image": "public/pictures/dishes/goi-cuon.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 30
   },
   {
     "name": "Vietnamese sandwich",
@@ -223,7 +233,9 @@
       "Cilantro",
       "Soy sauce"
     ],
-    "image": "public/pictures/dishes/banh-mi.jpg"
+    "image": "public/pictures/dishes/banh-mi.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 30
   },
   {
     "name": "Sour fish soup",
@@ -261,7 +273,9 @@
       "Bean sprouts",
       "Fish sauce"
     ],
-    "image": "public/pictures/dishes/canh-chua.jpg"
+    "image": "public/pictures/dishes/canh-chua.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 45
   },
   {
     "name": "Caramelised fish",
@@ -298,7 +312,9 @@
       "Garlic",
       "Cooking oil"
     ],
-    "image": "public/pictures/dishes/ca-kho.jpg"
+    "image": "public/pictures/dishes/ca-kho.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 60
   },
   {
     "name": "Water spinach with garlic",
@@ -333,7 +349,9 @@
       "Cooking oil",
       "Fish sauce"
     ],
-    "image": "public/pictures/dishes/rau-muong.jpg"
+    "image": "public/pictures/dishes/rau-muong.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 20
   },
   {
     "name": "Egg fried rice",
@@ -369,7 +387,9 @@
       "Soy sauce",
       "Cooking oil"
     ],
-    "image": "public/pictures/dishes/com-chien.jpg"
+    "image": "public/pictures/dishes/com-chien.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 25
   },
   {
     "name": "Lemongrass chicken",
@@ -406,7 +426,9 @@
       "Sugar",
       "Black pepper"
     ],
-    "image": "public/pictures/dishes/ga-nuong-sa.jpg"
+    "image": "public/pictures/dishes/ga-nuong-sa.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 40
   },
   {
     "name": "Mung bean sweet soup",
@@ -440,7 +462,9 @@
       "Sugar",
       "Coconut milk"
     ],
-    "image": "public/pictures/dishes/che-dau-xanh.jpg"
+    "image": "public/pictures/dishes/che-dau-xanh.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 60
   },
   {
     "name": "Sizzling rice pancake",
@@ -478,7 +502,9 @@
       "Bean sprouts",
       "Scallion"
     ],
-    "image": "public/pictures/dishes/banh-xeo.jpg"
+    "image": "public/pictures/dishes/banh-xeo.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 35
   },
   {
     "name": "Hue beef noodle soup",
@@ -525,7 +551,9 @@
       "Chili",
       "Scallion"
     ],
-    "image": "public/pictures/dishes/bun-bo-hue.jpg"
+    "image": "public/pictures/dishes/bun-bo-hue.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 180
   },
   {
     "name": "Hoi An braised pork noodles",
@@ -571,7 +599,9 @@
       "Cooking oil",
       "Salt"
     ],
-    "image": "public/pictures/dishes/cao-lau.jpg"
+    "image": "public/pictures/dishes/cao-lau.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 90
   },
   {
     "name": "Quang noodles",
@@ -612,7 +642,9 @@
       "Scallion",
       "Cooking oil"
     ],
-    "image": "public/pictures/dishes/mi-quang.jpg"
+    "image": "public/pictures/dishes/mi-quang.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 45
   },
   {
     "name": "Crab noodle soup",
@@ -658,7 +690,9 @@
       "Tofu",
       "Lime"
     ],
-    "image": "public/pictures/dishes/bun-rieu-cua.jpg"
+    "image": "public/pictures/dishes/bun-rieu-cua.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 90
   },
   {
     "name": "Phnom Penh noodles",
@@ -704,7 +738,9 @@
       "Cilantro",
       "Cooking oil"
     ],
-    "image": "public/pictures/dishes/hu-tieu-nam-vang.jpg"
+    "image": "public/pictures/dishes/hu-tieu-nam-vang.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 60
   },
   {
     "name": "Turmeric fish with noodles",
@@ -745,7 +781,9 @@
       "Sugar",
       "Lime"
     ],
-    "image": "public/pictures/dishes/cha-ca-la-vong.jpg"
+    "image": "public/pictures/dishes/cha-ca-la-vong.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 45
   },
   {
     "name": "Steamed rice rolls",
@@ -785,7 +823,9 @@
       "Salt",
       "Black pepper"
     ],
-    "image": "public/pictures/dishes/banh-cuon.jpg"
+    "image": "public/pictures/dishes/banh-cuon.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 60
   },
   {
     "name": "Mung bean sticky rice",
@@ -821,7 +861,9 @@
       "Cooking oil",
       "Salt"
     ],
-    "image": "public/pictures/dishes/xoi-xeo.jpg"
+    "image": "public/pictures/dishes/xoi-xeo.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 60
   },
   {
     "name": "Clam rice",
@@ -866,7 +908,9 @@
       "Cilantro",
       "Lime"
     ],
-    "image": "public/pictures/dishes/com-hen.jpg"
+    "image": "public/pictures/dishes/com-hen.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 45
   },
   {
     "name": "Hoi An chicken rice",
@@ -912,7 +956,9 @@
       "Cooking oil",
       "Onion"
     ],
-    "image": "public/pictures/dishes/com-ga-hoi-an.jpg"
+    "image": "public/pictures/dishes/com-ga-hoi-an.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 60
   },
   {
     "name": "Ginger braised chicken",
@@ -951,7 +997,9 @@
       "Cooking oil",
       "Shallot"
     ],
-    "image": "public/pictures/dishes/ga-kho-gung.jpg"
+    "image": "public/pictures/dishes/ga-kho-gung.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 60
   },
   {
     "name": "Braised pork with eggs",
@@ -995,7 +1043,9 @@
       "Black pepper",
       "Salt"
     ],
-    "image": "public/pictures/dishes/thit-kho-trung.jpg"
+    "image": "public/pictures/dishes/thit-kho-trung.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 90
   },
   {
     "name": "Stuffed bitter melon soup",
@@ -1038,7 +1088,9 @@
       "Salt",
       "Scallion"
     ],
-    "image": "public/pictures/dishes/canh-kho-qua-nhoi-thit.jpg"
+    "image": "public/pictures/dishes/canh-kho-qua-nhoi-thit.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 60
   },
   {
     "name": "Bottle gourd shrimp soup",
@@ -1075,7 +1127,9 @@
       "Scallion",
       "Black pepper"
     ],
-    "image": ""
+    "image": "",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 40
   },
   {
     "name": "Pumpkin and pork soup",
@@ -1112,7 +1166,9 @@
       "Scallion",
       "Salt"
     ],
-    "image": "public/pictures/dishes/canh-bi-do.jpg"
+    "image": "public/pictures/dishes/canh-bi-do.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 40
   },
   {
     "name": "Cabbage and pork soup",
@@ -1149,7 +1205,9 @@
       "Salt",
       "Scallion"
     ],
-    "image": ""
+    "image": "",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 40
   },
   {
     "name": "Sour shrimp soup",
@@ -1194,7 +1252,9 @@
       "Garlic",
       "Chili"
     ],
-    "image": "public/pictures/dishes/canh-chua-tom.jpg"
+    "image": "public/pictures/dishes/canh-chua-tom.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 35
   },
   {
     "name": "Lemongrass fried fish",
@@ -1237,7 +1297,9 @@
       "Black pepper",
       "Sugar"
     ],
-    "image": "public/pictures/dishes/ca-chien-sa.jpg"
+    "image": "public/pictures/dishes/ca-chien-sa.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 30
   },
   {
     "name": "Steamed fish with ginger",
@@ -1279,7 +1341,9 @@
       "Cilantro",
       "Chili"
     ],
-    "image": "public/pictures/dishes/ca-hap-gung.jpg"
+    "image": "public/pictures/dishes/ca-hap-gung.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 30
   },
   {
     "name": "Caramelised shrimp",
@@ -1317,7 +1381,9 @@
       "Cooking oil",
       "Black pepper"
     ],
-    "image": "public/pictures/dishes/tom-ram.jpg"
+    "image": "public/pictures/dishes/tom-ram.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 30
   },
   {
     "name": "Squid with lemongrass chilli",
@@ -1361,7 +1427,9 @@
       "Onion",
       "Scallion"
     ],
-    "image": "public/pictures/dishes/muc-xao-sa-te.jpg"
+    "image": "public/pictures/dishes/muc-xao-sa-te.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 25
   },
   {
     "name": "Steamed clams with lemongrass",
@@ -1403,7 +1471,9 @@
       "Lime",
       "Cilantro"
     ],
-    "image": "public/pictures/dishes/ngheu-hap-sa.jpg"
+    "image": "public/pictures/dishes/ngheu-hap-sa.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 25
   },
   {
     "name": "Shaking beef",
@@ -1448,7 +1518,9 @@
       "Tomato",
       "Lime"
     ],
-    "image": "public/pictures/dishes/bo-luc-lac.jpg"
+    "image": "public/pictures/dishes/bo-luc-lac.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 25
   },
   {
     "name": "Beef with garlic and onion",
@@ -1491,7 +1563,9 @@
       "Black pepper",
       "Scallion"
     ],
-    "image": "public/pictures/dishes/bo-xao-can-toi.jpg"
+    "image": "public/pictures/dishes/bo-xao-can-toi.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 25
   },
   {
     "name": "Sweet and sour pork ribs",
@@ -1535,7 +1609,9 @@
       "Cooking oil",
       "Scallion"
     ],
-    "image": "public/pictures/dishes/suon-xao-chua-ngot.png"
+    "image": "public/pictures/dishes/suon-xao-chua-ngot.png",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 60
   },
   {
     "name": "Tofu in tomato sauce",
@@ -1583,7 +1659,9 @@
       "Scallion",
       "Black pepper"
     ],
-    "image": "public/pictures/dishes/dau-hu-sot-ca.jpg"
+    "image": "public/pictures/dishes/dau-hu-sot-ca.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 30
   },
   {
     "name": "Grilled eggplant with scallion oil",
@@ -1626,7 +1704,9 @@
       "Lime",
       "Peanuts"
     ],
-    "image": "public/pictures/dishes/ca-tim-nuong-mo-hanh.jpg"
+    "image": "public/pictures/dishes/ca-tim-nuong-mo-hanh.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 35
   },
   {
     "name": "Banana blossom salad",
@@ -1672,7 +1752,9 @@
       "Shallot",
       "Cooking oil"
     ],
-    "image": "public/pictures/dishes/nom-hoa-chuoi.jpg"
+    "image": "public/pictures/dishes/nom-hoa-chuoi.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 30
   },
   {
     "name": "Lotus root salad",
@@ -1718,7 +1800,9 @@
       "Garlic",
       "Cilantro"
     ],
-    "image": "public/pictures/dishes/goi-ngo-sen.jpg"
+    "image": "public/pictures/dishes/goi-ngo-sen.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 30
   },
   {
     "name": "Sesame mung bean balls",
@@ -1755,7 +1839,9 @@
       "Cooking oil",
       "Salt"
     ],
-    "image": "public/pictures/dishes/banh-ran.jpg"
+    "image": "public/pictures/dishes/banh-ran.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 45
   },
   {
     "name": "Chicken congee",
@@ -1799,7 +1885,9 @@
       "Black pepper",
       "Onion"
     ],
-    "image": "public/pictures/dishes/chao-ga.jpg"
+    "image": "public/pictures/dishes/chao-ga.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 60
   },
   {
     "name": "Hanoi chicken noodle soup",
@@ -1844,7 +1932,9 @@
       "Salt",
       "Ginger"
     ],
-    "image": "public/pictures/dishes/bun-thang.jpg"
+    "image": "public/pictures/dishes/bun-thang.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 90
   },
   {
     "name": "Chicken pho",
@@ -1894,7 +1984,9 @@
       "Lime",
       "Chili"
     ],
-    "image": "public/pictures/dishes/pho-ga.jpg"
+    "image": "public/pictures/dishes/pho-ga.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 180
   },
   {
     "name": "Chicken glass noodle soup",
@@ -1938,7 +2030,9 @@
       "Black pepper",
       "Salt"
     ],
-    "image": "public/pictures/dishes/mien-ga.jpg"
+    "image": "public/pictures/dishes/mien-ga.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 40
   },
   {
     "name": "Fish cake noodle soup",
@@ -1983,7 +2077,9 @@
       "Cilantro",
       "Sugar"
     ],
-    "image": "public/pictures/dishes/bun-cha-ca.jpg"
+    "image": "public/pictures/dishes/bun-cha-ca.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 45
   },
   {
     "name": "Steamed rice cups",
@@ -2027,7 +2123,9 @@
       "Garlic",
       "Lime"
     ],
-    "image": "public/pictures/dishes/banh-beo.jpg"
+    "image": "public/pictures/dishes/banh-beo.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 45
   },
   {
     "name": "Fried spring rolls",
@@ -2073,7 +2171,9 @@
       "Black pepper",
       "Cooking oil"
     ],
-    "image": "public/pictures/dishes/nem-ran.jpg"
+    "image": "public/pictures/dishes/nem-ran.jpg",
+    "cuisine": "vietnamese",
+    "cook_time_minutes": 40
   },
   {
     "name": "Mapo tofu",
@@ -2123,7 +2223,9 @@
       "Sesame oil",
       "Cooking oil"
     ],
-    "image": "public/pictures/dishes/dau-hu-mapo.jpg"
+    "image": "public/pictures/dishes/dau-hu-mapo.jpg",
+    "cuisine": "chinese",
+    "cook_time_minutes": 25
   },
   {
     "name": "Kung pao chicken",
@@ -2175,7 +2277,9 @@
       "Cornstarch",
       "Cooking oil"
     ],
-    "image": "public/pictures/dishes/ga-xao-kung-pao.jpg"
+    "image": "public/pictures/dishes/ga-xao-kung-pao.jpg",
+    "cuisine": "chinese",
+    "cook_time_minutes": 30
   },
   {
     "name": "Tomato egg stir-fry",
@@ -2217,7 +2321,9 @@
       "Cooking oil",
       "Sesame oil"
     ],
-    "image": "public/pictures/dishes/ca-chua-xao-trung.jpg"
+    "image": "public/pictures/dishes/ca-chua-xao-trung.jpg",
+    "cuisine": "chinese",
+    "cook_time_minutes": 20
   },
   {
     "name": "Pork and ginger congee",
@@ -2259,7 +2365,9 @@
       "Sesame oil",
       "Salt"
     ],
-    "image": "public/pictures/dishes/chao-thit-heo-gung.jpg"
+    "image": "public/pictures/dishes/chao-thit-heo-gung.jpg",
+    "cuisine": "chinese",
+    "cook_time_minutes": 60
   },
   {
     "name": "Scallion pancakes",
@@ -2299,7 +2407,9 @@
       "Cooking oil",
       "Salt"
     ],
-    "image": "public/pictures/dishes/banh-hanh-la.jpg"
+    "image": "public/pictures/dishes/banh-hanh-la.jpg",
+    "cuisine": "chinese",
+    "cook_time_minutes": 35
   },
   {
     "name": "Char siu",
@@ -2347,7 +2457,9 @@
       "Sesame oil",
       "Chinese broccoli"
     ],
-    "image": "public/pictures/dishes/xa-xiu.jpg"
+    "image": "public/pictures/dishes/xa-xiu.jpg",
+    "cuisine": "chinese",
+    "cook_time_minutes": 90
   },
   {
     "name": "Wonton noodle soup",
@@ -2397,7 +2509,9 @@
       "Shaoxing wine",
       "Salt"
     ],
-    "image": "public/pictures/dishes/mi-hoanh-thanh.jpg"
+    "image": "public/pictures/dishes/mi-hoanh-thanh.jpg",
+    "cuisine": "chinese",
+    "cook_time_minutes": 60
   },
   {
     "name": "Eggplant in garlic sauce",
@@ -2443,7 +2557,9 @@
       "Scallion",
       "Cooking oil"
     ],
-    "image": "public/pictures/dishes/ca-tim-sot-toi.jpg"
+    "image": "public/pictures/dishes/ca-tim-sot-toi.jpg",
+    "cuisine": "chinese",
+    "cook_time_minutes": 30
   },
   {
     "name": "Yangzhou fried rice",
@@ -2492,7 +2608,9 @@
       "Cooking oil",
       "Sesame oil"
     ],
-    "image": "public/pictures/dishes/com-rang-duong-chau.jpg"
+    "image": "public/pictures/dishes/com-rang-duong-chau.jpg",
+    "cuisine": "chinese",
+    "cook_time_minutes": 30
   },
   {
     "name": "Hot and sour soup",
@@ -2543,7 +2661,9 @@
       "Salt",
       "Sesame oil"
     ],
-    "image": "public/pictures/dishes/canh-chua-cay.jpg"
+    "image": "public/pictures/dishes/canh-chua-cay.jpg",
+    "cuisine": "chinese",
+    "cook_time_minutes": 30
   },
   {
     "name": "Pad thai",
@@ -2594,7 +2714,9 @@
       "Chili",
       "Cooking oil"
     ],
-    "image": "public/pictures/dishes/pad-thai.jpg"
+    "image": "public/pictures/dishes/pad-thai.jpg",
+    "cuisine": "thai",
+    "cook_time_minutes": 30
   },
   {
     "name": "Green curry",
@@ -2639,7 +2761,9 @@
       "Chili",
       "Cooking oil"
     ],
-    "image": "public/pictures/dishes/ca-ri-xanh.jpg"
+    "image": "public/pictures/dishes/ca-ri-xanh.jpg",
+    "cuisine": "thai",
+    "cook_time_minutes": 45
   },
   {
     "name": "Massaman curry",
@@ -2684,7 +2808,9 @@
       "Fish sauce",
       "Cooking oil"
     ],
-    "image": "public/pictures/dishes/ca-ri-massaman.jpg"
+    "image": "public/pictures/dishes/ca-ri-massaman.jpg",
+    "cuisine": "thai",
+    "cook_time_minutes": 90
   },
   {
     "name": "Tom yum",
@@ -2728,7 +2854,9 @@
       "Straw mushroom",
       "Cilantro"
     ],
-    "image": "public/pictures/dishes/tom-yum.jpg"
+    "image": "public/pictures/dishes/tom-yum.jpg",
+    "cuisine": "thai",
+    "cook_time_minutes": 30
   },
   {
     "name": "Tom kha",
@@ -2768,7 +2896,9 @@
       "Sugar",
       "Cilantro"
     ],
-    "image": "public/pictures/dishes/tom-kha.jpg"
+    "image": "public/pictures/dishes/tom-kha.jpg",
+    "cuisine": "thai",
+    "cook_time_minutes": 30
   },
   {
     "name": "Pad kra pao",
@@ -2813,7 +2943,9 @@
       "Rice",
       "Cooking oil"
     ],
-    "image": "public/pictures/dishes/pad-kra-pao.jpg"
+    "image": "public/pictures/dishes/pad-kra-pao.jpg",
+    "cuisine": "thai",
+    "cook_time_minutes": 25
   },
   {
     "name": "Som tam",
@@ -2858,7 +2990,9 @@
       "Peanuts",
       "Bean sprouts"
     ],
-    "image": "public/pictures/dishes/som-tam.jpg"
+    "image": "public/pictures/dishes/som-tam.jpg",
+    "cuisine": "thai",
+    "cook_time_minutes": 20
   },
   {
     "name": "Khao soi",
@@ -2908,7 +3042,9 @@
       "Cilantro",
       "Cooking oil"
     ],
-    "image": "public/pictures/dishes/khao-soi.jpg"
+    "image": "public/pictures/dishes/khao-soi.jpg",
+    "cuisine": "thai",
+    "cook_time_minutes": 90
   },
   {
     "name": "Larb",
@@ -2953,7 +3089,9 @@
       "Sugar",
       "Mint"
     ],
-    "image": "public/pictures/dishes/larb.jpg"
+    "image": "public/pictures/dishes/larb.jpg",
+    "cuisine": "thai",
+    "cook_time_minutes": 25
   },
   {
     "name": "Sticky rice with mango",
@@ -2998,7 +3136,9 @@
       "Salt",
       "Sesame seeds"
     ],
-    "image": "public/pictures/dishes/xoi-xoai.jpg"
+    "image": "public/pictures/dishes/xoi-xoai.jpg",
+    "cuisine": "thai",
+    "cook_time_minutes": 45
   },
   {
     "name": "Kimchi jjigae",
@@ -3042,7 +3182,9 @@
       "Soy sauce",
       "Cooking oil"
     ],
-    "image": "public/pictures/dishes/kimchi-jjigae.jpg"
+    "image": "public/pictures/dishes/kimchi-jjigae.jpg",
+    "cuisine": "korean",
+    "cook_time_minutes": 40
   },
   {
     "name": "Bibimbap",
@@ -3093,7 +3235,9 @@
       "Scallion",
       "Sugar"
     ],
-    "image": "public/pictures/dishes/bibimbap.jpg"
+    "image": "public/pictures/dishes/bibimbap.jpg",
+    "cuisine": "korean",
+    "cook_time_minutes": 45
   },
   {
     "name": "Bulgogi",
@@ -3137,7 +3281,9 @@
       "Black pepper",
       "Sesame seeds"
     ],
-    "image": "public/pictures/dishes/bulgogi.jpg"
+    "image": "public/pictures/dishes/bulgogi.jpg",
+    "cuisine": "korean",
+    "cook_time_minutes": 40
   },
   {
     "name": "Tteokbokki",
@@ -3182,7 +3328,9 @@
       "Cooking oil",
       "Sesame seeds"
     ],
-    "image": "public/pictures/dishes/tteokbokki.jpg"
+    "image": "public/pictures/dishes/tteokbokki.jpg",
+    "cuisine": "korean",
+    "cook_time_minutes": 30
   },
   {
     "name": "Japchae",
@@ -3227,7 +3375,9 @@
       "Sesame seeds",
       "Scallion"
     ],
-    "image": "public/pictures/dishes/japchae.jpg"
+    "image": "public/pictures/dishes/japchae.jpg",
+    "cuisine": "korean",
+    "cook_time_minutes": 40
   },
   {
     "name": "Pajeon",
@@ -3274,7 +3424,9 @@
       "Sugar",
       "Sesame seeds"
     ],
-    "image": "public/pictures/dishes/pajeon.jpg"
+    "image": "public/pictures/dishes/pajeon.jpg",
+    "cuisine": "korean",
+    "cook_time_minutes": 30
   },
   {
     "name": "Kimchi fried rice",
@@ -3318,7 +3470,9 @@
       "Cooking oil",
       "Nori"
     ],
-    "image": "public/pictures/dishes/com-rang-kim-chi.jpg"
+    "image": "public/pictures/dishes/com-rang-kim-chi.jpg",
+    "cuisine": "korean",
+    "cook_time_minutes": 25
   },
   {
     "name": "Doenjang jjigae",
@@ -3363,7 +3517,9 @@
       "Salt",
       "Dashi stock"
     ],
-    "image": "public/pictures/dishes/canh-tuong-dau.jpg"
+    "image": "public/pictures/dishes/canh-tuong-dau.jpg",
+    "cuisine": "korean",
+    "cook_time_minutes": 40
   },
   {
     "name": "Samgyeopsal",
@@ -3406,7 +3562,9 @@
       "Salt",
       "Black pepper"
     ],
-    "image": "public/pictures/dishes/samgyeopsal.jpg"
+    "image": "public/pictures/dishes/samgyeopsal.jpg",
+    "cuisine": "korean",
+    "cook_time_minutes": 30
   },
   {
     "name": "Dakgalbi",
@@ -3456,7 +3614,9 @@
       "Sesame oil",
       "Scallion"
     ],
-    "image": "public/pictures/dishes/dakgalbi.jpg"
+    "image": "public/pictures/dishes/dakgalbi.jpg",
+    "cuisine": "korean",
+    "cook_time_minutes": 40
   },
   {
     "name": "Miso soup",
@@ -3496,7 +3656,9 @@
       "Scallion",
       "Nori"
     ],
-    "image": "public/pictures/dishes/sup-miso.jpg"
+    "image": "public/pictures/dishes/sup-miso.jpg",
+    "cuisine": "japanese",
+    "cook_time_minutes": 20
   },
   {
     "name": "Chicken teriyaki",
@@ -3541,7 +3703,9 @@
       "Scallion",
       "Sesame seeds"
     ],
-    "image": "public/pictures/dishes/ga-teriyaki.jpg"
+    "image": "public/pictures/dishes/ga-teriyaki.jpg",
+    "cuisine": "japanese",
+    "cook_time_minutes": 35
   },
   {
     "name": "Oyakodon",
@@ -3590,7 +3754,9 @@
       "Scallion",
       "Nori"
     ],
-    "image": "public/pictures/dishes/oyakodon.jpg"
+    "image": "public/pictures/dishes/oyakodon.jpg",
+    "cuisine": "japanese",
+    "cook_time_minutes": 30
   },
   {
     "name": "Katsu curry",
@@ -3634,7 +3800,9 @@
       "Salt",
       "Black pepper"
     ],
-    "image": "public/pictures/dishes/ca-ri-katsu.jpg"
+    "image": "public/pictures/dishes/ca-ri-katsu.jpg",
+    "cuisine": "japanese",
+    "cook_time_minutes": 60
   },
   {
     "name": "Tonkatsu",
@@ -3679,7 +3847,9 @@
       "Soy sauce",
       "Rice vinegar"
     ],
-    "image": "public/pictures/dishes/tonkatsu.jpg"
+    "image": "public/pictures/dishes/tonkatsu.jpg",
+    "cuisine": "japanese",
+    "cook_time_minutes": 40
   },
   {
     "name": "Gyudon",
@@ -3723,7 +3893,9 @@
       "Scallion",
       "Nori"
     ],
-    "image": "public/pictures/dishes/gyudon.jpg"
+    "image": "public/pictures/dishes/gyudon.jpg",
+    "cuisine": "japanese",
+    "cook_time_minutes": 30
   },
   {
     "name": "Udon noodle soup",
@@ -3765,7 +3937,9 @@
       "Nori",
       "Salt"
     ],
-    "image": "public/pictures/dishes/sup-mi-udon.jpg"
+    "image": "public/pictures/dishes/sup-mi-udon.jpg",
+    "cuisine": "japanese",
+    "cook_time_minutes": 25
   },
   {
     "name": "Soba salad",
@@ -3810,7 +3984,9 @@
       "Nori",
       "Scallion"
     ],
-    "image": "public/pictures/dishes/goi-mi-soba.jpg"
+    "image": "public/pictures/dishes/goi-mi-soba.jpg",
+    "cuisine": "japanese",
+    "cook_time_minutes": 25
   },
   {
     "name": "Onigiri",
@@ -3849,7 +4025,9 @@
       "Salt",
       "Sesame seeds"
     ],
-    "image": "public/pictures/dishes/com-nam.jpg"
+    "image": "public/pictures/dishes/com-nam.jpg",
+    "cuisine": "japanese",
+    "cook_time_minutes": 30
   },
   {
     "name": "Tamagoyaki",
@@ -3890,6 +4068,8 @@
       "Cooking oil",
       "Scallion"
     ],
-    "image": "public/pictures/dishes/trung-cuon.jpg"
+    "image": "public/pictures/dishes/trung-cuon.jpg",
+    "cuisine": "japanese",
+    "cook_time_minutes": 20
   }
 ]

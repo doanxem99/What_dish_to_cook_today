@@ -201,6 +201,20 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  ///Saves toggle on the server; null means the write failed and the label
+  ///keeps its last answer.
+  Future<bool?> toggleSaved(String dishId) async {
+    if (!isSignedIn || dishId.isEmpty) {
+      return null;
+    }
+    try {
+      final payload = await api.postJson('/api/ai/events', {'type': 'dish_saved', 'target_id': dishId});
+      return payload is Map && payload['saved'] == true;
+    } catch (_) {
+      return null;
+    }
+  }
+
   void toggleIngredient(BasketItem item) {
     final index = _basket.indexWhere((entry) => entry.id == item.id);
     if (index >= 0) {

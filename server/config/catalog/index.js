@@ -75,4 +75,45 @@ const imageCredit = function(kind, name, imagePath)
     }
 }
 
-module.exports = { loadCatalog, validateCatalog, imageCredit }
+//Cuisine and cook time are read once per process: every board row asks for them.
+let dishMetaCache = null
+const loadDishMeta = function()
+{
+    if (!dishMetaCache) {
+        dishMetaCache = new Map(readJson('dishes.json').map(dish => [dish.name, {
+            cuisine: dish.cuisine,
+            cook_time_minutes: dish.cook_time_minutes
+        }]))
+    }
+    return dishMetaCache
+}
+
+//Metadata for one catalog dish; null when the name is not in the catalog.
+const dishMeta = function(name)
+{
+    return loadDishMeta().get(name) || null
+}
+
+//Catalog names matching the board filters; null when neither filter narrows the set.
+const dishNamesMatching = function(cuisine, maxTime, minTime = null)
+{
+    if (!cuisine && maxTime === null && minTime === null) {
+        return null
+    }
+    const names = []
+    for (const [name, meta] of loadDishMeta()) {
+        if (cuisine && meta.cuisine !== cuisine) {
+            continue
+        }
+        if (maxTime !== null && !(meta.cook_time_minutes <= maxTime)) {
+            continue
+        }
+        if (minTime !== null && !(meta.cook_time_minutes >= minTime)) {
+            continue
+        }
+        names.push(name)
+    }
+    return names
+}
+
+module.exports = { loadCatalog, validateCatalog, imageCredit, dishMeta, dishNamesMatching }

@@ -23,6 +23,9 @@ export default {
       voted: false,
       cooked: false,
       cookedError: false,
+      saved: false,
+      savedBusy: false,
+      savedError: false,
       viewRecorded: false,
       ownPostId: null
     }
@@ -43,6 +46,9 @@ export default {
     },
     dishId() {
       return this.post && this.post.dish_id ? this.post.dish_id : (this.dish ? this.dish._id : null)
+    },
+    savedLabel() {
+      return this.saved ? this.t('dish.saved') : this.t('dish.save')
     }
   },
   mounted() { this.load() },
@@ -77,7 +83,7 @@ export default {
         this.post = post
         this.votePoints = post && post.points ? post.points : 0
         if (post) {
-          await Promise.all([this.loadComments(), this.loadIngredients(), this.loadOwnPost()])
+          await Promise.all([this.loadComments(), this.loadIngredients(), this.loadOwnPost(), this.loadSaved()])
         }
         if (post && this.auth.isLogin && !this.viewRecorded && this.dishId) {
           this.viewRecorded = true
@@ -108,6 +114,16 @@ export default {
         this.ingredients = Array.isArray(rows) ? rows : []
       } catch (error) {
         this.ingredients = []
+      }
+    },
+    //The Save button must start truthful: a dish already in the cookbook says Saved.
+    async loadSaved() {
+      if (!this.auth.isLogin || !this.dishId) return
+      try {
+        const page = await aiApi.listEvents(1, 'dish_saved', this.dishId)
+        this.saved = Array.isArray(page && page.rows) && page.rows.length > 0
+      } catch (error) {
+        //Keep the unsaved label; the button still works and reports a failed toggle itself
       }
     },
     async loadOwnPost() {
@@ -154,6 +170,19 @@ export default {
         this.votePoints = typeof data.points === 'number' ? data.points : this.votePoints
       } catch (error) {
         this.voteError = true
+      }
+    },
+    async toggleSave() {
+      if (!this.auth.isLogin || !this.dishId || this.savedBusy) return
+      this.savedBusy = true
+      this.savedError = false
+      try {
+        this.saved = await aiApi.toggleSaved(this.dishId)
+      } catch (error) {
+        //The label keeps its last answer; the row reports the failure
+        this.savedError = true
+      } finally {
+        this.savedBusy = false
       }
     },
     async markCooked() {
@@ -217,6 +246,14 @@ export default {
               <button
                 v-if="auth.isLogin && dishId"
                 class="btn sm:mt-2"
+                :class="{ 'is-active': saved }"
+                type="button"
+                :disabled="savedBusy"
+                @click="toggleSave"
+              >{{ savedLabel }}</button>
+              <button
+                v-if="auth.isLogin && dishId"
+                class="btn sm:mt-2"
                 :class="{ 'is-active': cooked }"
                 type="button"
                 :disabled="cooked"
@@ -230,6 +267,7 @@ export default {
             </div>
             <p v-if="voteError" class="text-xs mt-2" role="alert" style="color: var(--board-danger)">{{ t('common.errorBody') }}</p>
             <p v-if="cookedError" class="text-xs mt-2" role="alert" style="color: var(--board-danger)">{{ t('common.errorBody') }}</p>
+            <p v-if="savedError" class="text-xs mt-2" role="alert" style="color: var(--board-danger)">{{ t('common.errorBody') }}</p>
             <p v-if="!auth.isLogin" class="text-xs mt-2" style="color: var(--board-dim)">
               <router-link class="link" to="/signin">{{ t('nav.signIn') }}</router-link>
             </p>

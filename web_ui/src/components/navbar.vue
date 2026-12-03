@@ -89,6 +89,12 @@ export default {
         ><font-awesome-icon :icon="theme === 'light' ? ['fas', 'moon'] : ['fas', 'sun']" /></button>
 
         <router-link
+          v-if="auth.isLogin"
+          to="/cookbook"
+          class="btn btn-quiet account-link"
+        >{{ t('nav.cookbook') }}</router-link>
+
+        <router-link
           :to="auth.isLogin ? '/profile' : '/signin'"
           class="btn btn-quiet account-link"
           :aria-label="accountName"
@@ -107,6 +113,7 @@ export default {
         <button v-if="askAvailable" class="link ask-open" type="button" @click="openAsk">{{ t('nav.ask') }}</button>
         <router-link to="/" class="link">{{ t('nav.home') }}</router-link>
         <router-link to="/dishes" class="link">{{ t('nav.dishes') }}</router-link>
+        <router-link to="/cuisines" class="link">{{ t('nav.cuisines') }}</router-link>
         <router-link to="/homemade" class="link">{{ t('nav.homemade') }}</router-link>
         <router-link to="/ingredients" class="link">{{ t('nav.ingredients') }}</router-link>
         <router-link to="/about" class="link">{{ t('nav.about') }}</router-link>

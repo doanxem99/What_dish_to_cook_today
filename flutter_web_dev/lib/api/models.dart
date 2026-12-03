@@ -149,6 +149,7 @@ class DishPreview {
     this.ingredientDetails = const [],
     this.missingDetails = const [],
     this.nutrition = const Nutrition(),
+    this.points = 0,
   });
 
   final String id;
@@ -162,6 +163,7 @@ class DishPreview {
   final int totalIngredients;
   final List<IngredientRef> ingredientDetails;
   final List<IngredientRef> missingDetails;
+  final int points;
 
   factory DishPreview.fromJson(dynamic json) {
     if (json is! Map) {
@@ -179,6 +181,7 @@ class DishPreview {
       totalIngredients: _number(json['total_ingredients']),
       ingredientDetails: IngredientRef.listFromJson(json['ingredients_detail']),
       missingDetails: IngredientRef.listFromJson(json['missing']),
+      points: _number(json['points']),
     );
   }
 
