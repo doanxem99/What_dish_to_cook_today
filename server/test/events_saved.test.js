@@ -11,10 +11,12 @@ process.env.JWT_SECRET = 'saved-events-secret';
 process.env.AI_ENABLED = '1';
 
 let mongod;
+let mongoose;
 let collections;
 let server;
 let base;
 let ana;
+let anaId;
 let bao;
 let dishA;
 let dishB;
@@ -24,6 +26,7 @@ before(async () => {
     process.env.MONGODB_URI = mongod.getUri('events_saved_test');
     const connection = require('../config/database/connection');
     await connection.mongoose.connection.asPromise();
+    mongoose = connection.mongoose;
     collections = connection.collections;
 
     const router = require('../routes/api/ai');
@@ -39,6 +42,7 @@ before(async () => {
     const anaRow = await collections.User.create({ username: 'ana', email: 'ana@example.com', password: 'x', roles: [role._id] });
     const baoRow = await collections.User.create({ username: 'bao', email: 'bao@example.com', password: 'x', roles: [role._id] });
     ana = jwt.sign({ id: String(anaRow._id) }, process.env.JWT_SECRET);
+    anaId = String(anaRow._id);
     bao = jwt.sign({ id: String(baoRow._id) }, process.env.JWT_SECRET);
 });
 
@@ -116,6 +120,34 @@ test('dish_saved rows are private to the caller token', async () => {
     const anaAll = await call(ana, 'GET', '/api/ai/events');
     assert.strictEqual(anaAll.body.total, 2);
     assert.deepStrictEqual(anaAll.body.rows.map(row => row.type).sort(), ['dish_cooked', 'dish_saved']);
+});
+
+test('unsaving removes every saved day for the dish, not only today', async () => {
+    const userId = new mongoose.Types.ObjectId(anaId);
+    await collections.UserEvent.collection.insertMany([
+        {
+            user_id: userId, type: 'dish_saved', target_type: 'dish', target_id: String(dishA._id),
+            day: '2026-11-01', created_at: new Date('2026-11-01T08:00:00Z'),
+            expires_at: new Date('2027-01-30T08:00:00Z')
+        },
+        {
+            user_id: userId, type: 'dish_saved', target_type: 'dish', target_id: String(dishA._id),
+            day: '2026-11-02', created_at: new Date('2026-11-02T08:00:00Z'),
+            expires_at: new Date('2027-01-31T08:00:00Z')
+        }
+    ]);
+    assert.strictEqual((await savedRows()).length, 2);
+
+    //Today has no row yet, so a per-day unsave would insert one and answer saved:true
+    const unsaved = await call(ana, 'POST', '/api/ai/events', { type: 'dish_saved', target_id: String(dishA._id) });
+    assert.strictEqual(unsaved.status, 200);
+    assert.strictEqual(unsaved.body.saved, false);
+    assert.strictEqual((await savedRows()).length, 0);
+    assert.strictEqual((await call(ana, 'GET', '/api/ai/events?type=dish_saved')).body.total, 0);
+
+    const savedAgain = await call(ana, 'POST', '/api/ai/events', { type: 'dish_saved', target_id: String(dishA._id) });
+    assert.strictEqual(savedAgain.body.saved, true);
+    assert.strictEqual((await savedRows()).length, 1);
 });
 
 test('an unknown event type stays rejected on both routes', async () => {

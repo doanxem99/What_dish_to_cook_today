@@ -85,6 +85,7 @@ const recordUserEvent = async ({ userId, type, targetId, dishPostId, now = new D
 };
 
 //Saves toggle: the first call for a dish on a UTC day creates the row, the second removes it.
+//The unsave clears every day for that dish, so a save made on an older day still leaves the book.
 //shortcut: delete then insert, so two racing calls on the same day can both answer "saved"; add a transaction if the store stops being per-day rows
 const toggleDishSaved = async ({ userId, targetId, dishPostId, now = new Date() }) => {
     if (!userId) {
@@ -92,11 +93,15 @@ const toggleDishSaved = async ({ userId, targetId, dishPostId, now = new Date() 
     }
     const dishId = await resolveDishId(targetId, dishPostId);
     if (!dishId) return null;
-    const filter = { user_id: userKey(userId), type: 'dish_saved', target_id: dishId, day: dayOf(now) };
-    const removed = await collections.UserEvent.collection.findOneAndDelete(filter);
-    if (removed && (removed.value || removed)) {
+    const removed = await collections.UserEvent.collection.deleteMany({
+        user_id: userKey(userId),
+        type: 'dish_saved',
+        target_id: dishId
+    });
+    if (removed && removed.deletedCount > 0) {
         return { saved: false };
     }
+    //The daily key below still applies: a new save starts with today's row.
     await recordUserEvent({ userId, type: 'dish_saved', targetId: dishId, now });
     return { saved: true };
 };

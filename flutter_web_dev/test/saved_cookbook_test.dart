@@ -227,6 +227,82 @@ void main() {
     expect(find.text('Nothing cooked in the last 90 days.'), findsNothing);
   });
 
+  testWidgets('coming back from a dish reloads the cookbook', (tester) async {
+    tester.view.physicalSize = const Size(1200, 1400);
+    tester.view.devicePixelRatio = 1;
+    var savedCalls = 0;
+    final api = ApiClient('http://test', client: MockClient((request) async {
+      if (request.url.path == '/api/auth/me') {
+        return _ok({'user': {'id': 'u1', 'username': 'demo'}});
+      }
+      if (request.url.path == '/api/ai/events') {
+        final type = request.url.queryParameters['type'];
+        if (type == 'dish_saved') {
+          savedCalls++;
+          //The dish screen changed the book; the second read returns the new answer
+          final rows = savedCalls == 1
+              ? [
+                  {
+                    'id': 'e1',
+                    'type': 'dish_saved',
+                    'target_type': 'dish',
+                    'target_id': '64b000000000000000000001',
+                    'target_name': 'Pho Bo',
+                    'created_at': '2026-11-20T08:00:00Z'
+                  }
+                ]
+              : [
+                  {
+                    'id': 'e2',
+                    'type': 'dish_saved',
+                    'target_type': 'dish',
+                    'target_id': '64b000000000000000000002',
+                    'target_name': 'Green Curry',
+                    'created_at': '2026-11-25T08:00:00Z'
+                  }
+                ];
+          return _ok({'rows': rows, 'total': rows.length, 'page': 1});
+        }
+        return _ok({'rows': [], 'total': 0, 'page': 1});
+      }
+      return _ok({'isSuccess': true, 'data': []});
+    }));
+    final state = _state(api);
+    await state.refreshAccount();
+    await tester.pumpWidget(AppScope(
+      state: state,
+      child: MaterialApp(
+        theme: boardTheme(BoardTokens.dark),
+        home: const CookbookScreen(),
+        onGenerateRoute: (settings) => MaterialPageRoute(
+          settings: settings,
+          builder: (routeContext) => Scaffold(
+            body: Center(
+              child: TextButton(
+                key: const ValueKey('leave-dish'),
+                onPressed: () => Navigator.pop(routeContext),
+                child: const Text('dish-route'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pho Bo'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('cookbook-dish_saved-64b000000000000000000001')));
+    await tester.pumpAndSettle();
+    expect(find.text('dish-route'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('leave-dish')));
+    await tester.pumpAndSettle();
+
+    expect(savedCalls, greaterThanOrEqualTo(2));
+    expect(find.text('Green Curry'), findsOneWidget);
+    expect(find.text('Pho Bo'), findsNothing);
+  });
+
   testWidgets('an empty cookbook explains how a dish gets there', (tester) async {
     tester.view.physicalSize = const Size(1200, 1400);
     tester.view.devicePixelRatio = 1;

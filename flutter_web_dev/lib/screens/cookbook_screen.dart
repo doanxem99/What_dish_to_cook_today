@@ -77,6 +77,14 @@ class _CookbookScreenState extends State<CookbookScreen> {
     }
   }
 
+  ///Opening a dish and coming back must show a save made there, so reload after the push.
+  Future<void> _openDish(AiEventRow row) async {
+    await Navigator.pushNamed(context, '/dish', arguments: {'dish_id': row.targetId});
+    if (mounted) {
+      await _load();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
@@ -145,9 +153,7 @@ class _CookbookScreenState extends State<CookbookScreen> {
             for (final row in rows)
               InkWell(
                 key: ValueKey('cookbook-${row.type}-${row.targetId}'),
-                onTap: row.canNavigate
-                    ? () => Navigator.pushNamed(context, '/dish', arguments: {'dish_id': row.targetId})
-                    : null,
+                onTap: row.canNavigate ? () => _openDish(row) : null,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   child: Text(
