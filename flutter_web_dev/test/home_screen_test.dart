@@ -47,7 +47,7 @@ const _sectionCatalogue = {
   'home.statsDishes': 'dishes',
   'home.statsIngredients': 'ingredients',
   'home.statsCuisines': 'cuisines',
-  'home.popularTitle': 'Popular this week',
+  'home.popularTitle': 'Most voted',
   'home.popularNote': 'Ranked by votes',
   'home.votes': '{n} votes',
   'home.closingBoard': 'Open the full board',
@@ -185,7 +185,7 @@ void main() {
     expect(find.text('101'), findsOneWidget);
     expect(find.text('5'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('Popular this week'));
+    await tester.ensureVisible(find.text('Most voted'));
     expect(find.text('4 votes'), findsOneWidget);
     expect(find.text('Zero dish'), findsNothing);
     expect(
