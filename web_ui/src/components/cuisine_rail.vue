@@ -31,7 +31,18 @@ export default {
     localName(row) {
       return (this.locale === 'vi' && row.name_vi) ? row.name_vi : row.name
     },
-    image(path) { return serverInfo.getImage(path, 'dish') }
+    image(path) { return serverInfo.getImage(path, 'dish') },
+    thumb(path, width) { return serverInfo.getThumb(path, width) },
+    thumbSrcSet(path, width) { return serverInfo.getThumbSrcSet(path, width) },
+    //A blocked or failed thumb keeps the rail usable by falling back to the stored photo once.
+    thumbError(event, path) {
+      const img = event.target
+      if (img.dataset.fallback) return
+      img.dataset.fallback = '1'
+      img.removeAttribute('srcset')
+      img.removeAttribute('sizes')
+      img.src = this.image(path)
+    }
   }
 }
 </script>
@@ -52,7 +63,7 @@ export default {
     <ul v-else-if="visible.length" class="rail-row mt-3">
       <li v-for="row in visible" :key="row.id" class="rail-item">
         <router-link class="rail-card" :to="{ path: '/dish_detail', query: { dish_id: row.id } }">
-          <img v-if="row.profile_image" class="rail-image" :src="image(row.profile_image)" alt="" loading="lazy" decoding="async" width="140" height="96" />
+          <img v-if="row.profile_image" class="rail-image" :src="thumb(row.profile_image, 320)" :srcset="thumbSrcSet(row.profile_image, 320)" sizes="140px" alt="" loading="lazy" decoding="async" width="140" height="96" @error="thumbError($event, row.profile_image)" />
           <span class="rail-name">{{ localName(row) }}</span>
         </router-link>
       </li>
