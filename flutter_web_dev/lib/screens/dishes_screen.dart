@@ -135,6 +135,13 @@ class _DishesScreenState extends State<DishesScreen> {
     _load();
   }
 
+  //Clear search drops only the keyword; the chosen filters and the shared pantry stay put.
+  void _clearSearch() {
+    final query = _filters.toQuery();
+    final suffix = query.isEmpty ? '' : '?${Uri(queryParameters: query).query}';
+    Navigator.pushReplacementNamed(context, '/dishes$suffix');
+  }
+
   void _open(DishPreview row) {
     Navigator.pushNamed(context, '/dish', arguments: {'dish_id': row.id});
   }
@@ -212,9 +219,19 @@ class _DishesScreenState extends State<DishesScreen> {
                       BoardButton(label: state.t('dishes.reset'), onPressed: _resetFilters),
                     ],
                   )
-                : _stateLine(widget.query.trim().isNotEmpty
-                    ? state.t('dishes.noMatches', {'q': widget.query})
-                    : state.t('dishes.emptyCatalog'))
+                : widget.query.trim().isNotEmpty
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _stateLine(state.t('dishes.noMatches', {'q': widget.query})),
+                          BoardButton(
+                            key: const ValueKey('clear-search'),
+                            label: state.t('dishes.clearSearch'),
+                            onPressed: _clearSearch,
+                          ),
+                        ],
+                      )
+                    : _stateLine(state.t('dishes.emptyCatalog'))
           else
             LayoutBuilder(builder: (context, constraints) {
               final wide = constraints.maxWidth >= 640;

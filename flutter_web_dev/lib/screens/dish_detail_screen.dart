@@ -19,6 +19,23 @@ class DishDetailScreen extends StatefulWidget {
   State<DishDetailScreen> createState() => _DishDetailScreenState();
 }
 
+List<IngredientRef> orderIngredientsByAmounts(
+  List<IngredientRef> ingredients,
+  List<Map<String, dynamic>> amounts,
+) {
+  final rank = <String, int>{};
+  for (var index = 0; index < amounts.length; index += 1) {
+    final id = amounts[index]['ingredient_id'];
+    if (id != null && '$id'.isNotEmpty) {
+      rank['$id'] = index;
+    }
+  }
+  final listed = ingredients.where((item) => rank.containsKey(item.id)).toList()
+    ..sort((a, b) => rank[a.id]!.compareTo(rank[b.id]!));
+  final unlisted = ingredients.where((item) => !rank.containsKey(item.id)).toList();
+  return [...listed, ...unlisted];
+}
+
 class _DishDetailScreenState extends State<DishDetailScreen> {
   DishPost? _post;
   List<IngredientRef> _ingredients = const [];
@@ -119,7 +136,7 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
       setState(() {
         _post = post;
         _points = post.points;
-        _ingredients = ingredients;
+        _ingredients = orderIngredientsByAmounts(ingredients, post.ingredientAmounts);
         _comments = comments;
       });
       final resolvedDishId = post.dishId.isNotEmpty ? post.dishId : widget.dishId;

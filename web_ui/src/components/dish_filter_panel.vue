@@ -107,7 +107,7 @@ export default {
 </script>
 
 <template>
-  <details ref="panel" class="relative" @toggle="onToggle">
+  <details ref="panel" @toggle="onToggle">
     <summary
       class="btn inline-flex items-center gap-2 cursor-pointer list-none"
       :aria-label="count ? t('dishes.filtersActive', { count }) : t('dishes.filters')"
@@ -123,7 +123,7 @@ export default {
     </summary>
 
     <div
-      class="absolute left-0 lg:left-auto lg:right-0 z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border p-4"
+      class="absolute right-0 z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border p-4"
       style="background: var(--board-raised); border-color: var(--board-line)"
     >
       <p class="font-bold mb-3">{{ t('dishes.filtersTitle') }}</p>

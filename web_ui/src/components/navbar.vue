@@ -111,7 +111,16 @@ export default {
           {{ t('nav.signOut') }}
         </button>
         <router-link v-else to="/signup" class="btn btn-quiet account-signout">{{ t('nav.signUp') }}</router-link>
-        <router-link v-if="auth.isAdmin" to="/admin" class="btn btn-quiet admin-link" :title="t('admin.title')">{{ t('admin.title') }}</router-link>
+        <router-link
+          v-if="auth.isAdmin"
+          to="/admin"
+          class="btn btn-quiet account-link admin-link"
+          :aria-label="t('admin.title')"
+          :title="t('admin.title')"
+        >
+          <font-awesome-icon :icon="['fas', 'gear']" />
+          <span class="admin-label">{{ t('admin.title') }}</span>
+        </router-link>
       </div>
 
       <nav class="header-nav" aria-label="Main">

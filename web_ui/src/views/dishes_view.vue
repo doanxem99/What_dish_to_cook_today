@@ -144,7 +144,7 @@ export default {
 
 <template>
   <section class="board py-6">
-    <div class="flex flex-wrap items-start justify-between gap-3">
+    <div class="relative flex flex-wrap items-start justify-between gap-3">
       <div>
         <h1 class="board-title">{{ heading }}</h1>
         <p class="board-sub">{{ t('dishes.subtitle') }}</p>

@@ -8,6 +8,7 @@ import 'package:http/testing.dart';
 import 'package:what_dish_to_cook_today/api/api_client.dart';
 import 'package:what_dish_to_cook_today/app.dart';
 import 'package:what_dish_to_cook_today/i18n/i18n.dart';
+import 'package:what_dish_to_cook_today/widgets/dish_filter_sheet.dart';
 
 const _catalogue = {
   'dishes.title': 'Dishes',
@@ -16,6 +17,7 @@ const _catalogue = {
   'dishes.needs': 'Needs: {list}',
   'nav.home': 'Home',
   'dishes.noMatches': 'No matches for {q}',
+  'dishes.clearSearch': 'Clear search',
   'dishes.emptyCatalog': 'The catalog is empty.',
   'dishes.view': 'View',
   'dishes.listView': 'List view',
@@ -210,5 +212,32 @@ void main() {
     expect(last.queryParameters['cuisine'], 'thai');
     expect(last.queryParameters['max_time'], '30');
     expect(find.text('2'), findsOneWidget);
+  });
+
+  test('a non-default sort counts as an active filter and the default does not', () {
+    expect(const DishFilters().activeCount, 0);
+    expect(const DishFilters(cuisine: 'thai', maxTime: 30, sort: 'name').activeCount, 3);
+    expect(const DishFilters(cuisine: 'thai', maxTime: 30, sort: 'match').activeCount, 2);
+  });
+
+  testWidgets('a keyword empty state clears the search', (tester) async {
+    tester.view.physicalSize = const Size(390, 900);
+    tester.view.devicePixelRatio = 1;
+    final requests = <Uri>[];
+    await tester.pumpWidget(_app(requests: requests));
+    await tester.pumpAndSettle();
+
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator).first);
+    navigator.pushNamed('/dishes?q=nosuchdish');
+    await tester.pumpAndSettle();
+
+    expect(find.text('No matches for nosuchdish'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('clear-search')));
+    await tester.pumpAndSettle();
+
+    final last = requests.last;
+    expect(last.path, '/api/dish/selection/');
+    expect(last.queryParameters['q'], isNull);
+    expect(find.text('No matches for nosuchdish'), findsNothing);
   });
 }

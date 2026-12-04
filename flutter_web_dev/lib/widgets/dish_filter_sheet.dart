@@ -66,6 +66,7 @@ class DishFilters {
     if (cookable) count += 1;
     if (missing != null) count += 1;
     if (photo) count += 1;
+    if (sort != 'match') count += 1;
     return count;
   }
 

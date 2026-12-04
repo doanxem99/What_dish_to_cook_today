@@ -487,8 +487,9 @@ main {
     gap: 6px;
 }
 
-/*Signed in below 1024: the Cookbook link stays an icon, the label returns with the desktop header*/
-.cookbook-label {
+/*Signed in below 1024: the Cookbook and Administration links keep an icon and their label returns on desktop*/
+.cookbook-label,
+.admin-label {
     display: none;
 }
 
@@ -655,6 +656,7 @@ main {
         padding: 0 10px;
     }
     .cookbook-label,
+    .admin-label,
     .account-name,
     .account-signout {
         display: inline-flex;
