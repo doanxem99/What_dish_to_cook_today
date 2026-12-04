@@ -63,7 +63,7 @@ export default {
     <ul v-else-if="visible.length" class="rail-row mt-3">
       <li v-for="row in visible" :key="row.id" class="rail-item">
         <router-link class="rail-card" :to="{ path: '/dish_detail', query: { dish_id: row.id } }">
-          <img v-if="row.profile_image" class="rail-image" :src="thumb(row.profile_image, 640)" :srcset="thumbSrcSet(row.profile_image, 320)" sizes="(min-width: 1024px) 341px, (min-width: 640px) 45vw, 140px" alt="" loading="lazy" decoding="async" width="140" height="96" @error="thumbError($event, row.profile_image)" />
+          <img v-if="row.profile_image" class="rail-image" :src="thumb(row.profile_image, 640)" :srcset="thumbSrcSet(row.profile_image, 320)" sizes="(min-width: 1080px) 341px, calc((100vw - 88px) / 3)" alt="" loading="lazy" decoding="async" width="140" height="96" @error="thumbError($event, row.profile_image)" />
           <span class="rail-name">{{ localName(row) }}</span>
         </router-link>
       </li>
