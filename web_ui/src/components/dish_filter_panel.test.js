@@ -23,6 +23,7 @@ describe('dish filter panel', () => {
         expect(html).toContain('dishes.missingTwo')
         expect(html).toContain('>3</span>')
         expect(html).toContain('dishes.filtersActive')
+        expect(html).toContain('common.close')
     })
 
     test('marks the chosen cuisine and keeps the default copy when nothing is active', async () => {
@@ -37,7 +38,7 @@ describe('dish filter panel', () => {
 
     test('Escape closes an open panel and returns focus to the trigger', () => {
         const summary = { focus: vi.fn() }
-        const context = { $refs: { panel: { open: true, querySelector: () => summary } } }
+        const context = { $refs: { panel: { open: true, querySelector: () => summary } }, closePanel: DishFilterPanel.methods.closePanel }
         DishFilterPanel.methods.onEscape.call(context, { key: 'Enter' })
         expect(context.$refs.panel.open).toBe(true)
         expect(summary.focus).not.toHaveBeenCalled()

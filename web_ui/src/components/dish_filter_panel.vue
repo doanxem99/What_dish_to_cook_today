@@ -70,6 +70,10 @@ export default {
     onEscape(event) {
       //Escape closes the overlay; the trigger keeps focus reachable through the summary
       if (event.key !== 'Escape' || !this.$refs.panel || !this.$refs.panel.open) return
+      this.closePanel()
+    },
+    closePanel() {
+      if (!this.$refs.panel) return
       this.$refs.panel.open = false
       const summary = this.$refs.panel.querySelector('summary')
       if (summary) summary.focus()
@@ -126,7 +130,15 @@ export default {
       class="absolute right-0 z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] max-h-[min(32rem,70dvh)] overflow-y-auto overscroll-contain rounded-2xl border p-4 [@media(max-height:760px)]:fixed [@media(max-height:760px)]:top-16 [@media(max-height:760px)]:right-4 [@media(max-height:760px)]:mt-0"
       style="background: var(--board-raised); border-color: var(--board-line)"
     >
-      <p class="font-bold mb-3">{{ t('dishes.filtersTitle') }}</p>
+      <div class="flex items-center justify-between mb-3">
+        <p class="font-bold">{{ t('dishes.filtersTitle') }}</p>
+        <button
+          type="button"
+          class="btn"
+          :aria-label="t('common.close')"
+          @click="closePanel"
+        >{{ t('common.close') }}</button>
+      </div>
 
       <div role="group" :aria-label="t('dishes.cuisine')" class="mb-3">
         <span class="eyebrow">{{ t('dishes.cuisine') }}</span>
