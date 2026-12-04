@@ -313,18 +313,20 @@ const getViewerDishState = async function(req, dishPost) {
 };
 
 // Rewritten with async/await
-const getDishPostDetail = async function(_dishPostId, req) {
+const getDishPostDetail = async function(_dishPostId, req, countView) {
     try {
         const response = await database.collections.DishPost.findById(
             _dishPostId,
             "name name_vi dish_id user_id is_best_post date_time points ingredients short_detail short_detail_vi profile_image images servings nutrition ingredient_amounts display_blocks"
         );
 
-        // Update views count
-        await database.collections.DishPost.updateOne(
-            { _id: _dishPostId },
-            { $inc: { views: 1 } }
-        );
+        // Update views count; a caller that only needs the post says count_view=0
+        if (countView) {
+            await database.collections.DishPost.updateOne(
+                { _id: _dishPostId },
+                { $inc: { views: 1 } }
+            );
+        }
 
         const data = response ? response.toObject() : null;
         if (data && data.user_id) {
@@ -470,7 +472,8 @@ router.get('/get_dish/:dish_id', async function(req, res) {
 });
 
 router.get('/get_dish_post/:dish_post_id', async function(req, res) {
-    const result = await getDishPostDetail(req.params.dish_post_id, req);
+    //count_view=0 is for lookups that must not inflate the post's view count
+    const result = await getDishPostDetail(req.params.dish_post_id, req, req.query.count_view !== '0');
     res.status(200).send(result);
 });
 

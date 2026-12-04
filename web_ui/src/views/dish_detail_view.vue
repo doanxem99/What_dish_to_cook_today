@@ -9,6 +9,7 @@ import { creditLine } from '../assets/js/photo_credit.js'
 import { setPageTitle } from '../assets/js/page_title.js'
 
 export default {
+  emits: ['dish-context'],
   data() {
     return {
       post: null,
@@ -86,6 +87,7 @@ export default {
     async load() {
       this.loading = true
       this.pageError = false
+      this.$emit('dish-context', '')
       try {
         let post = null
         if (this.$route.query.dish_id) {
@@ -102,6 +104,8 @@ export default {
         this.post = post
         this.votePoints = post && post.points ? post.points : 0
         this.seedViewerState(post)
+        //The Ask panel gets the open dish from here instead of asking for the post again.
+        this.$emit('dish-context', this.dishId || '')
         if (post) {
           await Promise.all([this.loadComments(), this.loadIngredients(), this.loadOwnPost(), this.loadSaved()])
         }

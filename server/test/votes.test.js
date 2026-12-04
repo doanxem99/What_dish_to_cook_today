@@ -9,7 +9,7 @@ process.env.JWT_SECRET = 'test-secret';
 
 //Stub the database module so the router can load without MongoDB
 const connectionPath = require.resolve('../config/database/connection');
-const writes = { creates: 0, deletes: 0 };
+const writes = { creates: 0, deletes: 0, views: 0 };
 let existingVote = null;
 let cookedRow = null;
 let cookedReadFails = false;
@@ -36,7 +36,7 @@ require.cache[connectionPath] = {
             Role: { find: async () => [{ name: 'user' }] },
             DishPost: {
                 findById: async () => (postExists ? dishPostRow() : null),
-                updateOne: async () => ({ acknowledged: true }),
+                updateOne: async () => { writes.views++; return { acknowledged: true }; },
                 findByIdAndUpdate: async (id, update) => {
                     //Array form is the floored decrement; object form is $inc
                     const delta = Array.isArray(update) ? -1 : update.$inc.points;
@@ -99,7 +99,7 @@ async function vote(withToken) {
     }
 }
 
-async function getPost(withToken) {
+async function getPost(withToken, query = '') {
     const app = express();
     app.use(express.json());
     app.use(cookieParser());
@@ -114,7 +114,7 @@ async function getPost(withToken) {
             headers.cookie = `token=${jwt.sign({ id: 'u1' }, process.env.JWT_SECRET, { expiresIn: 60 })}`;
         }
         const response = await fetch(
-            `http://127.0.0.1:${server.address().port}/api/dish/profile/get_dish_post/p1`,
+            `http://127.0.0.1:${server.address().port}/api/dish/profile/get_dish_post/p1${query}`,
             { headers }
         );
         return { status: response.status, body: await response.json() };
@@ -170,6 +170,28 @@ test('a failed state read still answers the post with null viewer fields', async
     assert.strictEqual(body.data.viewer_voted, null);
     assert.strictEqual(body.data.viewer_cooked, null);
     cookedReadFails = false;
+});
+
+test('a post read counts a view by default', async () => {
+    existingVote = null;
+    writes.views = 0;
+
+    const { status, body } = await getPost(true);
+
+    assert.strictEqual(status, 200);
+    assert.strictEqual(body.data._id, 'p1');
+    assert.strictEqual(writes.views, 1);
+});
+
+test('count_view=0 returns the post without counting a view', async () => {
+    existingVote = null;
+    writes.views = 0;
+
+    const { status, body } = await getPost(false, '?count_view=0');
+
+    assert.strictEqual(status, 200);
+    assert.strictEqual(body.data._id, 'p1');
+    assert.strictEqual(writes.views, 0);
 });
 
 test('first vote creates the row and increments the real counter', async () => {

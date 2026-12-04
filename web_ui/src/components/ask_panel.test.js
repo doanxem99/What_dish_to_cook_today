@@ -125,6 +125,33 @@ describe('ask assistant format and i18n parity', () => {
     expect(dishIdFromPost(null)).toBe('')
   })
 
+  it('prefers the dish the page already loaded over a post lookup', () => {
+    const dish = '64b000000000000000000002'
+    const post = '64b000000000000000000001'
+    const context = {
+      $route: { path: '/dish_detail', query: { dish_post_id: post } },
+      openDishId: '',
+      postDishId: '',
+      postDishIdFor: ''
+    }
+
+    expect(AskPanel.computed.dishId.call(context)).toBe('')
+    context.openDishId = dish
+    expect(AskPanel.computed.dishId.call(context)).toBe(dish)
+
+    context.$route = { path: `/cook/${dish}`, params: { dishId: dish } }
+    context.openDishId = ''
+    expect(AskPanel.computed.dishId.call(context)).toBe(dish)
+
+    //A fallback resolved for another post must not leak onto this page.
+    context.$route = { path: '/dish_detail', query: { dish_post_id: post } }
+    context.postDishId = dish
+    context.postDishIdFor = '64b000000000000000000009'
+    expect(AskPanel.computed.dishId.call(context)).toBe('')
+    context.postDishIdFor = post
+    expect(AskPanel.computed.dishId.call(context)).toBe(dish)
+  })
+
   it('closes on Escape with focus on the body, which releases the scroll lock', () => {
     const closePanel = vi.fn()
     const escape = { key: 'Escape', preventDefault: vi.fn() }

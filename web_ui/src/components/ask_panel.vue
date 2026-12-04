@@ -41,6 +41,10 @@ const historyMessage = (entry) => ({
 const isAbort = error => Boolean(error && (error.name === 'AbortError' || error.code === 20))
 
 export default {
+  //The open dish of the current page, provided by the view that loaded it.
+  props: {
+    openDishId: { type: String, default: '' }
+  },
   data() {
     return {
       open: false,
@@ -62,6 +66,7 @@ export default {
       lastFocus: null,
       previousOverflow: '',
       postDishId: '',
+      postDishIdFor: '',
       modes: ASK_MODES,
       capabilities: CAPABILITIES
     }
@@ -72,8 +77,13 @@ export default {
     auth() { return useAuthStore() },
     pantry() { return usePantryStore() },
     signedOut() { return !this.auth.isLogin },
-    //A dish detail page opened by post id fetches its parent dish once; the route id wins.
-    dishId() { return dishIdFromRoute(this.$route) || this.postDishId },
+    //The route id wins, then the dish the page already loaded, then a post page's own fallback.
+    dishId() {
+      const routeId = dishIdFromRoute(this.$route)
+      if (routeId) return routeId
+      if (this.openDishId) return this.openDishId
+      return dishPostIdFromRoute(this.$route) === this.postDishIdFor ? this.postDishId : ''
+    },
     quotaReached() {
       return Boolean(this.quota && Number(this.quota.remaining) <= 0)
     },
@@ -90,11 +100,6 @@ export default {
   },
   mounted() {
     window.addEventListener('ask:open', this.openPanel)
-    this.resolveDishPost()
-  },
-  watch: {
-    //Client-side navigation changes the open dish without remounting the panel.
-    $route() { this.resolveDishPost() }
   },
   beforeUnmount() {
     window.removeEventListener('ask:open', this.openPanel)
@@ -130,6 +135,10 @@ export default {
       if (!this.signedOut && !this.loaded && !this.loadingState) {
         this.loadState()
       }
+      //Only when the page could not hand over its dish: resolve the post once, without a view.
+      if (!this.dishId) {
+        this.resolveDishPost()
+      }
       this.$nextTick(() => {
         const input = this.$refs.input
         if (input && !input.disabled) {
@@ -157,18 +166,18 @@ export default {
       event.preventDefault()
       this.closePanel()
     },
-    //The open dish is a fact the server cannot see. A post page sends only the post id, so it
-    //is resolved once here and passed with the chat request.
+    //The open dish is a fact the server cannot see. Only used when the page passed no dish id;
+    //count_view=0 keeps this lookup out of the post's view count.
     async resolveDishPost() {
       const postId = dishPostIdFromRoute(this.$route)
-      if (!postId) {
-        this.postDishId = ''
+      if (!postId || this.postDishIdFor === postId) {
         return
       }
       try {
-        const answer = await api.get(`/api/dish/profile/get_dish_post/${postId}`)
+        const answer = await api.get(`/api/dish/profile/get_dish_post/${postId}?count_view=0`)
         if (dishPostIdFromRoute(this.$route) !== postId) return
         this.postDishId = dishIdFromPost(answer)
+        this.postDishIdFor = postId
       } catch (error) {
         //No dish context beats a wrong one; the answer then keeps its no-dish path.
       }
