@@ -89,11 +89,12 @@ Widget _app() {
   );
 }
 
-ApiClient _sectionClient() {
+ApiClient _sectionClient({List<Uri>? requests, List<Map<String, dynamic>>? popularRows}) {
   const headers = {'content-type': 'application/json; charset=utf-8'};
   Map<String, dynamic> envelope(dynamic data) => {'isSuccess': true, 'data': data};
 
   return ApiClient('http://test', client: MockClient((request) async {
+    requests?.add(request.url);
     final path = request.url.path;
     if (path == '/api/catalog/stats') {
       return http.Response(json.encode(envelope({
@@ -118,7 +119,7 @@ ApiClient _sectionClient() {
         ])), 200, headers: headers);
       }
       if (cuisine == null) {
-        return http.Response(json.encode(envelope([
+        return http.Response(json.encode(envelope(popularRows ?? [
           {'id': 'p1', 'name': 'Warm dish', 'points': 1},
           {'id': 'p2', 'name': 'Hot dish', 'points': 4},
           {'id': 'p3', 'name': 'Zero dish', 'points': 0},
@@ -167,9 +168,10 @@ void main() {
   testWidgets('rails, catalog counts and the vote-ranked row read the real payloads', (tester) async {
     tester.view.physicalSize = const Size(1280, 2400);
     tester.view.devicePixelRatio = 1;
+    final requests = <Uri>[];
     await tester.pumpWidget(BoardApp(
       catalogues: {'en': I18n(_sectionCatalogue), 'vi': I18n(const {})},
-      api: _sectionClient(),
+      api: _sectionClient(requests: requests),
     ));
     await tester.pumpAndSettle();
 
@@ -192,5 +194,31 @@ void main() {
       tester.getTopLeft(find.text('Hot dish')).dy,
       lessThan(tester.getTopLeft(find.text('Cold dish')).dy),
     );
+
+    //The home page must not ask for the full board or the full cuisine lists
+    final rails = requests.where((url) =>
+        url.path == '/api/dish/selection/' && url.queryParameters.containsKey('cuisine'));
+    expect(rails.length, 5);
+    expect(rails.every((url) => url.queryParameters['limit'] == '3'), isTrue);
+
+    final popular = requests.singleWhere((url) => url.queryParameters['sort'] == 'votes');
+    expect(popular.queryParameters['limit'], '3');
+  });
+
+  testWidgets('hides Most voted when no dish has a vote', (tester) async {
+    tester.view.physicalSize = const Size(1280, 2400);
+    tester.view.devicePixelRatio = 1;
+    await tester.pumpWidget(BoardApp(
+      catalogues: {'en': I18n(_sectionCatalogue), 'vi': I18n(const {})},
+      api: _sectionClient(popularRows: [
+        {'id': 'z1', 'name': 'Zero one', 'points': 0},
+        {'id': 'z2', 'name': 'Zero two', 'points': 0},
+        {'id': 'z3', 'name': 'Zero three', 'points': 0},
+      ]),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Most voted'), findsNothing);
+    expect(find.text('Zero one'), findsNothing);
   });
 }

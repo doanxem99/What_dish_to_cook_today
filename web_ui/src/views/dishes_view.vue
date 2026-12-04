@@ -267,6 +267,10 @@ export default {
             class="w-full h-36 shrink-0 object-cover"
             :src="image(row.profile_image)"
             alt=""
+            loading="lazy"
+            decoding="async"
+            width="480"
+            height="144"
           />
           <div class="p-3 flex-1 min-h-0 flex flex-col">
             <div class="flex items-center gap-2 min-w-0">

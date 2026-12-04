@@ -150,7 +150,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final loaded = <String, List<DishPreview>>{for (final cuisine in _cuisines) cuisine: const <DishPreview>[]};
     await Future.wait(_cuisines.map((cuisine) async {
       try {
-        final payload = await AppScope.of(context).api.getJson('/api/dish/selection/?cuisine=$cuisine&sort=name');
+        final payload = await AppScope.of(context).api.getJson('/api/dish/selection/?cuisine=$cuisine&limit=3&sort=name');
         loaded[cuisine] = DishPreview.listFromJson(payload);
       } catch (_) {
         //An empty rail is a state, not a crash.
@@ -164,12 +164,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _loadPopular() async {
     try {
-      final payload = await AppScope.of(context).api.getJson('/api/dish/selection/');
+      final payload = await AppScope.of(context).api.getJson('/api/dish/selection/?sort=votes&limit=3');
       if (!mounted) {
         return;
       }
-      //Votes live on the best post; the row is ranked by them and says so.
-      final rows = DishPreview.listFromJson(payload)..sort((a, b) => b.points.compareTo(a.points));
+      //Votes live on the best post; the server ranks and caps the rows.
+      final rows = DishPreview.listFromJson(payload).where((row) => row.points > 0);
       setState(() => _popular
         ..clear()
         ..addAll(rows.take(3)));

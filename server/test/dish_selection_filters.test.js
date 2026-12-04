@@ -16,7 +16,8 @@ const dishes = [
 
 //The unknown-time row comes first so sorting cannot pass by accident
 const posts = [
-    { dish_id: 'd4', ingredients: ['i9'], short_detail: 'Unknown dish', profile_image: 'public/gallery/mystery.jpg', points: 7 },
+    //d4 ties d3 on points but comes first here, so a stable points sort would reverse the name order
+    { dish_id: 'd4', ingredients: ['i9'], short_detail: 'Unknown dish', profile_image: 'public/gallery/mystery.jpg', points: 12 },
     { dish_id: 'd2', ingredients: ['i4', 'i5'], short_detail: 'Sichuan tofu', profile_image: '', points: 0 },
     { dish_id: 'd3', ingredients: ['i6', 'i7', 'i8'], short_detail: 'Beef pho', profile_image: 'public/gallery/pho-bo.jpg', points: 12 },
     { dish_id: 'd1', ingredients: ['i1', 'i2', 'i3'], short_detail: 'Thai noodles', profile_image: 'public/gallery/pad-thai.jpg', points: 7 },
