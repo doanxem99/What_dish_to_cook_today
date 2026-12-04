@@ -123,7 +123,7 @@ export default {
     </summary>
 
     <div
-      class="absolute right-0 z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-18rem)] overflow-y-auto overscroll-contain rounded-2xl border p-4"
+      class="absolute right-0 z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] max-h-[min(32rem,70dvh)] overflow-y-auto overscroll-contain rounded-2xl border p-4 [@media(max-height:760px)]:fixed [@media(max-height:760px)]:top-16 [@media(max-height:760px)]:right-4 [@media(max-height:760px)]:mt-0"
       style="background: var(--board-raised); border-color: var(--board-line)"
     >
       <p class="font-bold mb-3">{{ t('dishes.filtersTitle') }}</p>
