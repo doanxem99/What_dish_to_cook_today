@@ -198,6 +198,7 @@ class BoardImage extends StatelessWidget {
   const BoardImage({
     super.key,
     required this.url,
+    this.fallback = '',
     this.width,
     this.height,
     this.fit = BoxFit.cover,
@@ -205,6 +206,9 @@ class BoardImage extends StatelessWidget {
   });
 
   final String url;
+
+  ///Used when [url] fails to load, so a broken thumbnail still shows the stored photo.
+  final String fallback;
   final double? width;
   final double? height;
   final BoxFit fit;
@@ -228,7 +232,18 @@ class BoardImage extends StatelessWidget {
         width: width,
         height: height,
         fit: fit,
-        errorBuilder: (context, error, stack) => placeholder,
+        errorBuilder: (context, error, stack) {
+          if (fallback.isEmpty || fallback == url) {
+            return placeholder;
+          }
+          return Image.network(
+            fallback,
+            width: width,
+            height: height,
+            fit: fit,
+            errorBuilder: (context, error, stack) => placeholder,
+          );
+        },
       ),
     );
   }

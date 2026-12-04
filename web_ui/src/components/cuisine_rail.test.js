@@ -45,6 +45,9 @@ describe('cuisine rail', () => {
         expect(html).toContain('decoding="async"')
         expect(html).toContain('width="140"')
         expect(html).toContain('height="96"')
+        expect(html).toContain('src="http://localhost:3000/api/image/thumb?path=public%2Fgallery%2Fa.jpg&amp;w=640"')
+        expect(html).toContain('srcset="http://localhost:3000/api/image/thumb?path=public%2Fgallery%2Fa.jpg&amp;w=320 320w, http://localhost:3000/api/image/thumb?path=public%2Fgallery%2Fa.jpg&amp;w=640 640w"')
+        expect(html).toContain('sizes="(min-width: 1080px) 341px, calc((100vw - 88px) / 3)"')
     })
 
     test('says so when a cuisine has no dish yet', async () => {

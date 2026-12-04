@@ -89,7 +89,12 @@ class _HomemadeScreenState extends State<HomemadeScreen> {
                           padding: const EdgeInsets.all(8),
                           child: Row(
                             children: [
-                              BoardImage(url: state.api.imageUrl(row.image), width: 44, height: 44),
+                              BoardImage(
+                                url: state.api.thumbUrl(row.image, 160),
+                                fallback: state.api.imageUrl(row.image),
+                                width: 44,
+                                height: 44,
+                              ),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Column(

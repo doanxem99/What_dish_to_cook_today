@@ -162,7 +162,12 @@ class _CuisinesScreenState extends State<CuisinesScreen> {
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   child: Row(
                     children: [
-                      BoardImage(url: state.api.imageUrl(row.image), width: 56, height: 40),
+                      BoardImage(
+                        url: state.api.thumbUrl(row.image, 160),
+                        fallback: state.api.imageUrl(row.image),
+                        width: 56,
+                        height: 40,
+                      ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(

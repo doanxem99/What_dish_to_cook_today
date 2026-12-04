@@ -246,7 +246,7 @@ class _DishesScreenState extends State<DishesScreen> {
                     for (final row in _rows)
                       SizedBox(
                         width: cardWidth,
-                        child: _gridCard(row, state, tokens, cardHeight),
+                        child: _gridCard(row, state, tokens, cardHeight, cardWidth),
                       ),
                   ],
                 );
@@ -400,6 +400,7 @@ class _DishesScreenState extends State<DishesScreen> {
   }
 
   Widget _listRow(DishPreview row, AppState state, BoardTokens tokens, bool wide) {
+    final api = AppScope.of(context).api;
     return Container(
       key: ValueKey('row-${row.id}'),
       decoration: BoxDecoration(border: Border(bottom: BorderSide(color: tokens.line))),
@@ -422,7 +423,8 @@ class _DishesScreenState extends State<DishesScreen> {
               ),
               const SizedBox(width: 8),
               BoardImage(
-                url: AppScope.of(context).api.imageUrl(row.image),
+                url: api.thumbUrl(row.image, 160),
+                fallback: api.imageUrl(row.image),
                 width: 44,
                 height: 44,
               ),
@@ -471,8 +473,9 @@ class _DishesScreenState extends State<DishesScreen> {
     );
   }
 
-  Widget _gridCard(DishPreview row, AppState state, BoardTokens tokens, double height) {
+  Widget _gridCard(DishPreview row, AppState state, BoardTokens tokens, double height, double cardWidth) {
     final detail = row.detail(state.locale);
+    final api = AppScope.of(context).api;
     return SizedBox(
       height: height,
       child: Container(
@@ -488,7 +491,12 @@ class _DishesScreenState extends State<DishesScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              BoardImage(url: AppScope.of(context).api.imageUrl(row.image), width: double.infinity, height: 144),
+              BoardImage(
+                url: api.thumbUrl(row.image, (cardWidth * 2).round()),
+                fallback: api.imageUrl(row.image),
+                width: double.infinity,
+                height: 144,
+              ),
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.all(12),

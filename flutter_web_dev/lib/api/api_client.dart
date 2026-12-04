@@ -71,6 +71,19 @@ class ApiClient {
     final withSlash = normalised.startsWith('/') ? normalised.substring(1) : normalised;
     return '$_base/$withSlash';
   }
+
+  ///Card-sized copy of a stored image. Widths the route cannot render snap to the nearest allowed one.
+  String thumbUrl(String path, [int width = 160]) {
+    if (path.isEmpty) {
+      return '';
+    }
+    final snapped = _thumbWidths.reduce((a, b) => (width - a).abs() <= (width - b).abs() ? a : b);
+    final normalised = path.replaceAll('\\', '/');
+    final stored = normalised.startsWith('/') ? normalised.substring(1) : normalised;
+    return '$_base/api/image/thumb?path=${Uri.encodeComponent(stored)}&w=$snapped';
+  }
+
+  static const _thumbWidths = [160, 320, 480, 640, 960];
 }
 
 class ApiException implements Exception {

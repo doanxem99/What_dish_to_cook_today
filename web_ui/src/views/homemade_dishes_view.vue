@@ -14,6 +14,17 @@ export default {
   mounted() { this.load() },
   methods: {
     image(path) { return serverInfo.getImage(path, 'dish') },
+    thumb(path, width) { return serverInfo.getThumb(path, width) },
+    thumbSrcSet(path, width) { return serverInfo.getThumbSrcSet(path, width) },
+    //A blocked or failed thumb keeps the card usable by falling back to the stored photo once.
+    thumbError(event, path) {
+      const img = event.target
+      if (img.dataset.fallback) return
+      img.dataset.fallback = '1'
+      img.removeAttribute('srcset')
+      img.removeAttribute('sizes')
+      img.src = this.image(path)
+    },
     localName(item) {
       return (this.locale === 'vi' && item.name_vi) ? item.name_vi : item.name
     },
@@ -49,7 +60,7 @@ export default {
     <ul v-else class="mt-4 ruled">
       <li v-for="row in rows" :key="row.id" class="row-line">
         <router-link class="flex items-center gap-4 p-2" :to="{ path: '/dish_detail', query: { dish_id: row.id } }">
-          <img v-if="row.profile_image" class="w-12 h-12 object-cover rounded" :src="image(row.profile_image)" alt="" />
+          <img v-if="row.profile_image" class="w-12 h-12 object-cover rounded" :src="thumb(row.profile_image, 320)" :srcset="thumbSrcSet(row.profile_image, 160)" sizes="48px" alt="" @error="thumbError($event, row.profile_image)" />
           <span class="flex-1">
             <span class="block font-bold">{{ localName(row) }}</span>
             <span class="block text-sm" style="color: var(--board-dim)">

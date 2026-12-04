@@ -154,6 +154,37 @@ Creating a post for a pair that already exists edits the existing post instead
 Allowed extensions: `png`, `jpg`, `jpeg`. Maximum size 5 MB. The file starts in the temporary
 folder and is moved to its final folder by the profile create/update routes.
 
+## Images — `/api/image/thumb`
+
+| Method | Path | Query | Answer |
+|---|---|---|---|
+| GET | `/thumb` | `path` (required), `w` (optional) | image bytes; `{isSuccess:false, detail}` on failure |
+
+`path` is a stored path relative to `server/`, such as `public/pictures/dish.jpg` or
+`public/gallery/...`. It must start with `public/` and resolve inside `server/public`; a traversal
+attempt answers 400. `w` is the target width in pixels and must be one of `160`, `320`, `480`,
+`640`, `960`; it defaults to `480`. Any other value answers 400 with
+`w must be one of 160, 320, 480, 640, 960`.
+
+The thumbnail keeps the source aspect ratio and is never upscaled beyond the source width. When
+the request's `Accept` header contains `image/webp` with a non-zero quality the answer is WebP
+quality 78; otherwise it is JPEG quality 80. The response carries `Content-Type` matching the
+format, `Vary: Accept` and `Cache-Control: public, max-age=31536000, immutable`.
+
+| Status | When |
+|---|---|
+| 200 | thumbnail bytes |
+| 400 | `path` missing, not under `public/`, or `w` not one of the five widths |
+| 404 | source file does not exist |
+| 422 | source is not a decodable image, or larger than 40 megapixels |
+| 503 | render queue full; retry later |
+
+The source is checked before the cache is read, so a deleted source answers 404 even while its
+old thumb is on disk. Cache files are written on first request to `server/public/.thumbs/` and
+keyed by a hash of the normalised stored path, width, format and source modification time, so
+replacing a photo yields a new key and fresh bytes. Nothing evicts the old files yet; see
+[docs/KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+
 ## Translation — `/api/translate`
 
 | Method | Path | Body | Answer |

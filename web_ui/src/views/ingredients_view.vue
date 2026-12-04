@@ -37,6 +37,17 @@ export default {
       return (this.locale === 'vi' && item.name_vi) ? item.name_vi : item.name
     },
     image(path) { return serverInfo.getImage(path, 'ingredient') },
+    thumb(path, width) { return serverInfo.getThumb(path, width) },
+    thumbSrcSet(path, width) { return serverInfo.getThumbSrcSet(path, width) },
+    //A blocked or failed thumb keeps the card usable by falling back to the stored photo once.
+    thumbError(event, path) {
+      const img = event.target
+      if (img.dataset.fallback) return
+      img.dataset.fallback = '1'
+      img.removeAttribute('srcset')
+      img.removeAttribute('sizes')
+      img.src = this.image(path)
+    },
     async search() {
       this.loading = true
       this.failed = false
@@ -90,7 +101,7 @@ export default {
               class="flex items-center gap-3 sm:gap-4 p-2"
               :to="{ path: '/ingredient_detail', query: { ingredient_id: item.id } }"
             >
-              <img v-if="item.profile_image" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 object-cover rounded" :src="image(item.profile_image)" alt="" />
+              <img v-if="item.profile_image" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 object-cover rounded" :src="thumb(item.profile_image, 320)" :srcset="thumbSrcSet(item.profile_image, 160)" sizes="(min-width: 640px) 48px, 44px" alt="" @error="thumbError($event, item.profile_image)" />
               <span class="flex-1 min-w-0">
                 <span class="block font-bold truncate">{{ localName(item) }}</span>
                 <span class="block text-xs sm:text-sm truncate" style="color: var(--board-dim)">

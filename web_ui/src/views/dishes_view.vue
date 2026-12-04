@@ -82,6 +82,18 @@ export default {
       return (this.locale === 'vi' && row.short_detail_vi) ? row.short_detail_vi : (row.short_detail || '')
     },
     image(path) { return serverInfo.getImage(path, 'dish') },
+    thumb(path, width) { return serverInfo.getThumb(path, width) },
+    thumbSrcSet(path, width) { return serverInfo.getThumbSrcSet(path, width) },
+    //A blocked or failed thumb keeps the card usable by falling back to the stored photo once.
+    //The stored path is the flag, so a new image path can fall back again after a row's photo changes.
+    thumbError(event, path) {
+      const img = event.target
+      if (img.dataset.fallback === path) return
+      img.dataset.fallback = path
+      img.removeAttribute('srcset')
+      img.removeAttribute('sizes')
+      img.src = this.image(path)
+    },
     setView(view) {
       this.view = view
       try { localStorage.setItem(VIEW_KEY, view) } catch (error) { /* session only */ }
@@ -236,12 +248,15 @@ export default {
           <img
             v-if="row.profile_image"
             class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 object-cover rounded"
-            :src="image(row.profile_image)"
+            :src="thumb(row.profile_image, 320)"
+            :srcset="thumbSrcSet(row.profile_image, 160)"
+            sizes="(min-width: 640px) 48px, 44px"
             alt=""
             loading="lazy"
             decoding="async"
             width="48"
             height="48"
+            @error="thumbError($event, row.profile_image)"
           />
           <span class="flex-1 min-w-0">
             <span class="block font-bold truncate">{{ localName(row) }}</span>
@@ -265,12 +280,15 @@ export default {
           <img
             v-if="row.profile_image"
             class="w-full h-36 shrink-0 object-cover"
-            :src="image(row.profile_image)"
+            :src="thumb(row.profile_image, 960)"
+            :srcset="thumbSrcSet(row.profile_image, 480)"
+            sizes="(min-width: 1080px) 340px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             alt=""
             loading="lazy"
             decoding="async"
             width="480"
             height="144"
+            @error="thumbError($event, row.profile_image)"
           />
           <div class="p-3 flex-1 min-h-0 flex flex-col">
             <div class="flex items-center gap-2 min-w-0">

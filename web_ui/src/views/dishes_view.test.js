@@ -19,8 +19,7 @@ function view(query) {
 }
 
 describe('dishes view keyword empty state', () => {
-  it('clears only the keyword and keeps the chosen filters', () => {
-    const context = view({ q: 'pho', cuisine: 'thai', sort: 'name', photo: '1' })
+  it('clears only the keyword and keeps the chosen filters', () => {    const context = view({ q: 'pho', cuisine: 'thai', sort: 'name', photo: '1' })
 
     DishesView.methods.clearSearch.call(context)
 
@@ -39,5 +38,22 @@ describe('dishes view keyword empty state', () => {
       path: '/dishes',
       query: { max_time: '30' }
     })
+  })
+})
+
+describe('dishes view thumbnail fallback', () => {
+  it('drops srcset and loads the stored photo when a thumb fails once', () => {
+    const img = {
+      dataset: {},
+      src: 'http://localhost:3000/api/image/thumb?path=public%2Fgallery%2Fa.jpg&w=160',
+      removeAttribute: vi.fn()
+    }
+    const context = { image: path => `http://localhost:3000/${path}` }
+
+    DishesView.methods.thumbError.call(context, { target: img }, 'public/gallery/a.jpg')
+    DishesView.methods.thumbError.call(context, { target: img }, 'public/gallery/a.jpg')
+
+    expect(img.removeAttribute.mock.calls).toEqual([['srcset'], ['sizes']])
+    expect(img.src).toBe('http://localhost:3000/public/gallery/a.jpg')
   })
 })
