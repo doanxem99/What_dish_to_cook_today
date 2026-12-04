@@ -40,6 +40,11 @@ re-reading the codebase.
   English. Next increment of plan 2. Entry links now exist from dish and ingredient detail.
 - **The display face is not self-hosted.** `theme.css` asks for `Be Vietnam Pro` and falls back to
   the system sans; the woff2 needs adding before the typography matches the direction.
+- **The thumbnail cache has no eviction or size cap.** `server/public/.thumbs/` grows with every
+  stored path, width and format combination that is requested, and nothing deletes old entries.
+  Deleting or replacing an original leaves an unreachable cache file behind until the folder is
+  cleared. Add a scheduled cleanup or move the cache to an object store with a lifecycle rule
+  before the folder matters.
 - **No "used in" list on ingredient detail.** It needs an endpoint that answers which dishes include
   the ingredient; deferred rather than faked.
 - **Votes are not reflected on the board.** `get_best_dish_post` and selection previews rank by
