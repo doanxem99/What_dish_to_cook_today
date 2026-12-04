@@ -36,13 +36,17 @@ export default {
         const storedPath = _relativePath.replace(/\\/g, '/');
         return this.serverUrl + 'api/image/thumb?path=' + encodeURIComponent(storedPath) + '&w=' + width;
     },
-    //The next allowed width is the 2x candidate; 960 stays 960 because the route never upscales.
+    //The next allowed width is the 2x candidate; 960 has no larger width, so it stays a single candidate.
     getThumbSrcSet : function(_relativePath, _baseWidth){
         if (!_relativePath) {
             return '';
         }
         const width = thumbWidth(_baseWidth);
         const next = NEXT_THUMB_WIDTH[width];
-        return this.getThumb(_relativePath, width) + ' ' + width + 'w, ' + this.getThumb(_relativePath, next) + ' ' + next + 'w';
+        const base = this.getThumb(_relativePath, width) + ' ' + width + 'w';
+        if (next === width) {
+            return base;
+        }
+        return base + ', ' + this.getThumb(_relativePath, next) + ' ' + next + 'w';
     },
 }

@@ -3,6 +3,7 @@ const assert = require('node:assert');
 const fs = require('fs-extra');
 const os = require('os');
 const path = require('path');
+const zlib = require('node:zlib');
 const { once } = require('node:events');
 const express = require('express');
 
@@ -110,6 +111,17 @@ test('thumbnailPath is a stable hash with the format extension', () => {
     assert.notStrictEqual(webp, thumbnails.thumbnailPath(serverRoot, 'public/pictures/dish.jpg', 480, 'webp'));
 });
 
+test('thumbnailPath ignores trailing slashes and moves with the source version', () => {
+    const plain = thumbnails.thumbnailPath(serverRoot, 'public/pictures/dish.jpg', 320, 'webp');
+    assert.strictEqual(plain, thumbnails.thumbnailPath(serverRoot, 'public/pictures/dish.jpg/', 320, 'webp'));
+    assert.strictEqual(plain, thumbnails.thumbnailPath(serverRoot, 'public/pictures/dish.jpg///', 320, 'webp'));
+    assert.notStrictEqual(plain, thumbnails.thumbnailPath(serverRoot, 'public/pictures/dish.jpg', 320, 'webp', 1700000000000));
+    assert.notStrictEqual(
+        thumbnails.thumbnailPath(serverRoot, 'public/pictures/dish.jpg', 320, 'webp', 1700000000000),
+        thumbnails.thumbnailPath(serverRoot, 'public/pictures/dish.jpg', 320, 'webp', 1700000000001)
+    );
+});
+
 test('every allowed width returns a WebP at that width with a long cache header', async () => {
     for (const width of WIDTHS) {
         const response = await thumb(`path=public/pictures/dish.jpg&w=${width}`, 'image/webp');
@@ -138,6 +150,12 @@ test('a JPEG client gets a JPEG thumbnail', async () => {
     const metadata = await sharpOriginal(Buffer.from(await response.arrayBuffer())).metadata();
     assert.strictEqual(metadata.format, 'jpeg');
     assert.strictEqual(metadata.width, 320);
+});
+
+test('image/webp;q=0 is a client that does not accept WebP', async () => {
+    const response = await thumb('path=public/pictures/dish.jpg&w=320', 'image/webp;q=0');
+    assert.strictEqual(response.status, 200);
+    assert.strictEqual(response.headers.get('content-type'), 'image/jpeg');
 });
 
 test('a width outside the allowed list is a 400', async () => {
@@ -192,6 +210,82 @@ test('a source smaller than the width is never enlarged', async () => {
     assert.strictEqual(response.status, 200);
     const metadata = await sharpOriginal(Buffer.from(await response.arrayBuffer())).metadata();
     assert.strictEqual(metadata.width, 100);
+});
+
+//A tiny 8-bit greyscale PNG of any size: zeros compress to a few KB, so the test does not allocate a huge raster.
+function solidPng(_width, _height) {
+    const chunk = (_type, _data) => {
+        const head = Buffer.alloc(8);
+        head.writeUInt32BE(_data.length, 0);
+        head.write(_type, 4, 'ascii');
+        const crc = Buffer.alloc(4);
+        crc.writeUInt32BE(zlib.crc32(Buffer.concat([head.subarray(4), _data])) >>> 0, 0);
+        return Buffer.concat([head, _data, crc]);
+    };
+    const header = Buffer.alloc(13);
+    header.writeUInt32BE(_width, 0);
+    header.writeUInt32BE(_height, 4);
+    header[8] = 8;
+    header[9] = 0;
+    const raw = Buffer.alloc((_width + 1) * _height);
+    return Buffer.concat([
+        Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+        chunk('IHDR', header),
+        chunk('IDAT', zlib.deflateSync(raw, { level: 9 })),
+        chunk('IEND', Buffer.alloc(0))
+    ]);
+}
+
+test('an image above the decode pixel limit is a 422 and creates no cache file', async () => {
+    const storedPath = 'public/gallery/huge.png';
+    //6500x6500 is 42.25 MP, above the 40 MP limit.
+    await fs.outputFile(path.join(serverRoot, 'public', 'gallery', 'huge.png'), solidPng(6500, 6500));
+    const before = cacheFiles().length;
+    const response = await thumb(`path=${encodeURIComponent(storedPath)}&w=320`, 'image/webp');
+    assert.strictEqual(response.status, 422);
+    const body = await response.json();
+    assert.strictEqual(body.isSuccess, false);
+    assert.match(body.detail, /too large/i);
+    assert.strictEqual(cacheFiles().length, before);
+});
+
+test('replacing a source changes its cache key and serves the new bytes', async () => {
+    const storedPath = 'public/gallery/version.png';
+    const sourcePath = path.join(serverRoot, 'public', 'gallery', 'version.png');
+    await fs.copy(path.join(serverRoot, 'public', 'gallery', 'small.png'), sourcePath);
+    const filesBefore = cacheFiles().length;
+
+    const first = await thumb(`path=${encodeURIComponent(storedPath)}&w=320`, 'image/webp');
+    assert.strictEqual(first.status, 200);
+    const firstBytes = Buffer.from(await first.arrayBuffer());
+
+    await fs.outputFile(sourcePath, await sharpOriginal({
+        create: { width: 400, height: 300, channels: 3, background: { r: 240, g: 10, b: 10 } }
+    }).png().toBuffer());
+    //A future mtime makes the version change explicit even on a coarse filesystem clock.
+    await fs.utimes(sourcePath, new Date(), new Date(Date.now() + 5000));
+
+    const second = await thumb(`path=${encodeURIComponent(storedPath)}&w=320`, 'image/webp');
+    assert.strictEqual(second.status, 200);
+    const secondBytes = Buffer.from(await second.arrayBuffer());
+    assert.notDeepStrictEqual(secondBytes, firstBytes);
+    assert.strictEqual(cacheFiles().length - filesBefore, 2);
+});
+
+test('deleting a source makes its cached thumb a 404', async () => {
+    const storedPath = 'public/gallery/vanishing.png';
+    const sourcePath = path.join(serverRoot, 'public', 'gallery', 'vanishing.png');
+    await fs.copy(path.join(serverRoot, 'public', 'gallery', 'small.png'), sourcePath);
+    const first = await thumb(`path=${encodeURIComponent(storedPath)}&w=160`, 'image/webp');
+    assert.strictEqual(first.status, 200);
+    const filesBefore = cacheFiles().length;
+
+    await fs.remove(sourcePath);
+    const response = await thumb(`path=${encodeURIComponent(storedPath)}&w=160`, 'image/webp');
+    assert.strictEqual(response.status, 404);
+    const body = await response.json();
+    assert.strictEqual(body.isSuccess, false);
+    assert.strictEqual(cacheFiles().length, filesBefore);
 });
 
 test('the second request for one URL is served from disk without resizing', async () => {

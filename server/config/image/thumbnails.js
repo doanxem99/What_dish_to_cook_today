@@ -13,6 +13,8 @@ const JPEG_QUALITY = 80;
 const FORMAT_EXTENSION = { webp: '.webp', jpeg: '.jpg' };
 const MAX_CONCURRENT_RENDERS = 2;
 const MAX_QUEUED_RENDERS = 8;
+//A 5 MB upload can decode to a gigapixel raster; refuse anything above 40 MP before the decode allocates.
+const MAX_INPUT_PIXELS = 40e6;
 
 //Sharp must not fan out per image while two renders already share the process.
 sharp.concurrency(1);
@@ -72,7 +74,7 @@ const parseWidth = function(_value) {
     return WIDTHS.includes(width) ? width : null;
 };
 
-const thumbnailPath = function(_serverRoot, _storedPath, _width, _format) {
+const thumbnailPath = function(_serverRoot, _storedPath, _width, _format, _version) {
     const extension = FORMAT_EXTENSION[_format];
     if (!extension) {
         throw thumbnailError('bad_format', 'Unknown thumbnail format ' + _format);
@@ -80,8 +82,10 @@ const thumbnailPath = function(_serverRoot, _storedPath, _width, _format) {
     const normalised = normaliseStoredPath(_storedPath);
     //Hash the resolved spelling so public/p/a.jpg, public/./p/a.jpg and public/p/../p/a.jpg share one file.
     const keyPath = normalised ? path.posix.normalize(normalised) : _storedPath;
+    //Trailing slashes are not part of the identity; a path and the same path with "/" must not split the cache.
+    const identity = keyPath.replace(/\/+$/, '');
     const key = crypto.createHash('sha256')
-        .update(keyPath + '|' + _width + '|' + _format)
+        .update(identity + '|' + _width + '|' + _format + '|' + (_version === undefined ? '' : _version))
         .digest('hex');
     return path.join(_serverRoot, 'public', CACHE_FOLDER, key + extension);
 };
@@ -96,12 +100,16 @@ const resolveSource = function(_serverRoot, _storedPath) {
 };
 
 const encodeThumbnail = function(_source, _width, _format) {
-    const pipeline = sharp(_source).rotate().resize({ width: _width, withoutEnlargement: true });
+    const pipeline = sharp(_source, { limitInputPixels: MAX_INPUT_PIXELS })
+        .rotate()
+        .resize({ width: _width, withoutEnlargement: true });
     return _format === 'webp'
         ? pipeline.webp({ quality: WEBP_QUALITY })
         : pipeline.jpeg({ quality: JPEG_QUALITY });
 };
 
+//The cache is keyed by the source mtime, so a replaced source lands on a new file and the old one
+//stays behind until the folder is cleared. A deleted source is a 404 before the cache is read.
 const renderOnce = async function(_source, _cachePath, _width, _format) {
     if (await fs.pathExists(_cachePath)) {
         if (!reportedHits.has(_cachePath)) {
@@ -109,19 +117,6 @@ const renderOnce = async function(_source, _cachePath, _width, _format) {
             console.log('Thumbnail cache hit: ' + path.basename(_cachePath));
         }
         return { path: _cachePath, cached: true };
-    }
-
-    let sourceStat;
-    try {
-        sourceStat = await fs.stat(_source);
-    } catch (error) {
-        if (error.code === 'ENOENT' || error.code === 'ENOTDIR') {
-            throw thumbnailError('missing_source', 'Source image not found');
-        }
-        throw error;
-    }
-    if (!sourceStat.isFile()) {
-        throw thumbnailError('not_image', 'Source is not an image file');
     }
 
     await fs.ensureDir(path.dirname(_cachePath));
@@ -133,6 +128,13 @@ const renderOnce = async function(_source, _cachePath, _width, _format) {
         await fs.rename(tempPath, _cachePath);
     } catch (error) {
         await fs.remove(tempPath).catch(() => {});
+        //The source can vanish between the stat and the decode.
+        if (error.code === 'ENOENT' || error.code === 'ENOTDIR') {
+            throw thumbnailError('missing_source', 'Source image not found');
+        }
+        if (/pixel limit/i.test(error.message || '')) {
+            throw thumbnailError('too_large', 'Source image is too large to decode safely (over 40 megapixels)');
+        }
         if (typeof error.code === 'string' && /^E[A-Z]+$/.test(error.code)) {
             throw error;
         }
@@ -148,16 +150,27 @@ const renderThumbnail = function(_serverRoot, _storedPath, _width, _format) {
     if (!source) {
         return Promise.reject(thumbnailError('bad_path', 'Path must stay inside public/'));
     }
-    const cachePath = thumbnailPath(_serverRoot, _storedPath, _width, _format);
+    //Stat before the cache lookup: a deleted source must 404 even while its old thumb still exists.
+    return fs.stat(source).then((sourceStat) => {
+        if (!sourceStat.isFile()) {
+            throw thumbnailError('not_image', 'Source is not an image file');
+        }
+        const cachePath = thumbnailPath(_serverRoot, _storedPath, _width, _format, sourceStat.mtimeMs);
 
-    const pending = inFlight.get(cachePath);
-    if (pending) {
-        return pending;
-    }
-    const job = renderOnce(source, cachePath, _width, _format)
-        .finally(() => inFlight.delete(cachePath));
-    inFlight.set(cachePath, job);
-    return job;
+        const pending = inFlight.get(cachePath);
+        if (pending) {
+            return pending;
+        }
+        const job = renderOnce(source, cachePath, _width, _format)
+            .finally(() => inFlight.delete(cachePath));
+        inFlight.set(cachePath, job);
+        return job;
+    }, (error) => {
+        if (error.code === 'ENOENT' || error.code === 'ENOTDIR') {
+            throw thumbnailError('missing_source', 'Source image not found');
+        }
+        throw error;
+    });
 };
 
 module.exports = {

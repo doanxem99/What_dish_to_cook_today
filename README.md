@@ -271,11 +271,13 @@ node scripts/fetch-catalog-images.mjs --doc-only         # regenerate the credit
 ```
 
 Cards request sized thumbnails from `GET /api/image/thumb` instead of the full photo. The server
-renders each one on first request, stores it in `server/public/.thumbs/` and serves it with a
-one-year immutable cache header. That folder is generated, ignored by git and safe to delete at any
-time; the next request rebuilds what it needs. Deleting or replacing an original photo leaves its
-cached thumbnails unreachable, because the cache key includes the stored path, so clear
-`server/public/.thumbs/` after such a change. The cache has no eviction or size cap yet.
+checks the original first: a missing photo answers 404, and a photo over 40 megapixels answers 422
+instead of being decoded. Otherwise it renders the thumb into `server/public/.thumbs/` on first
+request and serves it with a one-year immutable cache header. The cache key includes the source's
+modification time, so replacing a photo gives it a new key and the next request renders the new
+bytes; deleting a photo answers 404 even while its old thumb is still on disk. Superseded cache files
+are never removed, so clear `server/public/.thumbs/` when you want the space back. The folder is
+generated, ignored by git and safe to delete at any time. The cache has no eviction or size cap yet.
 
 Server backups land in `BACKUP_DIR` (`server/backups` locally, the `backup-data` volume in
 Compose). Each is `backup-YYYYMMDD-HHmmss.json.gz`, the newest 10 are kept, and the archive

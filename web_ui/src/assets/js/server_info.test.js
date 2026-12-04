@@ -36,6 +36,6 @@ describe('thumbnail helper', () => {
 
   it('never invents a width above 960', () => {
     const path = 'public/pictures/dishes/pho-bo.jpg'
-    expect(serverInfo.getThumbSrcSet(path, 960)).toBe(`${thumb(path, 960)} 960w, ${thumb(path, 960)} 960w`)
+    expect(serverInfo.getThumbSrcSet(path, 960)).toBe(`${thumb(path, 960)} 960w`)
   })
 })

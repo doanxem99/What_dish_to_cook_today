@@ -167,20 +167,22 @@ attempt answers 400. `w` is the target width in pixels and must be one of `160`,
 `w must be one of 160, 320, 480, 640, 960`.
 
 The thumbnail keeps the source aspect ratio and is never upscaled beyond the source width. When
-the request's `Accept` header contains `image/webp` the answer is WebP quality 78; otherwise it is
-JPEG quality 80. The response carries `Content-Type` matching the format, `Vary: Accept` and
-`Cache-Control: public, max-age=31536000, immutable`.
+the request's `Accept` header contains `image/webp` with a non-zero quality the answer is WebP
+quality 78; otherwise it is JPEG quality 80. The response carries `Content-Type` matching the
+format, `Vary: Accept` and `Cache-Control: public, max-age=31536000, immutable`.
 
 | Status | When |
 |---|---|
 | 200 | thumbnail bytes |
 | 400 | `path` missing, not under `public/`, or `w` not one of the five widths |
 | 404 | source file does not exist |
-| 422 | source exists but is not a decodable image |
+| 422 | source is not a decodable image, or larger than 40 megapixels |
 | 503 | render queue full; retry later |
 
-Cache files are written on first request to `server/public/.thumbs/` and keyed by a hash of the
-normalised stored path, width and format. Nothing evicts them yet; see
+The source is checked before the cache is read, so a deleted source answers 404 even while its
+old thumb is on disk. Cache files are written on first request to `server/public/.thumbs/` and
+keyed by a hash of the normalised stored path, width, format and source modification time, so
+replacing a photo yields a new key and fresh bytes. Nothing evicts the old files yet; see
 [docs/KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 
 ## Translation — `/api/translate`

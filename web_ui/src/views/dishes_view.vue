@@ -85,10 +85,11 @@ export default {
     thumb(path, width) { return serverInfo.getThumb(path, width) },
     thumbSrcSet(path, width) { return serverInfo.getThumbSrcSet(path, width) },
     //A blocked or failed thumb keeps the card usable by falling back to the stored photo once.
+    //The stored path is the flag, so a new image path can fall back again after a row's photo changes.
     thumbError(event, path) {
       const img = event.target
-      if (img.dataset.fallback) return
-      img.dataset.fallback = '1'
+      if (img.dataset.fallback === path) return
+      img.dataset.fallback = path
       img.removeAttribute('srcset')
       img.removeAttribute('sizes')
       img.src = this.image(path)
@@ -249,7 +250,7 @@ export default {
             class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 object-cover rounded"
             :src="thumb(row.profile_image, 320)"
             :srcset="thumbSrcSet(row.profile_image, 160)"
-            sizes="48px"
+            sizes="(min-width: 640px) 48px, 44px"
             alt=""
             loading="lazy"
             decoding="async"

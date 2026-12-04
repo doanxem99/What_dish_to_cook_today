@@ -4,8 +4,28 @@ const { parseWidth, renderThumbnail } = require('../../config/image/thumbnails')
 
 const CACHE_HEADER = 'public, max-age=31536000, immutable';
 
+//Parse the q value of an explicit image/webp entry: "image/webp;q=0" means no WebP.
+const acceptsWebp = function(_header) {
+    if (typeof _header !== 'string') {
+        return false;
+    }
+    for (const entry of _header.toLowerCase().split(',')) {
+        const parts = entry.split(';');
+        if (parts[0].trim() !== 'image/webp') {
+            continue;
+        }
+        const quality = parts.slice(1).map(part => part.trim()).find(part => part.startsWith('q='));
+        if (!quality) {
+            return true;
+        }
+        const value = Number(quality.slice(2));
+        return Number.isFinite(value) ? value > 0 : true;
+    }
+    return false;
+};
+
 const formatForRequest = function(_request) {
-    return (_request.headers.accept || '').toLowerCase().includes('image/webp') ? 'webp' : 'jpeg';
+    return acceptsWebp(_request.headers.accept) ? 'webp' : 'jpeg';
 };
 
 const fail = function(_response, _status, _detail) {
@@ -38,6 +58,9 @@ module.exports = function createImageRouter(_options) {
                 return fail(res, 404, error.message);
             }
             if (error.code === 'not_image') {
+                return fail(res, 422, error.message);
+            }
+            if (error.code === 'too_large') {
                 return fail(res, 422, error.message);
             }
             if (error.code === 'busy') {
