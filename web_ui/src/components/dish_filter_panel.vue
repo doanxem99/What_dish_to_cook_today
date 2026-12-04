@@ -130,15 +130,13 @@ export default {
       class="absolute right-0 z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] max-h-[min(32rem,70dvh)] overflow-y-auto overscroll-contain rounded-2xl border p-4 [@media(max-height:760px)]:fixed [@media(max-height:760px)]:top-16 [@media(max-height:760px)]:right-4 [@media(max-height:760px)]:mt-0"
       style="background: var(--board-raised); border-color: var(--board-line)"
     >
-      <div class="flex items-center justify-between mb-3">
-        <p class="font-bold">{{ t('dishes.filtersTitle') }}</p>
-        <button
-          type="button"
-          class="btn"
-          :aria-label="t('common.close')"
-          @click="closePanel"
-        >{{ t('common.close') }}</button>
-      </div>
+      <p class="font-bold mb-3 pr-8">{{ t('dishes.filtersTitle') }}</p>
+      <button
+        type="button"
+        class="icon-btn absolute right-1.5 top-1.5"
+        :aria-label="t('common.close')"
+        @click="closePanel"
+      ><font-awesome-icon :icon="['fas', 'xmark']" aria-hidden="true" /></button>
 
       <div role="group" :aria-label="t('dishes.cuisine')" class="mb-3">
         <span class="eyebrow">{{ t('dishes.cuisine') }}</span>
