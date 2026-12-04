@@ -247,9 +247,9 @@ export default {
           <img
             v-if="row.profile_image"
             class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 object-cover rounded"
-            :src="thumb(row.profile_image, 160)"
+            :src="thumb(row.profile_image, 320)"
             :srcset="thumbSrcSet(row.profile_image, 160)"
-            sizes="96px"
+            sizes="48px"
             alt=""
             loading="lazy"
             decoding="async"
@@ -279,9 +279,9 @@ export default {
           <img
             v-if="row.profile_image"
             class="w-full h-36 shrink-0 object-cover"
-            :src="thumb(row.profile_image, 480)"
+            :src="thumb(row.profile_image, 960)"
             :srcset="thumbSrcSet(row.profile_image, 480)"
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1080px) 340px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             alt=""
             loading="lazy"
             decoding="async"

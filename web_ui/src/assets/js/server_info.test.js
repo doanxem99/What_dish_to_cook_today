@@ -8,6 +8,11 @@ describe('thumbnail helper', () => {
     expect(serverInfo.getThumb('public/pictures/dishes/pho bo.jpg', 320)).toBe(thumb('public/pictures/dishes/pho bo.jpg', 320))
   })
 
+  it('encodes spaces and Vietnamese characters literally', () => {
+    expect(serverInfo.getThumb('public/pictures/dishes/phở bò.jpg', 320))
+      .toBe(`${serverInfo.serverUrl}api/image/thumb?path=public%2Fpictures%2Fdishes%2Fph%E1%BB%9F%20b%C3%B2.jpg&w=320`)
+  })
+
   it('normalises backslashes before encoding', () => {
     expect(serverInfo.getThumb('public\\pictures\\dishes\\pho-bo.jpg', 160)).toBe(thumb('public/pictures/dishes/pho-bo.jpg', 160))
   })
@@ -26,6 +31,7 @@ describe('thumbnail helper', () => {
     expect(serverInfo.getThumbSrcSet(path, 160)).toBe(`${thumb(path, 160)} 160w, ${thumb(path, 320)} 320w`)
     expect(serverInfo.getThumbSrcSet(path, 320)).toBe(`${thumb(path, 320)} 320w, ${thumb(path, 640)} 640w`)
     expect(serverInfo.getThumbSrcSet(path, 480)).toBe(`${thumb(path, 480)} 480w, ${thumb(path, 960)} 960w`)
+    expect(serverInfo.getThumbSrcSet(path, 640)).toBe(`${thumb(path, 640)} 640w, ${thumb(path, 960)} 960w`)
   })
 
   it('never invents a width above 960', () => {
