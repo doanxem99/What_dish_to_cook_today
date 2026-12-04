@@ -41,6 +41,26 @@ describe('dish detail saved state', () => {
   })
 })
 
+describe('dish detail viewer state', () => {
+  it('seeds voted and cooked from the post answer', () => {
+    const context = { voted: false, cooked: false }
+
+    DishDetailView.methods.seedViewerState.call(context, { viewer_voted: true, viewer_cooked: true })
+
+    expect(context.voted).toBe(true)
+    expect(context.cooked).toBe(true)
+  })
+
+  it('keeps the default labels for a guest or a failed read', () => {
+    const context = { voted: false, cooked: false }
+
+    DishDetailView.methods.seedViewerState.call(context, { viewer_voted: null, viewer_cooked: null })
+
+    expect(context.voted).toBe(false)
+    expect(context.cooked).toBe(false)
+  })
+})
+
 describe('dish detail ingredient order', () => {
   const ingredient = (id, name) => ({ id, name })
 

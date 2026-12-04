@@ -136,6 +136,9 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
       setState(() {
         _post = post;
         _points = post.points;
+        //The server already stores this reader's vote and today's cooked row.
+        _voted = post.viewerVoted == true;
+        _cooked = post.viewerCooked == true;
         _ingredients = orderIngredientsByAmounts(ingredients, post.ingredientAmounts);
         _comments = comments;
       });

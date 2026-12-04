@@ -101,6 +101,7 @@ export default {
         }
         this.post = post
         this.votePoints = post && post.points ? post.points : 0
+        this.seedViewerState(post)
         if (post) {
           await Promise.all([this.loadComments(), this.loadIngredients(), this.loadOwnPost(), this.loadSaved()])
         }
@@ -113,6 +114,12 @@ export default {
       } finally {
         this.loading = false
       }
+    },
+    //The server answers the reader's own state; null means guest or a failed read, so the
+    //labels keep their default instead of showing an error.
+    seedViewerState(post) {
+      if (post && post.viewer_voted != null) this.voted = post.viewer_voted === true
+      if (post && post.viewer_cooked != null) this.cooked = post.viewer_cooked === true
     },
     async loadComments() {
       try {

@@ -1,5 +1,6 @@
 <script>
 import { aiApi, askAvailable } from '../api/ai'
+import { api } from '../api'
 import { useAuthStore } from '../assets/store/auth_store'
 import { usePantryStore } from '../assets/store/pantry_store'
 import { useI18n } from '../i18n'
@@ -7,7 +8,9 @@ import {
   ASK_MODES,
   actionLink,
   citationHref,
+  dishIdFromPost,
   dishIdFromRoute,
+  dishPostIdFromRoute,
   errorStateKey,
   mergeCitations,
   modeChip,
@@ -58,6 +61,7 @@ export default {
       controller: null,
       lastFocus: null,
       previousOverflow: '',
+      postDishId: '',
       modes: ASK_MODES,
       capabilities: CAPABILITIES
     }
@@ -68,7 +72,8 @@ export default {
     auth() { return useAuthStore() },
     pantry() { return usePantryStore() },
     signedOut() { return !this.auth.isLogin },
-    dishId() { return dishIdFromRoute(this.$route) },
+    //A dish detail page opened by post id fetches its parent dish once; the route id wins.
+    dishId() { return dishIdFromRoute(this.$route) || this.postDishId },
     quotaReached() {
       return Boolean(this.quota && Number(this.quota.remaining) <= 0)
     },
@@ -85,9 +90,15 @@ export default {
   },
   mounted() {
     window.addEventListener('ask:open', this.openPanel)
+    this.resolveDishPost()
+  },
+  watch: {
+    //Client-side navigation changes the open dish without remounting the panel.
+    $route() { this.resolveDishPost() }
   },
   beforeUnmount() {
     window.removeEventListener('ask:open', this.openPanel)
+    window.removeEventListener('keydown', this.onEscape)
     this.releaseScroll()
   },
   methods: {
@@ -113,6 +124,8 @@ export default {
         this.lastFocus = document.activeElement
         this.previousOverflow = document.body.style.overflow
         document.body.style.overflow = 'hidden'
+        //Escape must work even when focus sits on the body, outside the panel subtree.
+        window.addEventListener('keydown', this.onEscape)
       }
       if (!this.signedOut && !this.loaded && !this.loadingState) {
         this.loadState()
@@ -131,12 +144,34 @@ export default {
       if (!this.open) return
       this.stop()
       this.open = false
+      window.removeEventListener('keydown', this.onEscape)
       this.releaseScroll()
       this.$nextTick(() => {
         if (this.lastFocus && typeof this.lastFocus.focus === 'function') {
           this.lastFocus.focus()
         }
       })
+    },
+    onEscape(event) {
+      if (!event || event.key !== 'Escape') return
+      event.preventDefault()
+      this.closePanel()
+    },
+    //The open dish is a fact the server cannot see. A post page sends only the post id, so it
+    //is resolved once here and passed with the chat request.
+    async resolveDishPost() {
+      const postId = dishPostIdFromRoute(this.$route)
+      if (!postId) {
+        this.postDishId = ''
+        return
+      }
+      try {
+        const answer = await api.get(`/api/dish/profile/get_dish_post/${postId}`)
+        if (dishPostIdFromRoute(this.$route) !== postId) return
+        this.postDishId = dishIdFromPost(answer)
+      } catch (error) {
+        //No dish context beats a wrong one; the answer then keeps its no-dish path.
+      }
     },
     releaseScroll() {
       document.body.style.overflow = this.previousOverflow || ''
@@ -357,7 +392,6 @@ export default {
   <div
     v-if="open"
     class="ask-layer"
-    @keydown.esc.stop.prevent="closePanel"
     @keydown.tab="trapFocus"
   >
     <div class="ask-backdrop" @click="closePanel"></div>

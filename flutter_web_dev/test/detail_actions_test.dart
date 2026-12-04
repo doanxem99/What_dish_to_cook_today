@@ -46,7 +46,7 @@ http.Response _ok(Object body) {
       headers: {'content-type': 'application/json; charset=utf-8'});
 }
 
-ApiClient _api({List<String>? calls, bool signedIn = false, bool withComment = false, bool failComment = false, List<Map<String, dynamic>>? bodies}) {
+ApiClient _api({List<String>? calls, bool signedIn = false, bool withComment = false, bool failComment = false, List<Map<String, dynamic>>? bodies, bool votedBefore = false, bool cookedBefore = false}) {
   var comments = <Map<String, dynamic>>[
     if (withComment) {'id': 'c1', 'username': 'demo', 'body': 'Lovely broth', 'is_mine': true}
   ];
@@ -71,6 +71,8 @@ ApiClient _api({List<String>? calls, bool signedIn = false, bool withComment = f
           'short_detail': 'Broth',
           'profile_image': '',
           'points': 5,
+          'viewer_voted': votedBefore,
+          'viewer_cooked': cookedBefore,
           'ingredients': [],
           'display_blocks': []
         }
@@ -168,6 +170,18 @@ void main() {
 
     expect(calls, contains('POST /api/dish/profile/comment/p1'));
     expect(find.text('Lovely broth'), findsOneWidget);
+  });
+
+  testWidgets('a returning cook sees the stored vote and cooked labels before any tap', (tester) async {
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1;
+    final state = _state(_api(signedIn: true, votedBefore: true, cookedBefore: true));
+    await state.refreshAccount();
+    await _pump(tester, state);
+
+    expect(find.text('Voted'), findsOneWidget);
+    expect(find.text('Cooked today'), findsOneWidget);
+    expect(find.text('5'), findsOneWidget);
   });
 
   testWidgets('a vote toggles and shows the new count', (tester) async {

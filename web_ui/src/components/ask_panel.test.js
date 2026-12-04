@@ -1,7 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { describe, expect, it } from 'vitest'
-import { citationHref, dishIdFromRoute, modeChip, parseSseBuffer, parseSseChunk, validateMessageInput } from './ask_format.js'
+import { describe, expect, it, vi } from 'vitest'
+import { citationHref, dishIdFromPost, dishIdFromRoute, dishPostIdFromRoute, modeChip, parseSseBuffer, parseSseChunk, validateMessageInput } from './ask_format.js'
+import AskPanel from './ask_panel.vue'
 
 const catalogueDir = path.resolve(process.cwd(), '../server/public/i18n')
 const read = lang => JSON.parse(fs.readFileSync(path.join(catalogueDir, `${lang}.json`), 'utf8'))
@@ -101,5 +102,39 @@ describe('ask assistant format and i18n parity', () => {
     expect(dishIdFromRoute({ path: '/dish_detail', query: { dish_id: 'javascript:alert(1)' } })).toBe('')
     expect(dishIdFromRoute({ path: '/dishes', query: { dish_id: id } })).toBe('')
     expect(dishIdFromRoute(null)).toBe('')
+  })
+
+  it('takes the dish id from the cook route and the post id from a post page', () => {
+    const id = '64b000000000000000000001'
+    expect(dishIdFromRoute({ path: `/cook/${id}`, params: { dishId: id } })).toBe(id)
+    expect(dishIdFromRoute({ path: '/cook/not-an-id', params: { dishId: 'not-an-id' } })).toBe('')
+    expect(dishPostIdFromRoute({ path: '/dish_detail', query: { dish_post_id: id } })).toBe(id)
+    expect(dishPostIdFromRoute({ path: '/dish_detail', query: { dish_id: id } })).toBe('')
+    expect(dishPostIdFromRoute({ path: '/dish_detail', query: { dish_post_id: 'javascript:alert(1)' } })).toBe('')
+    expect(dishPostIdFromRoute({ path: `/cook/${id}`, params: { dishId: id } })).toBe('')
+    expect(dishPostIdFromRoute(null)).toBe('')
+  })
+
+  it('resolves a post answer to its parent dish id and refuses anything else', () => {
+    const id = '64b000000000000000000001'
+    expect(dishIdFromPost({ status: 0, data: { _id: 'p1', dish_id: id } })).toBe(id)
+    expect(dishIdFromPost({ dish_id: id })).toBe(id)
+    expect(dishIdFromPost({ data: { dish_id: 'unused' } })).toBe('')
+    expect(dishIdFromPost({ data: { dish_id: 'javascript:alert(1)' } })).toBe('')
+    expect(dishIdFromPost({ data: null })).toBe('')
+    expect(dishIdFromPost(null)).toBe('')
+  })
+
+  it('closes on Escape with focus on the body, which releases the scroll lock', () => {
+    const closePanel = vi.fn()
+    const escape = { key: 'Escape', preventDefault: vi.fn() }
+    AskPanel.methods.onEscape.call({ closePanel }, escape)
+    expect(escape.preventDefault).toHaveBeenCalled()
+    expect(closePanel).toHaveBeenCalled()
+
+    const other = { key: 'Enter', preventDefault: vi.fn() }
+    AskPanel.methods.onEscape.call({ closePanel }, other)
+    expect(other.preventDefault).not.toHaveBeenCalled()
+    expect(closePanel).toHaveBeenCalledTimes(1)
   })
 })

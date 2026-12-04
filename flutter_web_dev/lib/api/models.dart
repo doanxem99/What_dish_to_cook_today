@@ -85,6 +85,9 @@ int _number(dynamic value) {
   return int.tryParse(_text(value)) ?? 0;
 }
 
+//null means a guest or a failed state read; the button then keeps its default label.
+bool? _flag(dynamic value) => value is bool ? value : null;
+
 class IngredientRef {
   const IngredientRef({
     required this.id,
@@ -293,6 +296,8 @@ class DishPost {
     this.points = 0,
     this.ingredientIds = const [],
     this.imageCredit,
+    this.viewerVoted,
+    this.viewerCooked,
   });
 
   final String id;
@@ -313,6 +318,8 @@ class DishPost {
   final int points;
   final List<String> ingredientIds;
   final Map<String, String>? imageCredit;
+  final bool? viewerVoted;
+  final bool? viewerCooked;
 
   factory DishPost.fromJson(dynamic json, {String fallbackName = ''}) {
     if (json is! Map) {
@@ -343,6 +350,8 @@ class DishPost {
           ? ingredientIds.map(_ingredientId).where((item) => item.isNotEmpty).toList()
           : [],
       imageCredit: _credit(json['image_credit']),
+      viewerVoted: _flag(json['viewer_voted']),
+      viewerCooked: _flag(json['viewer_cooked']),
     );
   }
 
