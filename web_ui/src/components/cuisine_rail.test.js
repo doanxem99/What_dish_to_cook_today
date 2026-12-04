@@ -38,6 +38,15 @@ describe('cuisine rail', () => {
         expect(html).toContain('Dish 1')
     })
 
+    test('defers photos below the fold and reserves their space', async () => {
+        const html = await renderRail({ rows: rows.map(row => ({ ...row, profile_image: 'public/gallery/a.jpg' })) })
+
+        expect(html).toContain('loading="lazy"')
+        expect(html).toContain('decoding="async"')
+        expect(html).toContain('width="140"')
+        expect(html).toContain('height="96"')
+    })
+
     test('says so when a cuisine has no dish yet', async () => {
         const html = await renderRail({ rows: [] })
 

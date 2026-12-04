@@ -52,7 +52,7 @@ export default {
     <ul v-else-if="visible.length" class="rail-row mt-3">
       <li v-for="row in visible" :key="row.id" class="rail-item">
         <router-link class="rail-card" :to="{ path: '/dish_detail', query: { dish_id: row.id } }">
-          <img v-if="row.profile_image" class="rail-image" :src="image(row.profile_image)" alt="" loading="lazy" />
+          <img v-if="row.profile_image" class="rail-image" :src="image(row.profile_image)" alt="" loading="lazy" decoding="async" width="140" height="96" />
           <span class="rail-name">{{ localName(row) }}</span>
         </router-link>
       </li>

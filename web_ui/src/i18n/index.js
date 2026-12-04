@@ -1,6 +1,7 @@
 import { ref } from 'vue'
 
 const catalogs = { en: {}, vi: {} }
+const inFlight = {}
 const locale = ref('en')
 
 //Pure translator, also used by the tests: English first, then the key itself.
@@ -22,15 +23,21 @@ export async function loadCatalog(language) {
     if (catalogs[language] && Object.keys(catalogs[language]).length > 0) {
         return catalogs[language]
     }
-    try {
-        const response = await fetch(`/public/i18n/${language}.json`)
-        if (response.ok) {
-            catalogs[language] = await response.json()
-        }
-    } catch (error) {
-        //Keep an empty catalog; the translator falls back to English, then to the key
+    if (inFlight[language]) {
+        return inFlight[language]
     }
-    return catalogs[language]
+    inFlight[language] = (async () => {
+        try {
+            const response = await fetch(`/public/i18n/${language}.json`)
+            if (response.ok) {
+                catalogs[language] = await response.json()
+            }
+        } catch (error) {
+            //Keep an empty catalog; the translator falls back to English, then to the key
+        }
+        return catalogs[language]
+    })().finally(() => { delete inFlight[language] })
+    return inFlight[language]
 }
 
 function applyDocumentLanguage() {

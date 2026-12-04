@@ -238,6 +238,10 @@ export default {
             class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 object-cover rounded"
             :src="image(row.profile_image)"
             alt=""
+            loading="lazy"
+            decoding="async"
+            width="48"
+            height="48"
           />
           <span class="flex-1 min-w-0">
             <span class="block font-bold truncate">{{ localName(row) }}</span>

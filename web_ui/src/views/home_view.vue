@@ -104,7 +104,7 @@ export default {
     async loadRail(cuisine) {
       this.railState[cuisine] = 'loading'
       try {
-        const payload = await api.get(`/api/dish/selection/?cuisine=${cuisine}&sort=name`)
+        const payload = await api.get(`/api/dish/selection/?cuisine=${cuisine}&limit=3&sort=name`)
         this.rails = { ...this.rails, [cuisine]: payload && Array.isArray(payload.data) ? payload.data : [] }
         this.railState[cuisine] = 'ready'
       } catch (error) {
@@ -119,10 +119,10 @@ export default {
     },
     async loadPopular() {
       try {
-        //Votes live on the best post; the row is explicitly ranked by them, nothing else
-        const payload = await api.get('/api/dish/selection/')
+        //Votes live on the best post; the server ranks and caps the rows
+        const payload = await api.get('/api/dish/selection/?sort=votes&limit=3')
         const rows = payload && Array.isArray(payload.data) ? payload.data : []
-        this.popular = rows.slice().sort((a, b) => (b.points || 0) - (a.points || 0)).slice(0, 3)
+        this.popular = rows.filter(row => (row.points || 0) > 0)
       } catch (error) {
         this.popular = []
       }

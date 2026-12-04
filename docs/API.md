@@ -40,7 +40,7 @@ The payload is cached for the life of the process, so it changes only with a dep
 | GET | `/keyword/:keyword` | same, regex match on English or Vietnamese name, only dishes with a best post, max 24 after filters |
 
 Search accepts the same filter query as selection (`cuisine`, `max_time`, `min_time`, `cookable`,
-`missing`, `photo`, `sort`) plus optional `ingredient_ids`: pantry ids joined with `-`, so
+`missing`, `photo`, `sort`, `limit`) plus optional `ingredient_ids`: pantry ids joined with `-`, so
 `cookable` and `missing` mean the same as on the selection board.
 
 ### Selection — `/api/dish/selection`
@@ -62,7 +62,8 @@ Every route accepts the filter query, all combined with AND:
 | `cookable` | `1` or `true`: only dishes with no missing pantry ingredient |
 | `missing` | non-negative number: keep dishes missing at most this many ingredients |
 | `photo` | `1` or `true`: only dishes with a profile image |
-| `sort` | `match` (default, by pantry match), `quickest` (cook time, unknown last), or `name` |
+| `sort` | `match` (default, by pantry match), `quickest` (cook time, unknown last), `name`, or `votes` (points descending, then name) |
+| `limit` | integer 1–100: keep only the first rows after filtering and sorting; any other value is 400 |
 
 Bad filter input answers `400 {isSuccess:false, detail}`, not the route's usual 500.
 A dish with no catalog metadata (a user-created dish) has `cuisine` and `cook_time_minutes` null,
