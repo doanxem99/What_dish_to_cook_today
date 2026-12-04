@@ -169,11 +169,19 @@ attempt answers 400. `w` is the target width in pixels and must be one of `160`,
 The thumbnail keeps the source aspect ratio and is never upscaled beyond the source width. When
 the request's `Accept` header contains `image/webp` with a non-zero quality the answer is WebP
 quality 78; otherwise it is JPEG quality 80. The response carries `Content-Type` matching the
-format, `Vary: Accept` and `Cache-Control: public, max-age=31536000, immutable`.
+format, `Vary: Origin, Accept` and
+`Cache-Control: public, max-age=86400, stale-while-revalidate=604800`.
+
+A thumbnail is fresh for one day, then the browser revalidates it cheaply instead of refetching the
+bytes. The `ETag` is `"<source mtimeMs>-<width>-<format>-<cache file size>"`. A request whose
+`If-None-Match` matches answers 304 with no body and the same headers; a comma-separated list and a
+weak `W/` prefix are accepted. Because the validator follows the source modification time, a
+replaced photo gets a new ETag and appears within a day without a version in the URL.
 
 | Status | When |
 |---|---|
 | 200 | thumbnail bytes |
+| 304 | `If-None-Match` matches the current ETag; no body |
 | 400 | `path` missing, not under `public/`, or `w` not one of the five widths |
 | 404 | source file does not exist |
 | 422 | source is not a decodable image, or larger than 40 megapixels |

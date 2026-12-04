@@ -122,17 +122,54 @@ test('thumbnailPath ignores trailing slashes and moves with the source version',
     );
 });
 
-test('every allowed width returns a WebP at that width with a long cache header', async () => {
+test('every allowed width returns a WebP at that width with a revalidating cache header', async () => {
     for (const width of WIDTHS) {
         const response = await thumb(`path=public/pictures/dish.jpg&w=${width}`, 'image/webp');
         assert.strictEqual(response.status, 200, `width ${width}`);
         assert.strictEqual(response.headers.get('content-type'), 'image/webp');
-        assert.strictEqual(response.headers.get('cache-control'), 'public, max-age=31536000, immutable');
-        assert.strictEqual(response.headers.get('vary'), 'Accept');
+        assert.strictEqual(response.headers.get('cache-control'), 'public, max-age=86400, stale-while-revalidate=604800');
+        assert.strictEqual(response.headers.get('vary'), 'Origin, Accept');
         const body = Buffer.from(await response.arrayBuffer());
         const metadata = await sharpOriginal(body).metadata();
         assert.strictEqual(metadata.format, 'webp');
         assert.strictEqual(metadata.width, Math.min(width, 900));
+    }
+});
+
+test('a second request with the returned ETag answers 304 with no body', async () => {
+    const url = 'path=public/pictures/dish.jpg&w=480';
+    const first = await thumb(url, 'image/webp');
+    assert.strictEqual(first.status, 200);
+    const etag = first.headers.get('etag');
+    assert.match(etag, /^"[^"]+"$/);
+
+    const second = await fetch(`${baseUrl}/api/image/thumb?${url}`, {
+        headers: { accept: 'image/webp', 'if-none-match': etag }
+    });
+    assert.strictEqual(second.status, 304);
+    assert.strictEqual(second.headers.get('etag'), etag);
+    assert.strictEqual(second.headers.get('cache-control'), 'public, max-age=86400, stale-while-revalidate=604800');
+    assert.strictEqual(second.headers.get('vary'), 'Origin, Accept');
+    assert.strictEqual((await second.arrayBuffer()).byteLength, 0);
+});
+
+test('a stale ETag answers 200, and a weak or listed match still answers 304', async () => {
+    const url = 'path=public/pictures/dish.jpg&w=640';
+    const first = await thumb(url, 'image/webp');
+    const etag = first.headers.get('etag');
+
+    const stale = await fetch(`${baseUrl}/api/image/thumb?${url}`, {
+        headers: { accept: 'image/webp', 'if-none-match': '"0-640-webp-0"' }
+    });
+    assert.strictEqual(stale.status, 200);
+    assert.ok((await stale.arrayBuffer()).byteLength > 0);
+
+    for (const header of ['W/' + etag, `"other", ${etag}`, `W/"other", W/${etag}`]) {
+        const response = await fetch(`${baseUrl}/api/image/thumb?${url}`, {
+            headers: { accept: 'image/webp', 'if-none-match': header }
+        });
+        assert.strictEqual(response.status, 304, header);
+        assert.strictEqual((await response.arrayBuffer()).byteLength, 0);
     }
 });
 
@@ -257,6 +294,7 @@ test('replacing a source changes its cache key and serves the new bytes', async 
 
     const first = await thumb(`path=${encodeURIComponent(storedPath)}&w=320`, 'image/webp');
     assert.strictEqual(first.status, 200);
+    const firstEtag = first.headers.get('etag');
     const firstBytes = Buffer.from(await first.arrayBuffer());
 
     await fs.outputFile(sourcePath, await sharpOriginal({
@@ -269,6 +307,7 @@ test('replacing a source changes its cache key and serves the new bytes', async 
     assert.strictEqual(second.status, 200);
     const secondBytes = Buffer.from(await second.arrayBuffer());
     assert.notDeepStrictEqual(secondBytes, firstBytes);
+    assert.notStrictEqual(second.headers.get('etag'), firstEtag);
     assert.strictEqual(cacheFiles().length - filesBefore, 2);
 });
 
