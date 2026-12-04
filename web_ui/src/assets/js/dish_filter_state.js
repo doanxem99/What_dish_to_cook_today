@@ -50,6 +50,7 @@ export function activeFilterCount(filters) {
     if (filters.cookable) count += 1
     if (filters.missing !== null && filters.missing !== undefined) count += 1
     if (filters.photo) count += 1
+    if (filters.sort && filters.sort !== 'match') count += 1
     return count
 }
 

@@ -67,6 +67,7 @@
   "dishes.subtitle": "Everything in the shared catalog.",
   "dishes.resultsFor": "Results for “{q}”",
   "dishes.noMatches": "No dish matches “{q}”.",
+  "dishes.clearSearch": "Clear search",
   "dishes.emptyCatalog": "The catalog is empty. An editor has to add the first dish.",
   "dishes.filters": "Filters",
   "dishes.filtersActive": "{count} filters active",

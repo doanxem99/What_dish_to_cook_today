@@ -26,9 +26,10 @@ test('unknown values fall back to the default instead of reaching the API', () =
     assert.deepStrictEqual(filters, DEFAULT_FILTERS)
 })
 
-test('the active count ignores the default sort and treats a time bucket as one filter', () => {
+test('the active count treats a time bucket as one filter and counts a non-default sort', () => {
     assert.strictEqual(activeFilterCount(DEFAULT_FILTERS), 0)
-    assert.strictEqual(activeFilterCount(parseFilters({ cuisine: 'thai', max_time: '30', missing: '0', sort: 'name' })), 3)
+    assert.strictEqual(activeFilterCount(parseFilters({ cuisine: 'thai', max_time: '30', missing: '0', sort: 'match' })), 3)
+    assert.strictEqual(activeFilterCount(parseFilters({ cuisine: 'thai', max_time: '30', missing: '0', sort: 'name' })), 4)
 })
 
 test('time buckets map to raw minutes and survive the URL', () => {

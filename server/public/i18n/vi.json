@@ -67,6 +67,7 @@
   "dishes.subtitle": "Toàn bộ danh mục chung.",
   "dishes.resultsFor": "Kết quả cho “{q}”",
   "dishes.noMatches": "Không có món nào khớp với “{q}”.",
+  "dishes.clearSearch": "Xóa tìm kiếm",
   "dishes.emptyCatalog": "Danh mục đang trống. Người biên tập cần thêm món đầu tiên.",
   "dishes.filters": "Bộ lọc",
   "dishes.filtersActive": "Đang bật {count} bộ lọc",

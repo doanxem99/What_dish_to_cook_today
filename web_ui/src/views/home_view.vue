@@ -238,7 +238,7 @@ export default {
         </div>
       </div>
 
-      <aside class="ruled p-4">
+      <aside class="ruled p-4 self-start">
         <h2 class="eyebrow">{{ t('home.dishOfDay') }}</h2>
         <p v-if="loadingBest" class="state" aria-live="polite">{{ t('common.loading') }}</p>
         <div v-else-if="bestPost">

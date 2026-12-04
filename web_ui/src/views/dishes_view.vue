@@ -131,6 +131,12 @@ export default {
     resetFilters() {
       this.$router.push({ path: this.$route.path, query: this.query ? { q: this.query } : {} })
     },
+    //Clear search keeps the pantry and the chosen filters; only the keyword leaves the URL.
+    clearSearch() {
+      const query = { ...this.$route.query }
+      delete query.q
+      this.$router.push({ path: this.$route.path, query })
+    },
     openNew() { this.$router.push('/dish_edit') }
   }
 }
@@ -210,7 +216,11 @@ export default {
         <p>{{ t('dishes.noFilterMatches') }}</p>
         <button class="btn mt-3" type="button" @click="resetFilters">{{ t('dishes.reset') }}</button>
       </template>
-      <p v-else>{{ query ? t('dishes.noMatches', { q: query }) : t('dishes.emptyCatalog') }}</p>
+      <template v-else-if="query">
+        <p>{{ t('dishes.noMatches', { q: query }) }}</p>
+        <button class="btn mt-3" type="button" @click="clearSearch">{{ t('dishes.clearSearch') }}</button>
+      </template>
+      <p v-else>{{ t('dishes.emptyCatalog') }}</p>
     </div>
 
     <ul v-else-if="view === 'list'" class="mt-4 ruled">
@@ -245,7 +255,7 @@ export default {
       </li>
     </ul>
 
-    <ul v-else class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ul v-else class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <li v-for="row in rows" :key="row.id" class="flex">
         <router-link class="ruled flex flex-col w-full overflow-hidden h-[320px] lg:h-[300px]" :to="{ path: '/dish_detail', query: { dish_id: row.id } }">
           <img

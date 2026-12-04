@@ -58,9 +58,22 @@ export default {
   watch: {
     filters: { handler() { this.syncDraft() }, deep: true }
   },
-  mounted() { this.syncDraft() },
+  mounted() {
+    this.syncDraft()
+    document.addEventListener('keydown', this.onEscape)
+  },
+  beforeUnmount() {
+    document.removeEventListener('keydown', this.onEscape)
+  },
   methods: {
     cuisineLabel(cuisine) { return this.t(CUISINE_LABELS[cuisine]) },
+    onEscape(event) {
+      //Escape closes the overlay; the trigger keeps focus reachable through the summary
+      if (event.key !== 'Escape' || !this.$refs.panel || !this.$refs.panel.open) return
+      this.$refs.panel.open = false
+      const summary = this.$refs.panel.querySelector('summary')
+      if (summary) summary.focus()
+    },
     syncDraft() {
       this.draft = { ...DEFAULT_FILTERS, ...this.filters }
       this.bucket = timeBucketOf(this.filters)
@@ -110,7 +123,7 @@ export default {
     </summary>
 
     <div
-      class="absolute right-0 z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border p-4"
+      class="absolute left-0 lg:left-auto lg:right-0 z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border p-4"
       style="background: var(--board-raised); border-color: var(--board-line)"
     >
       <p class="font-bold mb-3">{{ t('dishes.filtersTitle') }}</p>

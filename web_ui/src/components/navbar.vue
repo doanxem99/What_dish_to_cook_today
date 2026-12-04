@@ -91,8 +91,13 @@ export default {
         <router-link
           v-if="auth.isLogin"
           to="/cookbook"
-          class="btn btn-quiet account-link"
-        >{{ t('nav.cookbook') }}</router-link>
+          class="btn btn-quiet account-link cookbook-link"
+          :aria-label="t('nav.cookbook')"
+          :title="t('nav.cookbook')"
+        >
+          <font-awesome-icon :icon="['fas', 'book-open']" />
+          <span class="cookbook-label">{{ t('nav.cookbook') }}</span>
+        </router-link>
 
         <router-link
           :to="auth.isLogin ? '/profile' : '/signin'"

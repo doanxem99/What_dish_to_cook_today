@@ -6,6 +6,7 @@ import { useAuthStore } from '../assets/store/auth_store'
 import { usePantryStore } from '../assets/store/pantry_store'
 import serverInfo from '../assets/js/server_info.js'
 import { creditLine } from '../assets/js/photo_credit.js'
+import { setPageTitle } from '../assets/js/page_title.js'
 
 export default {
   data() {
@@ -49,6 +50,24 @@ export default {
     },
     savedLabel() {
       return this.saved ? this.t('dish.saved') : this.t('dish.save')
+    },
+    //The dish post owns the ingredient order; anything it does not list keeps the API order.
+    orderedIngredients() {
+      if (!this.post || !Array.isArray(this.post.ingredient_amounts)) return this.ingredients
+      const rank = new Map()
+      this.post.ingredient_amounts.forEach((row, index) => {
+        rank.set(String(row.ingredient_id), index)
+      })
+      return this.ingredients.slice().sort((a, b) => {
+        const left = rank.has(String(a.id)) ? rank.get(String(a.id)) : Number.MAX_SAFE_INTEGER
+        const right = rank.has(String(b.id)) ? rank.get(String(b.id)) : Number.MAX_SAFE_INTEGER
+        return left - right
+      })
+    }
+  },
+  watch: {
+    title(value) {
+      if (value) setPageTitle(value)
     }
   },
   mounted() { this.load() },
@@ -304,7 +323,7 @@ export default {
         <h2 class="eyebrow">{{ t('dish.ingredients') }}</h2>
         <div class="flex flex-wrap gap-2 mt-3">
           <span
-            v-for="item in ingredients"
+            v-for="item in orderedIngredients"
             :key="item.id"
             class="chip"
             :class="{ 'chip-chosen': isChosen(item) }"
@@ -313,7 +332,7 @@ export default {
       </section>
 
       <div class="grid gap-4 mt-4 lg:grid-cols-3">
-        <article class="lg:col-span-2 ruled p-4">
+        <article class="lg:col-span-2 ruled p-4 min-w-0">
           <template v-for="(block, index) in (post.display_blocks || [])" :key="index">
             <p v-if="block.type === 'text'" class="mb-4 leading-relaxed" :style="{ fontSize: (block.font_size || 16) + 'px' }">
               {{ blockText(block) }}
@@ -330,7 +349,7 @@ export default {
           </p>
         </article>
 
-        <aside class="ruled p-4">
+        <aside class="ruled p-4 min-w-0">
           <h2 class="eyebrow">{{ t('dish.commentsTitle') }}</h2>
 
           <form v-if="auth.isLogin" class="mt-3" @submit.prevent="submitComment">
@@ -353,7 +372,7 @@ export default {
           <ul v-else class="mt-4 grid gap-2">
             <li v-for="comment in comments" :key="comment.id" class="row-line pb-3">
               <p class="text-sm font-bold">{{ comment.username }}</p>
-              <p class="text-sm">{{ comment.body }}</p>
+              <p class="text-sm comment-body">{{ comment.body }}</p>
               <button
                 v-if="comment.is_mine"
                 class="btn btn-quiet text-xs mt-1"

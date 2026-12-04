@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from '@vue/server-renderer'
 import DishFilterPanel from './dish_filter_panel.vue'
@@ -33,5 +33,17 @@ describe('dish filter panel', () => {
         const quiet = await renderPanel({ cuisine: null, maxTime: null, cookable: false, missing: null, photo: false, sort: 'match' })
         expect(quiet).not.toContain('chip chip-chosen')
         expect(quiet).not.toContain('dishes.filtersActive')
+    })
+
+    test('Escape closes an open panel and returns focus to the trigger', () => {
+        const summary = { focus: vi.fn() }
+        const context = { $refs: { panel: { open: true, querySelector: () => summary } } }
+        DishFilterPanel.methods.onEscape.call(context, { key: 'Enter' })
+        expect(context.$refs.panel.open).toBe(true)
+        expect(summary.focus).not.toHaveBeenCalled()
+
+        DishFilterPanel.methods.onEscape.call(context, { key: 'Escape' })
+        expect(context.$refs.panel.open).toBe(false)
+        expect(summary.focus).toHaveBeenCalled()
     })
 })
