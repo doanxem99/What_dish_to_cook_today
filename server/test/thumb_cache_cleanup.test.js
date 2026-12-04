@@ -39,12 +39,21 @@ test('selectExpired compares extensions case-insensitively and rejects a bad cut
 });
 
 test('resolveCacheTarget stays inside server/public/.thumbs', () => {
-    const serverRoot = path.join('C:', 'srv', 'app');
+    const serverRoot = path.resolve(__dirname, '..');
     const root = path.join(serverRoot, 'public', '.thumbs');
     assert.strictEqual(resolveCacheTarget(serverRoot), root);
-    assert.strictEqual(resolveCacheTarget(serverRoot, root), root);
-    assert.strictEqual(resolveCacheTarget(serverRoot, path.join(root, 'sub')), path.join(root, 'sub'));
+    //Absolute input, as produced by path.resolve on either platform.
+    assert.strictEqual(resolveCacheTarget(serverRoot, path.resolve(root)), root);
+    assert.strictEqual(resolveCacheTarget(serverRoot, path.resolve(root, 'sub')), path.join(root, 'sub'));
+    //Relative input is server-relative, not cwd-relative.
+    assert.strictEqual(resolveCacheTarget(serverRoot, path.join('public', '.thumbs')), root);
+    assert.strictEqual(
+        resolveCacheTarget(serverRoot, path.join('public', '.thumbs', 'sub')),
+        path.join(root, 'sub')
+    );
     assert.strictEqual(resolveCacheTarget(serverRoot, path.join(serverRoot, 'public')), null);
     assert.strictEqual(resolveCacheTarget(serverRoot, path.join(serverRoot, 'public', '.thumbs2')), null);
     assert.strictEqual(resolveCacheTarget(serverRoot, path.join(root, '..', 'pictures')), null);
+    assert.strictEqual(resolveCacheTarget(serverRoot, 'public'), null);
+    assert.strictEqual(resolveCacheTarget(serverRoot, '..'), null);
 });

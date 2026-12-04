@@ -23,12 +23,15 @@ const selectExpired = function(_entries, _cutoffMs) {
 };
 
 //The pruner may only touch server/public/.thumbs, or a folder inside it.
+//A relative target is server-relative, like the script's default, never cwd-relative.
 const resolveCacheTarget = function(_serverRoot, _requested) {
     const root = path.resolve(_serverRoot, 'public', CACHE_FOLDER);
     if (_requested === undefined || _requested === null) {
         return root;
     }
-    const target = path.resolve(_requested);
+    const target = path.isAbsolute(_requested)
+        ? path.resolve(_requested)
+        : path.resolve(_serverRoot, _requested);
     if (target !== root && !target.startsWith(root + path.sep)) {
         return null;
     }
