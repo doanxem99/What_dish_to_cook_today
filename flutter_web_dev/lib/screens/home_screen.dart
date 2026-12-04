@@ -446,6 +446,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _railCard(DishPreview row, AppState state, BoardTokens tokens) {
+    final api = AppScope.of(context).api;
     return SizedBox(
       width: 160,
       child: InkWell(
@@ -453,7 +454,12 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            BoardImage(url: AppScope.of(context).api.imageUrl(row.image), width: 160, height: 96),
+            BoardImage(
+              url: api.thumbUrl(row.image, 320),
+              fallback: api.imageUrl(row.image),
+              width: 160,
+              height: 96,
+            ),
             const SizedBox(height: 6),
             Text(
               row.label(state.locale),
