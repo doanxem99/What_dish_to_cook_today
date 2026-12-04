@@ -145,6 +145,19 @@ const renderOnce = async function(_source, _cachePath, _width, _format) {
     return { path: _cachePath, cached: false };
 };
 
+//The cache key already tracks the source mtime, so a cheap validator is enough for revalidation.
+const buildEtag = function(_mtimeMs, _width, _format, _size) {
+    return '"' + _mtimeMs + '-' + _width + '-' + _format + '-' + _size + '"';
+};
+
+const withCacheStat = function(_result, _mtimeMs, _width, _format) {
+    return fs.stat(_result.path).then((cacheStat) => ({
+        path: _result.path,
+        cached: _result.cached,
+        etag: buildEtag(_mtimeMs, _width, _format, cacheStat.size)
+    }));
+};
+
 const renderThumbnail = function(_serverRoot, _storedPath, _width, _format) {
     const source = resolveSource(_serverRoot, _storedPath);
     if (!source) {
@@ -162,6 +175,7 @@ const renderThumbnail = function(_serverRoot, _storedPath, _width, _format) {
             return pending;
         }
         const job = renderOnce(source, cachePath, _width, _format)
+            .then((result) => withCacheStat(result, sourceStat.mtimeMs, _width, _format))
             .finally(() => inFlight.delete(cachePath));
         inFlight.set(cachePath, job);
         return job;

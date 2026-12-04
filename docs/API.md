@@ -169,11 +169,21 @@ attempt answers 400. `w` is the target width in pixels and must be one of `160`,
 The thumbnail keeps the source aspect ratio and is never upscaled beyond the source width. When
 the request's `Accept` header contains `image/webp` with a non-zero quality the answer is WebP
 quality 78; otherwise it is JPEG quality 80. The response carries `Content-Type` matching the
-format, `Vary: Accept` and `Cache-Control: public, max-age=31536000, immutable`.
+format, `Vary: Origin, Accept` and
+`Cache-Control: public, max-age=86400, stale-while-revalidate=604800`.
+
+A thumbnail is fresh for one day; after that the browser may keep serving its copy while it
+revalidates in the background for up to seven more days, and the replacement shows on the first load
+after that check, so up to eight days in the worst case. The `ETag` is
+`"<source mtimeMs>-<width>-<format>-<cache file size>"`: a request whose `If-None-Match` matches
+answers 304 with no body and the same headers (a comma-separated list and a weak `W/` prefix are
+accepted), and because it follows the source modification time a replaced photo gets a new ETag
+without a version in the URL.
 
 | Status | When |
 |---|---|
 | 200 | thumbnail bytes |
+| 304 | `If-None-Match` matches the current ETag; no body |
 | 400 | `path` missing, not under `public/`, or `w` not one of the five widths |
 | 404 | source file does not exist |
 | 422 | source is not a decodable image, or larger than 40 megapixels |
@@ -182,8 +192,9 @@ format, `Vary: Accept` and `Cache-Control: public, max-age=31536000, immutable`.
 The source is checked before the cache is read, so a deleted source answers 404 even while its
 old thumb is on disk. Cache files are written on first request to `server/public/.thumbs/` and
 keyed by a hash of the normalised stored path, width, format and source modification time, so
-replacing a photo yields a new key and fresh bytes. Nothing evicts the old files yet; see
-[docs/KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+replacing a photo yields a new key and fresh bytes. Superseded files stay until
+`node scripts/cleanup-thumbs.mjs` prunes them; see the thumbnail section of
+[README.md](../README.md).
 
 ## Translation — `/api/translate`
 
