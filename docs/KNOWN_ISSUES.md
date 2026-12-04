@@ -42,8 +42,9 @@ re-reading the codebase.
   the system sans; the woff2 needs adding before the typography matches the direction.
 - **The thumbnail cache is pruned by hand, not on a schedule.** `server/public/.thumbs/` grows
   with every stored path, width, format and source version that is requested. Replacing a photo
-  gives it a new cache key, and deleting a photo answers 404, so a stale thumb is never served; the
-  superseded files stay until `node scripts/cleanup-thumbs.mjs` runs. Run it monthly or before a
+  gives it a new cache key, and deleting a photo answers 404, so the server never serves a stale
+  thumb; the browser may still show its cached copy for up to eight days. The superseded files stay
+  until `node scripts/cleanup-thumbs.mjs` runs. Run it monthly or before a
   backup, or schedule it, so the folder stays bounded.
 - **No "used in" list on ingredient detail.** It needs an endpoint that answers which dishes include
   the ingredient; deferred rather than faked.

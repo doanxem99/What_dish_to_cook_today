@@ -172,11 +172,13 @@ quality 78; otherwise it is JPEG quality 80. The response carries `Content-Type`
 format, `Vary: Origin, Accept` and
 `Cache-Control: public, max-age=86400, stale-while-revalidate=604800`.
 
-A thumbnail is fresh for one day, then the browser revalidates it cheaply instead of refetching the
-bytes. The `ETag` is `"<source mtimeMs>-<width>-<format>-<cache file size>"`. A request whose
-`If-None-Match` matches answers 304 with no body and the same headers; a comma-separated list and a
-weak `W/` prefix are accepted. Because the validator follows the source modification time, a
-replaced photo gets a new ETag and appears within a day without a version in the URL.
+A thumbnail is fresh for one day; after that the browser may keep serving its copy while it
+revalidates in the background for up to seven more days, and the replacement shows on the first load
+after that check, so up to eight days in the worst case. The `ETag` is
+`"<source mtimeMs>-<width>-<format>-<cache file size>"`: a request whose `If-None-Match` matches
+answers 304 with no body and the same headers (a comma-separated list and a weak `W/` prefix are
+accepted), and because it follows the source modification time a replaced photo gets a new ETag
+without a version in the URL.
 
 | Status | When |
 |---|---|

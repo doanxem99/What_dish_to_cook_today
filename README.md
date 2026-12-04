@@ -273,9 +273,10 @@ node scripts/fetch-catalog-images.mjs --doc-only         # regenerate the credit
 Cards request sized thumbnails from `GET /api/image/thumb` instead of the full photo. The server
 checks the original first: a missing photo answers 404, and a photo over 40 megapixels answers 422
 instead of being decoded. Otherwise it renders the thumb into `server/public/.thumbs/` on first
-request and serves it with a one-day cache header and a source-mtime ETag: the browser revalidates
-after a day and gets a 304 while nothing changed, so a replaced photo appears within a day and no
-version is needed in the URL. The cache key includes the source's modification time, so replacing a
+request and serves it with a one-day freshness window and a source-mtime ETag. After that day the
+browser may keep serving its copy while it revalidates in the background for up to seven more days;
+the replacement shows on the first load after that check, so up to eight days in the worst case, and
+no version is needed in the URL. The cache key includes the source's modification time, so replacing a
 photo gives it a new key and the next request renders the new bytes; deleting a photo answers 404
 even while its old thumb is still on disk. Cache files are generated, ignored by git and safe to
 delete at any time. A replaced photo leaves its old file behind; prune by age with:

@@ -2,7 +2,7 @@
 
 **Goal:** Remove the two stale-cache risks: browsers holding a thumbnail for a year, and the cache folder growing without bound.
 
-**Architecture:** The route stops advertising a one-year immutable response and instead revalidates cheaply with an ETag built from the source mtime, width and format, so a replaced photo is picked up within a day without exposing a version in the URL. A small script prunes cache files by age, with an `--all` purge; hot files regenerate on the next request.
+**Architecture:** The route stops advertising a one-year immutable response and instead revalidates cheaply with an ETag built from the source mtime, width and format, so a replaced photo is picked up after the one-day freshness window plus up to seven days of background revalidation, without exposing a version in the URL. A small script prunes cache files by age, with an `--all` purge; hot files regenerate on the next request.
 
 **Tech Stack:** Express 5, `sharp` (already present), `node --test`.
 
@@ -22,7 +22,7 @@
 
 - [ ] Failing tests: response carries the new `Cache-Control`; a second request with the returned `ETag` in `If-None-Match` answers 304 with no body; a stale ETag answers 200 with bytes.
 - [ ] Implement: after the cache file exists, stat it for size, build the ETag from source mtime, width, format and size, compare with `If-None-Match` (comma list, `W/` prefix tolerated), respond 304 or 200 with the header.
-- [ ] Update docs: one-day freshness plus revalidation; replaced photos appear within a day; no URL version needed.
+- [ ] Update docs: one-day freshness plus up to seven days of background revalidation; the replacement shows on the first load after that check; no URL version needed.
 - [ ] Verify: container rebuild, request a thumb twice with the ETag, see 200 then 304; replace the source, see a new ETag and new bytes.
 - [ ] Commit `fix(images): revalidate thumbnails instead of caching them for a year`.
 
