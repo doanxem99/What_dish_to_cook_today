@@ -40,11 +40,15 @@ module.exports = function createImageRouter(_options) {
             if (error.code === 'not_image') {
                 return fail(res, 422, error.message);
             }
+            if (error.code === 'busy') {
+                return fail(res, 503, error.message);
+            }
             console.error('Thumbnail render failed: ' + error.message);
             return fail(res, 500, 'Could not render thumbnail');
         }
 
         res.set('Cache-Control', CACHE_HEADER);
+        res.vary('Accept');
         res.type(format === 'webp' ? 'image/webp' : 'image/jpeg');
         //The cache lives in a dot folder, which send() skips by default.
         res.sendFile(thumbnail.path, { dotfiles: 'allow' });

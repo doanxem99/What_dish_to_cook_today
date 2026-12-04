@@ -11,10 +11,22 @@ const sharpOriginal = require('sharp');
 const sharpModulePath = require.resolve('sharp');
 const sharpCacheEntry = require.cache[sharpModulePath];
 let sharpCalls = 0;
-sharpCacheEntry.exports = function(...args) {
+let renderGate = null;
+const sharpSpy = function(...args) {
     sharpCalls++;
-    return sharpOriginal(...args);
+    const instance = sharpOriginal(...args);
+    if (renderGate) {
+        //Hold every encode so semaphore tests can observe the queue deterministically.
+        const toFile = instance.toFile.bind(instance);
+        instance.toFile = async function(...fileArgs) {
+            await renderGate;
+            return toFile(...fileArgs);
+        };
+    }
+    return instance;
 };
+Object.assign(sharpSpy, sharpOriginal);
+sharpCacheEntry.exports = sharpSpy;
 const createImageRouter = require('../routes/api/image');
 const thumbnails = require('../config/image/thumbnails');
 sharpCacheEntry.exports = sharpOriginal;
@@ -44,6 +56,16 @@ async function startServer() {
         path.join(serverRoot, 'public', 'pictures', 'dish.jpg'),
         path.join(serverRoot, 'public', 'pictures', 'concurrent.jpg')
     );
+    await fs.copy(
+        path.join(serverRoot, 'public', 'pictures', 'dish.jpg'),
+        path.join(serverRoot, 'public', 'pictures', 'spellings.jpg')
+    );
+    for (let index = 0; index < 10; index++) {
+        await fs.copy(
+            path.join(serverRoot, 'public', 'gallery', 'small.png'),
+            path.join(serverRoot, 'public', 'gallery', `busy${index}.jpg`)
+        );
+    }
 
     const app = express();
     app.use('/api/image', createImageRouter({ serverRoot }));
@@ -60,6 +82,16 @@ async function thumb(query, accept) {
 function cacheFiles() {
     const dir = path.join(serverRoot, 'public', '.thumbs');
     return fs.existsSync(dir) ? fs.readdirSync(dir) : [];
+}
+
+async function waitFor(check, timeoutMs = 2000) {
+    const start = Date.now();
+    while (!check()) {
+        if (Date.now() - start > timeoutMs) {
+            throw new Error('Timed out waiting for the expected state');
+        }
+        await new Promise(resolve => setTimeout(resolve, 5));
+    }
 }
 
 test.before(startServer);
@@ -84,6 +116,7 @@ test('every allowed width returns a WebP at that width with a long cache header'
         assert.strictEqual(response.status, 200, `width ${width}`);
         assert.strictEqual(response.headers.get('content-type'), 'image/webp');
         assert.strictEqual(response.headers.get('cache-control'), 'public, max-age=31536000, immutable');
+        assert.strictEqual(response.headers.get('vary'), 'Accept');
         const body = Buffer.from(await response.arrayBuffer());
         const metadata = await sharpOriginal(body).metadata();
         assert.strictEqual(metadata.format, 'webp');
@@ -188,4 +221,61 @@ test('renderThumbnail rejects a path outside public with a bad_path error', asyn
         thumbnails.renderThumbnail(serverRoot, 'public/../../server/app.js', 320, 'webp'),
         (error) => error.code === 'bad_path'
     );
+});
+
+test('equivalent spellings of one path share one cache file and one render', async () => {
+    const spellings = [
+        'public/pictures/spellings.jpg',
+        'public/pictures/../pictures/spellings.jpg',
+        'public/./pictures/spellings.jpg',
+        'public/pictures/./spellings.jpg'
+    ];
+    const filesBefore = cacheFiles().length;
+    const callsBefore = sharpCalls;
+    for (const storedPath of spellings) {
+        const response = await thumb(`path=${encodeURIComponent(storedPath)}&w=320`, 'image/jpeg');
+        assert.strictEqual(response.status, 200, storedPath);
+    }
+    assert.strictEqual(sharpCalls - callsBefore, 1);
+    assert.strictEqual(cacheFiles().length - filesBefore, 1);
+});
+
+test('a third concurrent render queues behind the two active slots', async () => {
+    let release;
+    renderGate = new Promise((resolve) => { release = resolve; });
+    const before = sharpCalls;
+    const jobs = [0, 1, 2].map((index) =>
+        thumbnails.renderThumbnail(serverRoot, `public/gallery/busy${index}.jpg`, 320, 'webp'));
+    await waitFor(() => sharpCalls - before >= 2);
+    assert.strictEqual(sharpCalls - before, 2);
+    release();
+    const results = await Promise.all(jobs);
+    assert.strictEqual(results.length, 3);
+    assert.strictEqual(sharpCalls - before, 3);
+    renderGate = null;
+});
+
+test('a render beyond the queue answers 503 and is not started', async () => {
+    let release;
+    renderGate = new Promise((resolve) => { release = resolve; });
+    const before = sharpCalls;
+    const held = [];
+    for (let index = 0; index < 10; index++) {
+        held.push(thumbnails.renderThumbnail(serverRoot, `public/gallery/busy${index}.jpg`, 160, 'webp'));
+    }
+    await waitFor(() => sharpCalls - before >= 2);
+    //Let the remaining calls reach the queue before the extra request arrives.
+    await new Promise((resolve) => setTimeout(resolve, 100));
+
+    const response = await thumb('path=public/gallery/small.png&w=160', 'image/webp');
+    assert.strictEqual(response.status, 503);
+    const body = await response.json();
+    assert.strictEqual(body.isSuccess, false);
+    assert.strictEqual(typeof body.detail, 'string');
+    assert.strictEqual(sharpCalls - before, 2);
+
+    release();
+    const settled = await Promise.allSettled(held);
+    assert.deepStrictEqual(settled.map(result => result.status), new Array(10).fill('fulfilled'));
+    renderGate = null;
 });
