@@ -16,11 +16,12 @@ const dishes = [
 
 //The unknown-time row comes first so sorting cannot pass by accident
 const posts = [
-    { dish_id: 'd4', ingredients: ['i9'], short_detail: 'Unknown dish', profile_image: 'public/gallery/mystery.jpg' },
-    { dish_id: 'd2', ingredients: ['i4', 'i5'], short_detail: 'Sichuan tofu', profile_image: '' },
-    { dish_id: 'd3', ingredients: ['i6', 'i7', 'i8'], short_detail: 'Beef pho', profile_image: 'public/gallery/pho-bo.jpg' },
-    { dish_id: 'd1', ingredients: ['i1', 'i2', 'i3'], short_detail: 'Thai noodles', profile_image: 'public/gallery/pad-thai.jpg' },
-    { dish_id: 'd5', ingredients: ['i10', 'i11'], short_detail: 'Thai curry', profile_image: '' }
+    //d4 ties d3 on points but comes first here, so a stable points sort would reverse the name order
+    { dish_id: 'd4', ingredients: ['i9'], short_detail: 'Unknown dish', profile_image: 'public/gallery/mystery.jpg', points: 12 },
+    { dish_id: 'd2', ingredients: ['i4', 'i5'], short_detail: 'Sichuan tofu', profile_image: '', points: 0 },
+    { dish_id: 'd3', ingredients: ['i6', 'i7', 'i8'], short_detail: 'Beef pho', profile_image: 'public/gallery/pho-bo.jpg', points: 12 },
+    { dish_id: 'd1', ingredients: ['i1', 'i2', 'i3'], short_detail: 'Thai noodles', profile_image: 'public/gallery/pad-thai.jpg', points: 7 },
+    { dish_id: 'd5', ingredients: ['i10', 'i11'], short_detail: 'Thai curry', profile_image: '', points: 2 }
 ];
 
 const ingredientNames = {
@@ -121,6 +122,43 @@ test('sort=name orders the board by name', async () => {
     const { body } = await board('?sort=name');
 
     assert.deepStrictEqual(body.data.map(row => row.name), ['Beef noodle soup', "Grandma's mystery stew", 'Green curry', 'Mapo tofu', 'Pad thai']);
+});
+
+test('limit caps the board after the filters run', async () => {
+    //The 45-minute Thai curry is filtered out before the single row is kept
+    const filtered = await board('?cuisine=thai&max_time=30&limit=1');
+    assert.deepStrictEqual(filtered.body.data.map(row => row.name), ['Pad thai']);
+
+    //Limit is applied to the ordered result, not to the database query
+    const ordered = await board('?sort=name&limit=2');
+    assert.deepStrictEqual(ordered.body.data.map(row => row.name), ['Beef noodle soup', "Grandma's mystery stew"]);
+});
+
+test('limit outside 1 to 100 or not an integer answers 400', async () => {
+    for (const limit of ['0', '101', '2.5', 'many']) {
+        const { status, body } = await board(`?limit=${limit}`);
+        assert.strictEqual(status, 400, limit);
+        assert.strictEqual(body.isSuccess, false);
+        assert.ok(body.detail);
+    }
+});
+
+test('sort=votes ranks by points then name', async () => {
+    const all = await board('?sort=votes');
+    assert.deepStrictEqual(all.body.data.map(row => row.name), [
+        'Beef noodle soup',
+        "Grandma's mystery stew",
+        'Pad thai',
+        'Green curry',
+        'Mapo tofu'
+    ]);
+
+    const top = await board('?sort=votes&limit=3');
+    assert.deepStrictEqual(top.body.data.map(row => row.name), [
+        'Beef noodle soup',
+        "Grandma's mystery stew",
+        'Pad thai'
+    ]);
 });
 
 test('a dish with no catalog metadata stays in an unfiltered board', async () => {

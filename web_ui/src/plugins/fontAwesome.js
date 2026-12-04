@@ -32,7 +32,8 @@ import {
   faImages,
   faList,
   faTableCells,
-  faPenToSquare
+  faPenToSquare,
+  faBookOpen
 } from '@fortawesome/free-solid-svg-icons'
 
 import { faGithub, faFacebook, faGoogle } from '@fortawesome/free-brands-svg-icons'
@@ -72,7 +73,8 @@ library.add(
   faImages,
   faList,
   faTableCells,
-  faPenToSquare
+  faPenToSquare,
+  faBookOpen
 )
 
 export default FontAwesomeIcon

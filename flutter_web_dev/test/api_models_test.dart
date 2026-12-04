@@ -93,4 +93,14 @@ void main() {
 
     expect(post.ingredientIds, ['i1', 'i2']);
   });
+
+  test('dish post keeps the viewer flags and leaves them null for a guest', () {
+    final mine = DishPost.fromJson({'viewer_voted': true, 'viewer_cooked': false});
+    final guest = DishPost.fromJson({'viewer_voted': null, 'viewer_cooked': null});
+
+    expect(mine.viewerVoted, isTrue);
+    expect(mine.viewerCooked, isFalse);
+    expect(guest.viewerVoted, isNull);
+    expect(guest.viewerCooked, isNull);
+  });
 }

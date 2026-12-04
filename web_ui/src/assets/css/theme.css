@@ -67,6 +67,12 @@ main {
     border-bottom: 1px solid var(--board-line);
 }
 
+/*Unbroken user text such as a 1000-character comment must wrap inside its column*/
+.row-line p,
+.comment-body {
+    overflow-wrap: anywhere;
+}
+
 .eyebrow {
     text-transform: uppercase;
     letter-spacing: 0.07em;
@@ -466,25 +472,7 @@ a.router-link-active {
     font-size: 12px;
     color: var(--board-dim);
 }
-header,
-main,
-footer,
-nav,
-section,
-article,
-aside,
-form,
-ul,
-li,
-h1,
-h2,
-h3,
-p {
-    position: static;
-}
-
 main {
-    position: static;
     max-width: none;
     margin: 0;
     width: 100%;
@@ -496,6 +484,19 @@ main {
     height: 30px;
     font-size: 13px;
     line-height: 1;
+    gap: 6px;
+}
+
+/*Signed in below 1024: the Cookbook and Administration links keep an icon and their label returns on desktop*/
+.cookbook-label,
+.admin-label {
+    display: none;
+}
+
+.site-header .cookbook-link {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
 }
 
 .site-header .icon-only {
@@ -654,10 +655,15 @@ main {
         width: auto;
         padding: 0 10px;
     }
+    .cookbook-label,
+    .admin-label,
     .account-name,
     .account-signout {
         display: inline-flex;
         align-items: center;
+    }
+    .header-tools {
+        gap: 8px;
     }
 }
 

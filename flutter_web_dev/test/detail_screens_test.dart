@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:what_dish_to_cook_today/api/api_client.dart';
+import 'package:what_dish_to_cook_today/api/models.dart';
 import 'package:what_dish_to_cook_today/i18n/i18n.dart';
 import 'package:what_dish_to_cook_today/screens/dish_detail_screen.dart';
 import 'package:what_dish_to_cook_today/screens/homemade_screen.dart';
@@ -133,5 +134,21 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Nothing homemade yet.'), findsOneWidget);
+  });
+
+  test('ingredient chips follow the post amounts order and keep unlisted rows last', () {
+    const ingredients = [
+      IngredientRef(id: 'a', name: 'A'),
+      IngredientRef(id: 'b', name: 'B'),
+      IngredientRef(id: 'c', name: 'C'),
+      IngredientRef(id: 'd', name: 'D'),
+    ];
+    final ordered = orderIngredientsByAmounts(ingredients, [
+      {'ingredient_id': 'b', 'grams': 100},
+      {'ingredient_id': 'a', 'grams': 50},
+    ]);
+
+    expect(ordered.map((item) => item.id), ['b', 'a', 'c', 'd']);
+    expect(orderIngredientsByAmounts(ingredients, const []).map((item) => item.id), ['a', 'b', 'c', 'd']);
   });
 }

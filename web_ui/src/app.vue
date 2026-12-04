@@ -6,8 +6,20 @@ import { useI18n } from './i18n'
 
 export default {
   components: { Navbar, AskPanel, Footer },
+  data() {
+    return {
+      //The open dish of the current page, handed to the Ask panel so it needs no second request.
+      openDishId: ''
+    }
+  },
   computed: {
     t() { return useI18n().t }
+  },
+  watch: {
+    $route() { this.openDishId = '' }
+  },
+  methods: {
+    setOpenDish(id) { this.openDishId = typeof id === 'string' ? id : '' }
   }
 }
 </script>
@@ -17,9 +29,9 @@ export default {
     <a class="skip-link" href="#main">{{ t('common.skip') }}</a>
     <Navbar />
     <main id="main" class="flex-1">
-      <router-view />
+      <router-view @dish-context="setOpenDish" />
     </main>
     <Footer />
-    <AskPanel />
+    <AskPanel :open-dish-id="openDishId" />
   </div>
 </template>

@@ -3,6 +3,7 @@ import appVue from './app.vue'
 import router from './router'
 import { createPinia } from 'pinia'
 import { useAuthStore } from './assets/store/auth_store'
+import { setSessionExpiredHandler } from './api'
 import { initI18n } from './i18n'
 import { initTheme } from './theme'
 
@@ -22,5 +23,14 @@ initI18n().then(async () => {
     .component('font-awesome-icon', FontAwesome);
   //Finish the session read before the first guard run, so a stored admin keeps its panel.
   await useAuthStore(pinia).hydrate();
+  //One redirect for a dead token: clear the stale account and keep the path for sign-in.
+  setSessionExpiredHandler(() => {
+    const auth = useAuthStore(pinia)
+    if (!auth.isLogin) return
+    const current = router.currentRoute.value
+    auth.expireSession()
+    if (current.path === '/signin') return
+    router.replace({ path: '/signin', query: { next: current.fullPath } }).catch(() => {})
+  })
   app.mount('#app');
 });

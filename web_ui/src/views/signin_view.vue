@@ -8,9 +8,18 @@ export default {
   },
   computed: {
     t() { return useI18n().t },
-    auth() { return useAuthStore() }
+    auth() { return useAuthStore() },
+    expired() {
+      const next = this.$route && this.$route.query ? this.$route.query.next : null
+      return typeof next === 'string' && next.length > 0
+    }
   },
   methods: {
+    //Only an internal path is safe to return to after sign-in.
+    nextPath() {
+      const next = this.$route && this.$route.query ? this.$route.query.next : null
+      return typeof next === 'string' && next.startsWith('/') && !next.startsWith('//') ? next : '/'
+    },
     async submit() {
       this.error = ''
       if (!this.username.trim() || !this.password) {
@@ -22,7 +31,7 @@ export default {
         this.error = this.t('auth.failed')
         return
       }
-      const jump = this.auth.jumpPage || '/'
+      const jump = this.auth.jumpPage || this.nextPath()
       this.auth.jumpPage = null
       this.$router.push(jump)
     }
@@ -33,6 +42,7 @@ export default {
 <template>
   <section class="board board-form py-10">
     <h1 class="board-title">{{ t('auth.signInTitle') }}</h1>
+    <p v-if="expired" class="state" role="status">{{ t('auth.sessionExpired') }}</p>
 
     <form class="grid gap-4 mt-4 ruled p-4" @submit.prevent="submit">
       <label class="field">

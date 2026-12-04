@@ -38,10 +38,34 @@ describe('cuisine rail', () => {
         expect(html).toContain('Dish 1')
     })
 
+    test('defers photos below the fold and reserves their space', async () => {
+        const html = await renderRail({ rows: rows.map(row => ({ ...row, profile_image: 'public/gallery/a.jpg' })) })
+
+        expect(html).toContain('loading="lazy"')
+        expect(html).toContain('decoding="async"')
+        expect(html).toContain('width="140"')
+        expect(html).toContain('height="96"')
+    })
+
     test('says so when a cuisine has no dish yet', async () => {
         const html = await renderRail({ rows: [] })
 
         expect(html).toContain('common.emptyTitle')
         expect(html).not.toContain('rail-card')
+    })
+
+    test('shows a loading line instead of the empty state while the request runs', async () => {
+        const html = await renderRail({ rows: [], state: 'loading' })
+
+        expect(html).toContain('common.loadingDishes')
+        expect(html).not.toContain('common.emptyTitle')
+    })
+
+    test('shows a short error and a retry control when the request fails', async () => {
+        const html = await renderRail({ rows: [], state: 'error' })
+
+        expect(html).toContain('common.railError')
+        expect(html).toContain('common.retry')
+        expect(html).not.toContain('common.emptyTitle')
     })
 })

@@ -58,9 +58,26 @@ export default {
   watch: {
     filters: { handler() { this.syncDraft() }, deep: true }
   },
-  mounted() { this.syncDraft() },
+  mounted() {
+    this.syncDraft()
+    document.addEventListener('keydown', this.onEscape)
+  },
+  beforeUnmount() {
+    document.removeEventListener('keydown', this.onEscape)
+  },
   methods: {
     cuisineLabel(cuisine) { return this.t(CUISINE_LABELS[cuisine]) },
+    onEscape(event) {
+      //Escape closes the overlay; the trigger keeps focus reachable through the summary
+      if (event.key !== 'Escape' || !this.$refs.panel || !this.$refs.panel.open) return
+      this.closePanel()
+    },
+    closePanel() {
+      if (!this.$refs.panel) return
+      this.$refs.panel.open = false
+      const summary = this.$refs.panel.querySelector('summary')
+      if (summary) summary.focus()
+    },
     syncDraft() {
       this.draft = { ...DEFAULT_FILTERS, ...this.filters }
       this.bucket = timeBucketOf(this.filters)
@@ -94,7 +111,7 @@ export default {
 </script>
 
 <template>
-  <details ref="panel" class="relative" @toggle="onToggle">
+  <details ref="panel" @toggle="onToggle">
     <summary
       class="btn inline-flex items-center gap-2 cursor-pointer list-none"
       :aria-label="count ? t('dishes.filtersActive', { count }) : t('dishes.filters')"
@@ -110,10 +127,16 @@ export default {
     </summary>
 
     <div
-      class="absolute right-0 z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border p-4"
+      class="absolute right-0 z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] max-h-[min(32rem,70dvh)] overflow-y-auto overscroll-contain rounded-2xl border p-4 [@media(max-height:760px)]:fixed [@media(max-height:760px)]:top-16 [@media(max-height:760px)]:right-4 [@media(max-height:760px)]:mt-0"
       style="background: var(--board-raised); border-color: var(--board-line)"
     >
-      <p class="font-bold mb-3">{{ t('dishes.filtersTitle') }}</p>
+      <p class="font-bold mb-3 pr-8">{{ t('dishes.filtersTitle') }}</p>
+      <button
+        type="button"
+        class="icon-btn absolute right-1.5 top-1.5"
+        :aria-label="t('common.close')"
+        @click="closePanel"
+      ><font-awesome-icon :icon="['fas', 'xmark']" aria-hidden="true" /></button>
 
       <div role="group" :aria-label="t('dishes.cuisine')" class="mb-3">
         <span class="eyebrow">{{ t('dishes.cuisine') }}</span>

@@ -6,8 +6,10 @@ import { useAuthStore } from '../assets/store/auth_store'
 import { usePantryStore } from '../assets/store/pantry_store'
 import serverInfo from '../assets/js/server_info.js'
 import { creditLine } from '../assets/js/photo_credit.js'
+import { setPageTitle } from '../assets/js/page_title.js'
 
 export default {
+  emits: ['dish-context'],
   data() {
     return {
       post: null,
@@ -49,6 +51,24 @@ export default {
     },
     savedLabel() {
       return this.saved ? this.t('dish.saved') : this.t('dish.save')
+    },
+    //The dish post owns the ingredient order; anything it does not list keeps the API order.
+    orderedIngredients() {
+      if (!this.post || !Array.isArray(this.post.ingredient_amounts)) return this.ingredients
+      const rank = new Map()
+      this.post.ingredient_amounts.forEach((row, index) => {
+        rank.set(String(row.ingredient_id), index)
+      })
+      return this.ingredients.slice().sort((a, b) => {
+        const left = rank.has(String(a.id)) ? rank.get(String(a.id)) : Number.MAX_SAFE_INTEGER
+        const right = rank.has(String(b.id)) ? rank.get(String(b.id)) : Number.MAX_SAFE_INTEGER
+        return left - right
+      })
+    }
+  },
+  watch: {
+    title(value) {
+      if (value) setPageTitle(value)
     }
   },
   mounted() { this.load() },
@@ -67,6 +87,7 @@ export default {
     async load() {
       this.loading = true
       this.pageError = false
+      this.$emit('dish-context', '')
       try {
         let post = null
         if (this.$route.query.dish_id) {
@@ -82,6 +103,9 @@ export default {
         }
         this.post = post
         this.votePoints = post && post.points ? post.points : 0
+        this.seedViewerState(post)
+        //The Ask panel gets the open dish from here instead of asking for the post again.
+        this.$emit('dish-context', this.dishId || '')
         if (post) {
           await Promise.all([this.loadComments(), this.loadIngredients(), this.loadOwnPost(), this.loadSaved()])
         }
@@ -94,6 +118,12 @@ export default {
       } finally {
         this.loading = false
       }
+    },
+    //The server answers the reader's own state; null means guest or a failed read, so the
+    //labels keep their default instead of showing an error.
+    seedViewerState(post) {
+      if (post && post.viewer_voted != null) this.voted = post.viewer_voted === true
+      if (post && post.viewer_cooked != null) this.cooked = post.viewer_cooked === true
     },
     async loadComments() {
       try {
@@ -304,7 +334,7 @@ export default {
         <h2 class="eyebrow">{{ t('dish.ingredients') }}</h2>
         <div class="flex flex-wrap gap-2 mt-3">
           <span
-            v-for="item in ingredients"
+            v-for="item in orderedIngredients"
             :key="item.id"
             class="chip"
             :class="{ 'chip-chosen': isChosen(item) }"
@@ -313,7 +343,7 @@ export default {
       </section>
 
       <div class="grid gap-4 mt-4 lg:grid-cols-3">
-        <article class="lg:col-span-2 ruled p-4">
+        <article class="lg:col-span-2 ruled p-4 min-w-0">
           <template v-for="(block, index) in (post.display_blocks || [])" :key="index">
             <p v-if="block.type === 'text'" class="mb-4 leading-relaxed" :style="{ fontSize: (block.font_size || 16) + 'px' }">
               {{ blockText(block) }}
@@ -330,7 +360,7 @@ export default {
           </p>
         </article>
 
-        <aside class="ruled p-4">
+        <aside class="ruled p-4 min-w-0">
           <h2 class="eyebrow">{{ t('dish.commentsTitle') }}</h2>
 
           <form v-if="auth.isLogin" class="mt-3" @submit.prevent="submitComment">
@@ -353,7 +383,7 @@ export default {
           <ul v-else class="mt-4 grid gap-2">
             <li v-for="comment in comments" :key="comment.id" class="row-line pb-3">
               <p class="text-sm font-bold">{{ comment.username }}</p>
-              <p class="text-sm">{{ comment.body }}</p>
+              <p class="text-sm comment-body">{{ comment.body }}</p>
               <button
                 v-if="comment.is_mine"
                 class="btn btn-quiet text-xs mt-1"

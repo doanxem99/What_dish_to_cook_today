@@ -40,3 +40,47 @@ describe('dish detail saved state', () => {
     expect(DishDetailView.computed.savedLabel.call(context)).toBe('dish.save')
   })
 })
+
+describe('dish detail viewer state', () => {
+  it('seeds voted and cooked from the post answer', () => {
+    const context = { voted: false, cooked: false }
+
+    DishDetailView.methods.seedViewerState.call(context, { viewer_voted: true, viewer_cooked: true })
+
+    expect(context.voted).toBe(true)
+    expect(context.cooked).toBe(true)
+  })
+
+  it('keeps the default labels for a guest or a failed read', () => {
+    const context = { voted: false, cooked: false }
+
+    DishDetailView.methods.seedViewerState.call(context, { viewer_voted: null, viewer_cooked: null })
+
+    expect(context.voted).toBe(false)
+    expect(context.cooked).toBe(false)
+  })
+})
+
+describe('dish detail ingredient order', () => {
+  const ingredient = (id, name) => ({ id, name })
+
+  it('follows the post ingredient_amounts order and keeps unlisted rows at the end in API order', () => {
+    const context = {
+      post: {
+        ingredient_amounts: [
+          { ingredient_id: 'b', grams: 100 },
+          { ingredient_id: 'a', grams: 50 }
+        ]
+      },
+      ingredients: [ingredient('a', 'A'), ingredient('b', 'B'), ingredient('c', 'C'), ingredient('d', 'D')]
+    }
+
+    expect(DishDetailView.computed.orderedIngredients.call(context).map(item => item.id)).toEqual(['b', 'a', 'c', 'd'])
+  })
+
+  it('keeps the API order when the post has no amounts', () => {
+    const context = { post: { ingredient_amounts: [] }, ingredients: [ingredient('a', 'A'), ingredient('b', 'B')] }
+
+    expect(DishDetailView.computed.orderedIngredients.call(context).map(item => item.id)).toEqual(['a', 'b'])
+  })
+})

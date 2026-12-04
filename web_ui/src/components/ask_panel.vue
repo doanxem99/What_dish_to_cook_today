@@ -1,5 +1,6 @@
 <script>
 import { aiApi, askAvailable } from '../api/ai'
+import { api } from '../api'
 import { useAuthStore } from '../assets/store/auth_store'
 import { usePantryStore } from '../assets/store/pantry_store'
 import { useI18n } from '../i18n'
@@ -7,7 +8,9 @@ import {
   ASK_MODES,
   actionLink,
   citationHref,
+  dishIdFromPost,
   dishIdFromRoute,
+  dishPostIdFromRoute,
   errorStateKey,
   mergeCitations,
   modeChip,
@@ -38,6 +41,10 @@ const historyMessage = (entry) => ({
 const isAbort = error => Boolean(error && (error.name === 'AbortError' || error.code === 20))
 
 export default {
+  //The open dish of the current page, provided by the view that loaded it.
+  props: {
+    openDishId: { type: String, default: '' }
+  },
   data() {
     return {
       open: false,
@@ -58,6 +65,8 @@ export default {
       controller: null,
       lastFocus: null,
       previousOverflow: '',
+      postDishId: '',
+      postDishIdFor: '',
       modes: ASK_MODES,
       capabilities: CAPABILITIES
     }
@@ -68,7 +77,13 @@ export default {
     auth() { return useAuthStore() },
     pantry() { return usePantryStore() },
     signedOut() { return !this.auth.isLogin },
-    dishId() { return dishIdFromRoute(this.$route) },
+    //The route id wins, then the dish the page already loaded, then a post page's own fallback.
+    dishId() {
+      const routeId = dishIdFromRoute(this.$route)
+      if (routeId) return routeId
+      if (this.openDishId) return this.openDishId
+      return dishPostIdFromRoute(this.$route) === this.postDishIdFor ? this.postDishId : ''
+    },
     quotaReached() {
       return Boolean(this.quota && Number(this.quota.remaining) <= 0)
     },
@@ -88,6 +103,7 @@ export default {
   },
   beforeUnmount() {
     window.removeEventListener('ask:open', this.openPanel)
+    window.removeEventListener('keydown', this.onEscape)
     this.releaseScroll()
   },
   methods: {
@@ -113,9 +129,15 @@ export default {
         this.lastFocus = document.activeElement
         this.previousOverflow = document.body.style.overflow
         document.body.style.overflow = 'hidden'
+        //Escape must work even when focus sits on the body, outside the panel subtree.
+        window.addEventListener('keydown', this.onEscape)
       }
       if (!this.signedOut && !this.loaded && !this.loadingState) {
         this.loadState()
+      }
+      //Only when the page could not hand over its dish: resolve the post once, without a view.
+      if (!this.dishId) {
+        this.resolveDishPost()
       }
       this.$nextTick(() => {
         const input = this.$refs.input
@@ -131,12 +153,34 @@ export default {
       if (!this.open) return
       this.stop()
       this.open = false
+      window.removeEventListener('keydown', this.onEscape)
       this.releaseScroll()
       this.$nextTick(() => {
         if (this.lastFocus && typeof this.lastFocus.focus === 'function') {
           this.lastFocus.focus()
         }
       })
+    },
+    onEscape(event) {
+      if (!event || event.key !== 'Escape') return
+      event.preventDefault()
+      this.closePanel()
+    },
+    //The open dish is a fact the server cannot see. Only used when the page passed no dish id;
+    //count_view=0 keeps this lookup out of the post's view count.
+    async resolveDishPost() {
+      const postId = dishPostIdFromRoute(this.$route)
+      if (!postId || this.postDishIdFor === postId) {
+        return
+      }
+      try {
+        const answer = await api.get(`/api/dish/profile/get_dish_post/${postId}?count_view=0`)
+        if (dishPostIdFromRoute(this.$route) !== postId) return
+        this.postDishId = dishIdFromPost(answer)
+        this.postDishIdFor = postId
+      } catch (error) {
+        //No dish context beats a wrong one; the answer then keeps its no-dish path.
+      }
     },
     releaseScroll() {
       document.body.style.overflow = this.previousOverflow || ''
@@ -357,7 +401,6 @@ export default {
   <div
     v-if="open"
     class="ask-layer"
-    @keydown.esc.stop.prevent="closePanel"
     @keydown.tab="trapFocus"
   >
     <div class="ask-backdrop" @click="closePanel"></div>

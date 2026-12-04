@@ -131,6 +131,12 @@ export default {
     resetFilters() {
       this.$router.push({ path: this.$route.path, query: this.query ? { q: this.query } : {} })
     },
+    //Clear search keeps the pantry and the chosen filters; only the keyword leaves the URL.
+    clearSearch() {
+      const query = { ...this.$route.query }
+      delete query.q
+      this.$router.push({ path: this.$route.path, query })
+    },
     openNew() { this.$router.push('/dish_edit') }
   }
 }
@@ -138,7 +144,7 @@ export default {
 
 <template>
   <section class="board py-6">
-    <div class="flex flex-wrap items-start justify-between gap-3">
+    <div class="relative flex flex-wrap items-start justify-between gap-3">
       <div>
         <h1 class="board-title">{{ heading }}</h1>
         <p class="board-sub">{{ t('dishes.subtitle') }}</p>
@@ -210,7 +216,11 @@ export default {
         <p>{{ t('dishes.noFilterMatches') }}</p>
         <button class="btn mt-3" type="button" @click="resetFilters">{{ t('dishes.reset') }}</button>
       </template>
-      <p v-else>{{ query ? t('dishes.noMatches', { q: query }) : t('dishes.emptyCatalog') }}</p>
+      <template v-else-if="query">
+        <p>{{ t('dishes.noMatches', { q: query }) }}</p>
+        <button class="btn mt-3" type="button" @click="clearSearch">{{ t('dishes.clearSearch') }}</button>
+      </template>
+      <p v-else>{{ t('dishes.emptyCatalog') }}</p>
     </div>
 
     <ul v-else-if="view === 'list'" class="mt-4 ruled">
@@ -228,6 +238,10 @@ export default {
             class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 object-cover rounded"
             :src="image(row.profile_image)"
             alt=""
+            loading="lazy"
+            decoding="async"
+            width="48"
+            height="48"
           />
           <span class="flex-1 min-w-0">
             <span class="block font-bold truncate">{{ localName(row) }}</span>
@@ -245,7 +259,7 @@ export default {
       </li>
     </ul>
 
-    <ul v-else class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ul v-else class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <li v-for="row in rows" :key="row.id" class="flex">
         <router-link class="ruled flex flex-col w-full overflow-hidden h-[320px] lg:h-[300px]" :to="{ path: '/dish_detail', query: { dish_id: row.id } }">
           <img
@@ -253,6 +267,10 @@ export default {
             class="w-full h-36 shrink-0 object-cover"
             :src="image(row.profile_image)"
             alt=""
+            loading="lazy"
+            decoding="async"
+            width="480"
+            height="144"
           />
           <div class="p-3 flex-1 min-h-0 flex flex-col">
             <div class="flex items-center gap-2 min-w-0">

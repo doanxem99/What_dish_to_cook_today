@@ -9,6 +9,7 @@ const profileEnum = require('../../config/enum/profile_enum');
 const { verifyToken } = require('./verifyToken');
 const { recordAudit } = require('../../config/admin/audit');
 const indexJob = require('../../config/ai/index_job');
+const { hasCookedToday } = require('../../config/ai/events');
 const { imageCredit } = require('../../config/catalog');
 
 const AUDIT_DETAIL_MAX = 80;
@@ -289,19 +290,43 @@ const getDishDetail = async function(_dishId) {
     }
 };
 
+//A failed state read must not hide the post: the viewer fields stay null and the buttons keep
+//their default labels. Guests get null, never false.
+const getViewerDishState = async function(req, dishPost) {
+    if (!dishPost) {
+        return { 'viewer_voted': null, 'viewer_cooked': null };
+    }
+    const viewerId = getViewerId(req);
+    if (viewerId == null) {
+        return { 'viewer_voted': null, 'viewer_cooked': null };
+    }
+    try {
+        const [vote, cooked] = await Promise.all([
+            database.collections.Vote.findOne({ user_id: viewerId, dish_post_id: dishPost._id }),
+            hasCookedToday(viewerId, dishPost.dish_id)
+        ]);
+        return { 'viewer_voted': !!vote, 'viewer_cooked': !!cooked };
+    } catch (err) {
+        appDebug.writeLine(appDebug.DebugType.Exception, "Viewer state read failed : " + err);
+        return { 'viewer_voted': null, 'viewer_cooked': null };
+    }
+};
+
 // Rewritten with async/await
-const getDishPostDetail = async function(_dishPostId) {
+const getDishPostDetail = async function(_dishPostId, req, countView) {
     try {
         const response = await database.collections.DishPost.findById(
             _dishPostId,
             "name name_vi dish_id user_id is_best_post date_time points ingredients short_detail short_detail_vi profile_image images servings nutrition ingredient_amounts display_blocks"
         );
 
-        // Update views count
-        await database.collections.DishPost.updateOne(
-            { _id: _dishPostId },
-            { $inc: { views: 1 } }
-        );
+        // Update views count; a caller that only needs the post says count_view=0
+        if (countView) {
+            await database.collections.DishPost.updateOne(
+                { _id: _dishPostId },
+                { $inc: { views: 1 } }
+            );
+        }
 
         const data = response ? response.toObject() : null;
         if (data && data.user_id) {
@@ -310,6 +335,7 @@ const getDishPostDetail = async function(_dishPostId) {
         }
         if (data) {
             data.image_credit = imageCredit('dish', data.name, data.profile_image);
+            Object.assign(data, await getViewerDishState(req, data));
         }
 
         return {
@@ -446,7 +472,8 @@ router.get('/get_dish/:dish_id', async function(req, res) {
 });
 
 router.get('/get_dish_post/:dish_post_id', async function(req, res) {
-    const result = await getDishPostDetail(req.params.dish_post_id);
+    //count_view=0 is for lookups that must not inflate the post's view count
+    const result = await getDishPostDetail(req.params.dish_post_id, req, req.query.count_view !== '0');
     res.status(200).send(result);
 });
 

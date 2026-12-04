@@ -38,10 +38,33 @@ export function modeChip(mode, source) {
     }
 }
 
-//Only the open catalog dish is a fact the server cannot see. A post id does not resolve here.
+//Only the open catalog dish is a fact the server cannot see. A post id does not resolve here;
+//the panel fetches its parent dish with dishPostIdFromRoute.
 export function dishIdFromRoute(route) {
+    if (!route) return ''
+    if (route.path === '/dish_detail') {
+        const id = String((route.query && route.query.dish_id) || '')
+        return OBJECT_ID.test(id) ? id : ''
+    }
+    //The cook walkthrough is always opened for one dish.
+    if (String(route.path || '').startsWith('/cook/')) {
+        const id = String((route.params && route.params.dishId) || '')
+        return OBJECT_ID.test(id) ? id : ''
+    }
+    return ''
+}
+
+export function dishPostIdFromRoute(route) {
     if (!route || route.path !== '/dish_detail') return ''
-    const id = String((route.query && route.query.dish_id) || '')
+    const id = String((route.query && route.query.dish_post_id) || '')
+    return OBJECT_ID.test(id) ? id : ''
+}
+
+//A post page resolves to its parent dish through the post answer. Only a valid id is trusted,
+//so a broken answer leaves the panel without the open dish instead of sending a wrong one.
+export function dishIdFromPost(payload) {
+    const data = payload && payload.data ? payload.data : payload
+    const id = String((data && data.dish_id) || '')
     return OBJECT_ID.test(id) ? id : ''
 }
 

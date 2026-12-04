@@ -13,7 +13,7 @@ const truthy = function(value) {
 }
 
 const parseFilters = function(query) {
-    const filters = { cuisine: null, max_time: null, min_time: null, cookable: false, missing: null, photo: false, sort: 'match' };
+    const filters = { cuisine: null, max_time: null, min_time: null, cookable: false, missing: null, photo: false, sort: 'match', limit: null };
 
     if (query.cuisine) {
         filters.cuisine = String(query.cuisine);
@@ -39,9 +39,16 @@ const parseFilters = function(query) {
             throw filterError(`missing must be a non-negative number, got "${query.missing}"`);
         }
     }
+    if (query.limit !== undefined && query.limit !== '') {
+        const limit = Number(query.limit);
+        if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
+            throw filterError(`limit must be an integer from 1 to 100, got "${query.limit}"`);
+        }
+        filters.limit = limit;
+    }
     filters.cookable = truthy(query.cookable);
     filters.photo = truthy(query.photo);
-    if (['name', 'quickest', 'match'].includes(query.sort)) {
+    if (['name', 'quickest', 'match', 'votes'].includes(query.sort)) {
         filters.sort = query.sort;
     }
     return filters;
@@ -71,13 +78,17 @@ const applyFilters = function(rows, filters) {
         return true;
     });
 
+    let ordered;
     if (filters.sort === 'quickest') {
-        return kept.sort((a, b) => (a.cook_time_minutes == null ? Infinity : a.cook_time_minutes) - (b.cook_time_minutes == null ? Infinity : b.cook_time_minutes));
+        ordered = kept.sort((a, b) => (a.cook_time_minutes == null ? Infinity : a.cook_time_minutes) - (b.cook_time_minutes == null ? Infinity : b.cook_time_minutes));
+    } else if (filters.sort === 'name') {
+        ordered = kept.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    } else if (filters.sort === 'votes') {
+        ordered = kept.sort((a, b) => (b.points || 0) - (a.points || 0) || String(a.name).localeCompare(String(b.name)));
+    } else {
+        ordered = kept.sort((a, b) => b.match_count - a.match_count);
     }
-    if (filters.sort === 'name') {
-        return kept.sort((a, b) => String(a.name).localeCompare(String(b.name)));
-    }
-    return kept.sort((a, b) => b.match_count - a.match_count);
+    return filters.limit ? ordered.slice(0, filters.limit) : ordered;
 }
 
 module.exports = { parseFilters, applyFilters, filterError };

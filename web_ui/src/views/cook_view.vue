@@ -264,7 +264,12 @@ export default {
       }
     },
     onKey(event) {
-      if (event.target && ['INPUT', 'TEXTAREA'].includes(event.target.tagName)) return
+      //A focused control owns Space, Enter and its own arrows: the walkthrough must not eat them.
+      const target = event.target;
+      if (target && typeof target.closest === 'function' &&
+          target.closest('button, a, input, textarea, select, [contenteditable]')) {
+        return;
+      }
       if (event.key === 'ArrowLeft') { event.preventDefault(); this.previous() }
       if (event.key === 'ArrowRight') { event.preventDefault(); this.next() }
       if (event.key === ' ') {

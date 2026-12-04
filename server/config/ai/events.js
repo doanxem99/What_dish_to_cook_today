@@ -84,6 +84,18 @@ const recordUserEvent = async ({ userId, type, targetId, dishPostId, now = new D
     }
 };
 
+//The detail page seeds its cooked button from the same daily key the recorder writes.
+const hasCookedToday = async (userId, dishId, now = new Date()) => {
+    if (!userId || !dishId) return false;
+    const row = await collections.UserEvent.collection.findOne({
+        user_id: userKey(userId),
+        type: 'dish_cooked',
+        target_id: String(dishId),
+        day: dayOf(now)
+    });
+    return !!row;
+};
+
 //Saves toggle: the first call for a dish on a UTC day creates the row, the second removes it.
 //The unsave clears every day for that dish, so a save made on an older day still leaves the book.
 //shortcut: delete then insert, so two racing calls on the same day can both answer "saved"; add a transaction if the store stops being per-day rows
@@ -225,6 +237,7 @@ const loadUserSignals = async (userId) => {
 module.exports = {
     EVENT_TYPES,
     recordUserEvent,
+    hasCookedToday,
     toggleDishSaved,
     listUserEvents,
     clearUserEvents,

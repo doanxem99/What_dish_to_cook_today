@@ -23,7 +23,9 @@ export default {
       needIngredient: false,
       searchTimer: null,
       stats: null,
+      statsError: false,
       rails: {},
+      railState: {},
       popular: []
     }
   },
@@ -85,11 +87,13 @@ export default {
       }
     },
     async loadStats() {
+      this.statsError = false
       try {
         const payload = await api.get('/api/catalog/stats')
         this.stats = payload && payload.data ? payload.data : null
       } catch (error) {
         this.stats = null
+        this.statsError = true
       }
     },
     cuisineCount(value) {
@@ -97,24 +101,28 @@ export default {
       const row = this.stats.cuisines.find(entry => entry.cuisine === value)
       return row ? row.count : 0
     },
-    async loadRails() {
-      const rails = {}
-      await Promise.all(CUISINES.map(async cuisine => {
-        try {
-          const payload = await api.get(`/api/dish/selection/?cuisine=${cuisine}&sort=name`)
-          rails[cuisine] = payload && Array.isArray(payload.data) ? payload.data : []
-        } catch (error) {
-          rails[cuisine] = []
-        }
-      }))
-      this.rails = rails
+    async loadRail(cuisine) {
+      this.railState[cuisine] = 'loading'
+      try {
+        const payload = await api.get(`/api/dish/selection/?cuisine=${cuisine}&limit=3&sort=name`)
+        this.rails = { ...this.rails, [cuisine]: payload && Array.isArray(payload.data) ? payload.data : [] }
+        this.railState[cuisine] = 'ready'
+      } catch (error) {
+        this.rails = { ...this.rails, [cuisine]: [] }
+        this.railState[cuisine] = 'error'
+      }
+    },
+    loadRails() {
+      //A rail shows its loading line until its own request settles, so empty never lies.
+      this.railState = Object.fromEntries(CUISINES.map(cuisine => [cuisine, 'loading']))
+      return Promise.all(CUISINES.map(cuisine => this.loadRail(cuisine)))
     },
     async loadPopular() {
       try {
-        //Votes live on the best post; the row is explicitly ranked by them, nothing else
-        const payload = await api.get('/api/dish/selection/')
+        //Votes live on the best post; the server ranks and caps the rows
+        const payload = await api.get('/api/dish/selection/?sort=votes&limit=3')
         const rows = payload && Array.isArray(payload.data) ? payload.data : []
-        this.popular = rows.slice().sort((a, b) => (b.points || 0) - (a.points || 0)).slice(0, 3)
+        this.popular = rows.filter(row => (row.points || 0) > 0)
       } catch (error) {
         this.popular = []
       }
@@ -238,7 +246,7 @@ export default {
         </div>
       </div>
 
-      <aside class="ruled p-4">
+      <aside class="ruled p-4 self-start">
         <h2 class="eyebrow">{{ t('home.dishOfDay') }}</h2>
         <p v-if="loadingBest" class="state" aria-live="polite">{{ t('common.loading') }}</p>
         <div v-else-if="bestPost">
@@ -267,13 +275,15 @@ export default {
           :cuisine="cuisine"
           :count="cuisineCount(cuisine)"
           :rows="rails[cuisine] || []"
+          :state="railState[cuisine] || 'loading'"
+          @retry="loadRail(cuisine)"
         />
       </div>
     </section>
 
-    <section v-if="stats" class="ruled mt-6 p-4" :aria-label="t('home.statsTitle')">
+    <section v-if="stats || statsError" class="ruled mt-6 p-4" :aria-label="t('home.statsTitle')">
       <p class="eyebrow">{{ t('home.statsTitle') }}</p>
-      <div class="stats-strip mt-2">
+      <div v-if="stats" class="stats-strip mt-2">
         <div class="stat">
           <span class="stat-number">{{ stats.dishes }}</span>
           <span class="eyebrow">{{ t('home.statsDishes') }}</span>
@@ -286,6 +296,10 @@ export default {
           <span class="stat-number">{{ stats.cuisines.length }}</span>
           <span class="eyebrow">{{ t('home.statsCuisines') }}</span>
         </div>
+      </div>
+      <div v-else class="mt-2 flex flex-wrap items-baseline gap-2" role="status">
+        <span class="text-sm" style="color: var(--board-dim)">{{ t('common.countsUnavailable') }}</span>
+        <button class="btn text-xs" type="button" @click="loadStats">{{ t('common.retry') }}</button>
       </div>
     </section>
 
