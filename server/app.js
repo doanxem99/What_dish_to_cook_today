@@ -49,6 +49,7 @@ app.use(adminMaintenance.maintenanceMiddleware);
 //+ API
 app.use('/api/auth', require('./routes/api/auth'));
 app.use('/api/health', require('./routes/api/health'));
+app.use('/api/image', require('./routes/api/image')({ serverRoot: rootPath }));
 app.use('/api/admin', require('./routes/api/admin'));
 app.use('/api/ingredient', require('./routes/api/ingredient'));
 app.use('/api/dish', require('./routes/api/dish'));

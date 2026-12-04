@@ -1,0 +1,191 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs-extra');
+const os = require('os');
+const path = require('path');
+const { once } = require('node:events');
+const express = require('express');
+
+//Count real sharp() calls so a cache hit and a shared in-flight render are visible.
+const sharpOriginal = require('sharp');
+const sharpModulePath = require.resolve('sharp');
+const sharpCacheEntry = require.cache[sharpModulePath];
+let sharpCalls = 0;
+sharpCacheEntry.exports = function(...args) {
+    sharpCalls++;
+    return sharpOriginal(...args);
+};
+const createImageRouter = require('../routes/api/image');
+const thumbnails = require('../config/image/thumbnails');
+sharpCacheEntry.exports = sharpOriginal;
+
+const WIDTHS = [160, 320, 480, 640, 960];
+
+let serverRoot;
+let server;
+let baseUrl;
+
+async function startServer() {
+    serverRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'wdct-thumbs-'));
+    await fs.outputFile(
+        path.join(serverRoot, 'public', 'pictures', 'dish.jpg'),
+        await sharpOriginal({
+            create: { width: 900, height: 600, channels: 3, background: { r: 180, g: 90, b: 40 } }
+        }).jpeg({ quality: 90 }).toBuffer()
+    );
+    await fs.outputFile(
+        path.join(serverRoot, 'public', 'gallery', 'small.png'),
+        await sharpOriginal({
+            create: { width: 100, height: 80, channels: 3, background: { r: 20, g: 120, b: 200 } }
+        }).png().toBuffer()
+    );
+    await fs.outputFile(path.join(serverRoot, 'public', 'gallery', 'notes.txt'), 'not an image');
+    await fs.copy(
+        path.join(serverRoot, 'public', 'pictures', 'dish.jpg'),
+        path.join(serverRoot, 'public', 'pictures', 'concurrent.jpg')
+    );
+
+    const app = express();
+    app.use('/api/image', createImageRouter({ serverRoot }));
+    server = app.listen(0);
+    await once(server, 'listening');
+    baseUrl = `http://127.0.0.1:${server.address().port}`;
+}
+
+async function thumb(query, accept) {
+    const headers = accept ? { accept } : {};
+    return fetch(`${baseUrl}/api/image/thumb?${query}`, { headers });
+}
+
+function cacheFiles() {
+    const dir = path.join(serverRoot, 'public', '.thumbs');
+    return fs.existsSync(dir) ? fs.readdirSync(dir) : [];
+}
+
+test.before(startServer);
+
+test.after(async () => {
+    server.close();
+    await fs.remove(serverRoot);
+});
+
+test('thumbnailPath is a stable hash with the format extension', () => {
+    const webp = thumbnails.thumbnailPath(serverRoot, 'public/pictures/dish.jpg', 320, 'webp');
+    const jpeg = thumbnails.thumbnailPath(serverRoot, 'public/pictures/dish.jpg', 320, 'jpeg');
+    assert.match(path.basename(webp), /^[a-f0-9]{64}\.webp$/);
+    assert.match(path.basename(jpeg), /^[a-f0-9]{64}\.jpg$/);
+    assert.strictEqual(webp, thumbnails.thumbnailPath(serverRoot, 'public/pictures/dish.jpg', 320, 'webp'));
+    assert.notStrictEqual(webp, thumbnails.thumbnailPath(serverRoot, 'public/pictures/dish.jpg', 480, 'webp'));
+});
+
+test('every allowed width returns a WebP at that width with a long cache header', async () => {
+    for (const width of WIDTHS) {
+        const response = await thumb(`path=public/pictures/dish.jpg&w=${width}`, 'image/webp');
+        assert.strictEqual(response.status, 200, `width ${width}`);
+        assert.strictEqual(response.headers.get('content-type'), 'image/webp');
+        assert.strictEqual(response.headers.get('cache-control'), 'public, max-age=31536000, immutable');
+        const body = Buffer.from(await response.arrayBuffer());
+        const metadata = await sharpOriginal(body).metadata();
+        assert.strictEqual(metadata.format, 'webp');
+        assert.strictEqual(metadata.width, Math.min(width, 900));
+    }
+});
+
+test('a missing width defaults to 480', async () => {
+    const response = await thumb('path=public/pictures/dish.jpg', 'image/webp');
+    assert.strictEqual(response.status, 200);
+    const metadata = await sharpOriginal(Buffer.from(await response.arrayBuffer())).metadata();
+    assert.strictEqual(metadata.width, 480);
+});
+
+test('a JPEG client gets a JPEG thumbnail', async () => {
+    const response = await thumb('path=public/pictures/dish.jpg&w=320', 'image/jpeg');
+    assert.strictEqual(response.status, 200);
+    assert.strictEqual(response.headers.get('content-type'), 'image/jpeg');
+    const metadata = await sharpOriginal(Buffer.from(await response.arrayBuffer())).metadata();
+    assert.strictEqual(metadata.format, 'jpeg');
+    assert.strictEqual(metadata.width, 320);
+});
+
+test('a width outside the allowed list is a 400', async () => {
+    for (const width of ['100', '321', 'abc', '', '-480', '480.5']) {
+        const response = await thumb(`path=public/pictures/dish.jpg&w=${encodeURIComponent(width)}`);
+        assert.strictEqual(response.status, 400, `width ${JSON.stringify(width)}`);
+        const body = await response.json();
+        assert.strictEqual(body.isSuccess, false);
+        assert.strictEqual(typeof body.detail, 'string');
+    }
+});
+
+test('traversal and non-public paths are a 400', async () => {
+    const attempts = [
+        '../../etc/passwd',
+        'public/../../server/app.js',
+        'public/..\\..\\server\\app.js',
+        '..\\..\\server\\app.js',
+        'pictures/dish.jpg',
+        '/public/pictures/dish.jpg',
+        'public/pictures/../../../server/package.json'
+    ];
+    for (const attempt of attempts) {
+        const response = await thumb(`path=${encodeURIComponent(attempt)}&w=320`);
+        assert.strictEqual(response.status, 400, attempt);
+        const body = await response.json();
+        assert.strictEqual(body.isSuccess, false);
+    }
+});
+
+test('a missing source is a 404 and creates no cache file', async () => {
+    const before = cacheFiles().length;
+    const response = await thumb('path=public/pictures/missing.jpg&w=320');
+    assert.strictEqual(response.status, 404);
+    const body = await response.json();
+    assert.strictEqual(body.isSuccess, false);
+    assert.strictEqual(cacheFiles().length, before);
+});
+
+test('a non-image source is a 422 and creates no cache file', async () => {
+    const before = cacheFiles().length;
+    const response = await thumb('path=public/gallery/notes.txt&w=320');
+    assert.strictEqual(response.status, 422);
+    const body = await response.json();
+    assert.strictEqual(body.isSuccess, false);
+    assert.strictEqual(typeof body.detail, 'string');
+    assert.strictEqual(cacheFiles().length, before);
+});
+
+test('a source smaller than the width is never enlarged', async () => {
+    const response = await thumb('path=public/gallery/small.png&w=960', 'image/webp');
+    assert.strictEqual(response.status, 200);
+    const metadata = await sharpOriginal(Buffer.from(await response.arrayBuffer())).metadata();
+    assert.strictEqual(metadata.width, 100);
+});
+
+test('the second request for one URL is served from disk without resizing', async () => {
+    const url = 'path=public/pictures/dish.jpg&w=640';
+    await thumb(url, 'image/jpeg');
+    const before = sharpCalls;
+    const response = await thumb(url, 'image/jpeg');
+    assert.strictEqual(response.status, 200);
+    assert.strictEqual(sharpCalls, before);
+});
+
+test('concurrent requests for one missing cache entry share a single render', async () => {
+    const storedPath = 'public/pictures/concurrent.jpg';
+    const before = sharpCalls;
+    const results = await Promise.all([
+        thumbnails.renderThumbnail(serverRoot, storedPath, 160, 'webp'),
+        thumbnails.renderThumbnail(serverRoot, storedPath, 160, 'webp'),
+        thumbnails.renderThumbnail(serverRoot, storedPath, 160, 'webp')
+    ]);
+    assert.strictEqual(sharpCalls - before, 1);
+    assert.strictEqual(new Set(results.map(result => result.path)).size, 1);
+    assert.ok(fs.existsSync(results[0].path));
+});
+
+test('renderThumbnail rejects a path outside public with a bad_path error', async () => {
+    await assert.rejects(
+        thumbnails.renderThumbnail(serverRoot, 'public/../../server/app.js', 320, 'webp'),
+        (error) => error.code === 'bad_path'
+    );
+});

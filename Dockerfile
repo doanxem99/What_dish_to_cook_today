@@ -27,8 +27,8 @@ COPY PRODUCT.md README.md /
 COPY docs/help/ /docs/help/
 #The app runs as the unprivileged node user. Every writable path is created and owned here:
 #an empty named volume inherits the image directory's owner on first use.
-RUN mkdir -p /app/backups /app/public/gallery /app/config/debug/data \
-  && chown -R node:node /app/backups /app/public/gallery /app/config/debug/data
+RUN mkdir -p /app/backups /app/public/gallery /app/public/.thumbs /app/config/debug/data \
+  && chown -R node:node /app/backups /app/public/gallery /app/public/.thumbs /app/config/debug/data
 #shortcut: a volume created by an older image is owned by root and node cannot write it;
 #recreate it with "docker compose down -v" or chown it once, then upgrade to a root entrypoint.
 USER node
