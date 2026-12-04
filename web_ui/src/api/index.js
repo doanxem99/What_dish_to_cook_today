@@ -6,6 +6,14 @@ export function serverBase(url = serverInfo.serverUrl) {
 }
 
 //One HTTP module. Errors become {status, message} so screens can render a state instead of throwing raw axios noise.
+const SESSION_EXEMPT = new Set(['/api/ai/status'])
+let sessionExpiredHandler = null
+
+//main.js supplies the handler: the client stays free of the router and the store.
+export function setSessionExpiredHandler(handler) {
+    sessionExpiredHandler = typeof handler === 'function' ? handler : null
+}
+
 async function request(method, path, body) {
     const response = await fetch(serverBase() + path, {
         method,
@@ -23,6 +31,10 @@ async function request(method, path, body) {
     }
 
     if (!response.ok) {
+        //A guest hits 401 on the AI probe by design; every other 401 ends the stored session.
+        if (response.status === 401 && !SESSION_EXEMPT.has(path.split('?')[0]) && sessionExpiredHandler) {
+            sessionExpiredHandler()
+        }
         const plain = typeof data === 'string' ? data.trim() : ''
         const message = (data && (data.message || data.detail)) ||
             (plain ? plain.slice(0, 200) : `Request failed (${response.status})`)

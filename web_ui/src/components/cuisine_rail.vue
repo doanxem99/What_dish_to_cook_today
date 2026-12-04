@@ -15,8 +15,10 @@ export default {
   props: {
     cuisine: { type: String, required: true },
     count: { type: Number, default: null },
-    rows: { type: Array, default: () => [] }
+    rows: { type: Array, default: () => [] },
+    state: { type: String, default: 'ready' }
   },
+  emits: ['retry'],
   computed: {
     t() { return useI18n().t },
     locale() { return useI18n().locale.value },
@@ -42,7 +44,12 @@ export default {
       <router-link class="btn text-xs" :to="seeAll">{{ t('home.browseSeeAll') }}</router-link>
     </div>
 
-    <ul v-if="visible.length" class="rail-row mt-3">
+    <p v-if="state === 'loading'" class="state" aria-live="polite">{{ t('common.loadingDishes') }}</p>
+    <div v-else-if="state === 'error'" class="state" role="alert">
+      <p>{{ t('common.railError') }}</p>
+      <button class="btn mt-2 text-xs" type="button" @click="$emit('retry')">{{ t('common.retry') }}</button>
+    </div>
+    <ul v-else-if="visible.length" class="rail-row mt-3">
       <li v-for="row in visible" :key="row.id" class="rail-item">
         <router-link class="rail-card" :to="{ path: '/dish_detail', query: { dish_id: row.id } }">
           <img v-if="row.profile_image" class="rail-image" :src="image(row.profile_image)" alt="" loading="lazy" />

@@ -111,6 +111,13 @@ export const useAuthStore = defineStore("auth", {
                 Cookie.set('user', JSON.stringify(this.user));
             }
         },
+        //A 401 while signed in means the server dropped the token: clear only the local session.
+        expireSession() {
+            this.user = null;
+            this.isLogin = false;
+            this.jumpPage = null;
+            Cookie.remove('user');
+        },
         async signOut() {
             try {
                 await authAction.signout()

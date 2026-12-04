@@ -44,4 +44,19 @@ describe('cuisine rail', () => {
         expect(html).toContain('common.emptyTitle')
         expect(html).not.toContain('rail-card')
     })
+
+    test('shows a loading line instead of the empty state while the request runs', async () => {
+        const html = await renderRail({ rows: [], state: 'loading' })
+
+        expect(html).toContain('common.loadingDishes')
+        expect(html).not.toContain('common.emptyTitle')
+    })
+
+    test('shows a short error and a retry control when the request fails', async () => {
+        const html = await renderRail({ rows: [], state: 'error' })
+
+        expect(html).toContain('common.railError')
+        expect(html).toContain('common.retry')
+        expect(html).not.toContain('common.emptyTitle')
+    })
 })

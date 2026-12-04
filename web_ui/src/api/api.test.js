@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { api, serverBase } from './index.js'
+import { api, serverBase, setSessionExpiredHandler } from './index.js'
 
 function stubFetch(response) {
     globalThis.fetch = vi.fn(async () => response)
 }
 
 afterEach(() => {
+    setSessionExpiredHandler(null)
     vi.restoreAllMocks()
 })
 
@@ -38,5 +39,37 @@ describe('api', () => {
         expect(serverBase('https://api.example')).toBe('https://api.example')
         expect(serverBase('https://api.example/')).toBe('https://api.example')
         expect(serverBase('https://api.example/') + '/api/x').toBe('https://api.example/api/x')
+    })
+})
+
+describe('session expiry', () => {
+    it('signals an expired session when a request answers 401', async () => {
+        const expired = vi.fn()
+        setSessionExpiredHandler(expired)
+        stubFetch({ ok: false, status: 401, text: async () => '{"message":"unauthorized"}' })
+
+        await expect(api.get('/api/profile')).rejects.toMatchObject({ status: 401 })
+
+        expect(expired).toHaveBeenCalledTimes(1)
+    })
+
+    it('ignores the guest 401 from the AI status probe', async () => {
+        const expired = vi.fn()
+        setSessionExpiredHandler(expired)
+        stubFetch({ ok: false, status: 401, text: async () => '{"message":"unauthorized"}' })
+
+        await expect(api.get('/api/ai/status')).rejects.toMatchObject({ status: 401 })
+
+        expect(expired).not.toHaveBeenCalled()
+    })
+
+    it('does not signal on a failure that is not a 401', async () => {
+        const expired = vi.fn()
+        setSessionExpiredHandler(expired)
+        stubFetch({ ok: false, status: 500, text: async () => '{"message":"boom"}' })
+
+        await expect(api.get('/api/profile')).rejects.toMatchObject({ status: 500 })
+
+        expect(expired).not.toHaveBeenCalled()
     })
 })
