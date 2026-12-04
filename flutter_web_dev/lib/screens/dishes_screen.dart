@@ -246,7 +246,7 @@ class _DishesScreenState extends State<DishesScreen> {
                     for (final row in _rows)
                       SizedBox(
                         width: cardWidth,
-                        child: _gridCard(row, state, tokens, cardHeight),
+                        child: _gridCard(row, state, tokens, cardHeight, cardWidth),
                       ),
                   ],
                 );
@@ -473,7 +473,7 @@ class _DishesScreenState extends State<DishesScreen> {
     );
   }
 
-  Widget _gridCard(DishPreview row, AppState state, BoardTokens tokens, double height) {
+  Widget _gridCard(DishPreview row, AppState state, BoardTokens tokens, double height, double cardWidth) {
     final detail = row.detail(state.locale);
     final api = AppScope.of(context).api;
     return SizedBox(
@@ -492,7 +492,7 @@ class _DishesScreenState extends State<DishesScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               BoardImage(
-                url: api.thumbUrl(row.image, 480),
+                url: api.thumbUrl(row.image, (cardWidth * 2).round()),
                 fallback: api.imageUrl(row.image),
                 width: double.infinity,
                 height: 144,
