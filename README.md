@@ -277,9 +277,20 @@ request and serves it with a one-day cache header and a source-mtime ETag: the b
 after a day and gets a 304 while nothing changed, so a replaced photo appears within a day and no
 version is needed in the URL. The cache key includes the source's modification time, so replacing a
 photo gives it a new key and the next request renders the new bytes; deleting a photo answers 404
-even while its old thumb is still on disk. Superseded cache files are never removed, so clear
-`server/public/.thumbs/` when you want the space back. The folder is generated, ignored by git and
-safe to delete at any time. The cache has no eviction or size cap yet.
+even while its old thumb is still on disk. Cache files are generated, ignored by git and safe to
+delete at any time. A replaced photo leaves its old file behind; prune by age with:
+
+```bash
+cd server
+node scripts/cleanup-thumbs.mjs --dry-run   # list what 30 days of pruning would remove
+node scripts/cleanup-thumbs.mjs             # remove thumbs untouched for 30 days
+node scripts/cleanup-thumbs.mjs --all       # empty the cache folder
+```
+
+`--days=N` changes the age cut-off. `--dry-run` only prints the files, count and bytes. The script
+refuses to leave `server/public/.thumbs`, never follows symlinks and removes only `.webp`/`.jpg`
+files. Hot thumbs regenerate on their next request. A monthly run, or one before a backup, keeps the
+folder bounded.
 
 Server backups land in `BACKUP_DIR` (`server/backups` locally, the `backup-data` volume in
 Compose). Each is `backup-YYYYMMDD-HHmmss.json.gz`, the newest 10 are kept, and the archive

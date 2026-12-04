@@ -29,19 +29,25 @@ manual pruner. Implements [docs/superpowers/plans/2026-12-05-thumb-cache-lifecyc
 - [x] Failing tests: new `Cache-Control`, 200 then 304 with the returned ETag, stale ETag is 200.
 - [x] Implement ETag and conditional response; green tests.
 - [x] Update `docs/API.md` and `README.md`.
-- [ ] Failing tests for `selectExpired` and `resolveCacheTarget`.
-- [ ] Implement selector and `cleanup-thumbs.mjs`; green tests.
-- [ ] Update `README.md` and `docs/KNOWN_ISSUES.md`.
-- [ ] `cd server && npm test`, `cd web_ui && npx vitest run`, container checks.
+- [x] Failing tests for `selectExpired` and `resolveCacheTarget`.
+- [x] Implement selector and `cleanup-thumbs.mjs`; green tests.
+- [x] Update `README.md` and `docs/KNOWN_ISSUES.md`.
+- [x] `cd server && npm test`, `cd web_ui && npx vitest run`, container checks.
 
 ## Verification
 
-- `cd server && npm test` → all pass.
-- `cd web_ui && npx vitest run` → all pass.
-- Container: two thumb requests give 200 then 304; replacing the source bytes gives a new ETag and
-  new bytes.
-- Container: `node scripts/cleanup-thumbs.mjs --days=0 --dry-run` lists the thumbs; `--all` empties
-  the folder; `/dishes` regenerates them.
+- `cd server && npm test` → 315 pass, 0 fail.
+- `cd web_ui && npx vitest run` → 21 files, 138 tests pass.
+- Container, phase 1: first request 200 with
+  `ETag: "1796139484000-320-webp-17716"` and the one-day header; the same request with
+  `If-None-Match` answered 304 with no body. Replacing the source bytes gave
+  `ETag: "1796401527131.4463-320-webp-11844"` and different bytes; restoring the original file
+  returned the original ETag and bytes.
+- Container, phase 2: `--days=0 --dry-run` listed the three seeded `.webp` files and
+  `3 file(s), 40338 byte(s)`. `--all` removed them and `ls -A` showed 0. Requesting all 88 dish
+  `profile_image` thumbs at 320 then regenerated 88 cache files with 0 non-200 answers.
+- Safety: `--dir=public` exited 1 with `Refusing to clean public: target must stay inside ...`.
+  Selector tests cover directories, symlinks, non-cache extensions, new files and exact cutoff.
 
 ## Accepted risks
 
@@ -49,3 +55,6 @@ manual pruner. Implements [docs/superpowers/plans/2026-12-05-thumb-cache-lifecyc
   time. Hot entries are pruned on purpose.
 - `mtimeMs` granularity on some filesystems can keep an old ETag after a same-size replace inside one
   clock tick; the cache key already has the same limit.
+- The pruner is manual; a hosted deployment must schedule it. Recorded in `docs/KNOWN_ISSUES.md`.
+- `--dir` exists so a prune target can be checked and tested; it still refuses anything outside
+  `server/public/.thumbs` and re-checks the real path of an explicit target.

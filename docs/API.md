@@ -190,8 +190,9 @@ replaced photo gets a new ETag and appears within a day without a version in the
 The source is checked before the cache is read, so a deleted source answers 404 even while its
 old thumb is on disk. Cache files are written on first request to `server/public/.thumbs/` and
 keyed by a hash of the normalised stored path, width, format and source modification time, so
-replacing a photo yields a new key and fresh bytes. Nothing evicts the old files yet; see
-[docs/KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+replacing a photo yields a new key and fresh bytes. Superseded files stay until
+`node scripts/cleanup-thumbs.mjs` prunes them; see the thumbnail section of
+[README.md](../README.md).
 
 ## Translation — `/api/translate`
 
