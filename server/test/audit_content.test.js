@@ -121,7 +121,7 @@ beforeEach(async () => {
 });
 
 test('a successful dish create writes exactly one dish.create row', async () => {
-    const cook = await createUser('cook');
+    const cook = await createUser('cook', ['user', 'editor']);
 
     const response = await call('/api/dish/profile/create_dish', tokenFor(cook), 'POST', {
         name: 'Pho Bo',
@@ -171,7 +171,7 @@ test('a successful dish post create writes one dish_post.create row', async () =
 });
 
 test('a successful ingredient create writes one ingredient.create row', async () => {
-    const cook = await createUser('cook');
+    const cook = await createUser('cook', ['user', 'editor']);
 
     const response = await call('/api/ingredient/profile/create_ingredient', tokenFor(cook), 'POST', {
         name: 'Beef',
@@ -267,7 +267,7 @@ test('an ingredient post edit writes the edit action, not a second create', asyn
 });
 
 test('a failed audit write still answers the create with 200', async () => {
-    const cook = await createUser('cook');
+    const cook = await createUser('cook', ['user', 'editor']);
     const original = collections.AuditLog.create;
     collections.AuditLog.create = async () => {
         throw new Error('audit down');
@@ -299,7 +299,7 @@ test('a failed audit write still answers the create with 200', async () => {
 });
 
 test('a rejected create writes no audit row', async () => {
-    const cook = await createUser('cook');
+    const cook = await createUser('cook', ['user', 'editor']);
 
     const dish = await call('/api/dish/profile/create_dish', tokenFor(cook), 'POST', {
         name: 'Pho 123',

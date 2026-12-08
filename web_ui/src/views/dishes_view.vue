@@ -183,9 +183,12 @@ export default {
             @click="setView('grid')"
           ><font-awesome-icon :icon="['fas', 'table-cells']" /></button>
         </div>
-        <button v-if="auth.isLogin" class="btn" type="button" @click="openNew">
+        <button v-if="auth.isLogin && auth.isEditor" class="btn" type="button" @click="openNew">
           {{ t('edit.newDish') }}
         </button>
+        <p v-else-if="auth.isLogin" class="text-sm" style="color: var(--board-dim)">
+          {{ t('dishes.editorOnly') }}
+        </p>
       </div>
     </div>
 

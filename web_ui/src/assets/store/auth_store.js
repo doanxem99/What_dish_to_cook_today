@@ -44,6 +44,8 @@ export const useAuthStore = defineStore("auth", {
     }),
     getters: {
         isAdmin: (state) => Boolean(state.user && Array.isArray(state.user.roles) && state.user.roles.includes('admin')),
+        isEditor: (state) => Boolean(state.user && Array.isArray(state.user.roles)
+            && (state.user.roles.includes('editor') || state.user.roles.includes('admin'))),
         mustChange: (state) => Boolean(state.user && state.user.mustChange),
     },
     actions: {

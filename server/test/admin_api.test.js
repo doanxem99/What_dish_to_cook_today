@@ -256,6 +256,49 @@ test('the only admin cannot lose the role and a second admin can be demoted', as
 });
 
 
+test('an admin grants and revokes the editor role, with an audit row for each', async () => {
+    const admin = await createUser({ username: 'boss', roles: ['user', 'admin'] });
+    const cook = await createUser({ username: 'cook', roles: ['user'] });
+
+    const granted = await call(`/api/admin/users/${cook._id}/editor`, tokenFor(admin), 'POST', { editor: true });
+    assert.strictEqual(granted.status, 200);
+    assert.deepStrictEqual(granted.body.roles, ['user', 'editor']);
+
+    const removed = await call(`/api/admin/users/${cook._id}/editor`, tokenFor(admin), 'POST', { editor: false });
+    assert.strictEqual(removed.status, 200);
+    assert.deepStrictEqual(removed.body.roles, ['user']);
+
+    const rows = await collections.AuditLog.find({ action: 'user.editor' }).sort({ created_at: 1 });
+    assert.deepStrictEqual(rows.map(row => row.detail), ['editor granted', 'editor removed']);
+    assert.ok(rows.every(row => String(row.target_id) === String(cook._id)));
+    assert.ok(rows.every(row => String(row.actor_id) === String(admin._id)));
+});
+
+test('removing the editor role leaves admin rights alone', async () => {
+    const admin = await createUser({ username: 'boss', roles: ['user', 'admin'] });
+
+    await call(`/api/admin/users/${admin._id}/editor`, tokenFor(admin), 'POST', { editor: true });
+    const removed = await call(`/api/admin/users/${admin._id}/editor`, tokenFor(admin), 'POST', { editor: false });
+
+    assert.strictEqual(removed.status, 200);
+    assert.deepStrictEqual(removed.body.roles, ['user', 'admin']);
+});
+
+test('only an admin may change the editor role and a missing user is 404', async () => {
+    const cook = await createUser({ username: 'cook', roles: ['user'] });
+    const admin = await createUser({ username: 'boss', roles: ['user', 'admin'] });
+
+    const forbidden = await call(`/api/admin/users/${cook._id}/editor`, tokenFor(cook), 'POST', { editor: true });
+    assert.strictEqual(forbidden.status, 403);
+
+    const missing = await call('/api/admin/users/000000000000000000000000/editor', tokenFor(admin), 'POST', { editor: true });
+    assert.strictEqual(missing.status, 404);
+    assert.strictEqual(missing.body.error.code, 'not_found');
+
+    const invalid = await call(`/api/admin/users/${cook._id}/editor`, tokenFor(admin), 'POST', { editor: 'yes' });
+    assert.strictEqual(invalid.status, 400);
+});
+
 test('an admin cannot disable themselves', async () => {
     const admin = await createUser({ username: 'boss', roles: ['user', 'admin'] });
     await createUser({ username: 'second', roles: ['user', 'admin'] });

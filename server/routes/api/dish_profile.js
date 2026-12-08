@@ -7,6 +7,7 @@ const jwt = require('jsonwebtoken');
 const appDebug = require('../../config/debug/app_debug');
 const profileEnum = require('../../config/enum/profile_enum');
 const { verifyToken } = require('./verifyToken');
+const { requireEditor } = require('../../config/admin/require_editor');
 const { recordAudit } = require('../../config/admin/audit');
 const indexJob = require('../../config/ai/index_job');
 const { hasCookedToday } = require('../../config/ai/events');
@@ -436,7 +437,7 @@ const listComments = async function(_dishPostId, _viewerId) {
 
 // Route handlers with async/await
 // Post request to create a dish with verification token
-router.post('/create_dish', verifyToken, async function(req, res) {
+router.post('/create_dish', requireEditor, async function(req, res) {
     const result = await createDish(req.body);
     if (result.status === profileEnum.ProfileStatus_Create.Success) {
         const detail = (typeof req.body.name === 'string' ? req.body.name.trim() : '')

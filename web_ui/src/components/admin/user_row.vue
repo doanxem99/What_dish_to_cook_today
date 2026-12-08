@@ -11,10 +11,11 @@ const props = defineProps({
   error: { type: String, default: '' }
 })
 
-const emit = defineEmits(['role', 'disabled', 'password', 'ai', 'limit'])
+const emit = defineEmits(['role', 'editor', 'disabled', 'password', 'ai', 'limit'])
 const { t } = useI18n()
 
 const isAdmin = computed(() => (props.row.roles || []).includes('admin'))
+const isEditor = computed(() => (props.row.roles || []).includes('editor'))
 const isDisabled = computed(() => props.row.is_disabled === true)
 const aiDisabled = computed(() => props.row.ai_disabled === true)
 const limit = ref('')
@@ -83,6 +84,7 @@ function saveLimit() {
       <span class="chip user-chip" :class="{ 'is-admin': isAdmin }">
         {{ isAdmin ? t('admin.users.admin') : t('admin.users.user') }}
       </span>
+      <span v-if="isEditor" class="chip user-chip is-editor">{{ t('admin.users.editor') }}</span>
     </td>
     <td :data-label="t('admin.users.status')">
       <span v-if="isDisabled" class="chip user-chip is-off">{{ t('admin.users.disabled') }}</span>
@@ -97,6 +99,12 @@ function saveLimit() {
           :disabled="busy || (isAdmin && Boolean(guard))"
           @click="emit('role', row, !isAdmin)"
         >{{ isAdmin ? t('admin.users.demote') : t('admin.users.promote') }}</button>
+        <button
+          class="btn"
+          type="button"
+          :disabled="busy"
+          @click="emit('editor', row, !isEditor)"
+        >{{ isEditor ? t('admin.users.removeEditor') : t('admin.users.makeEditor') }}</button>
         <button
           class="btn"
           type="button"
@@ -159,6 +167,11 @@ function saveLimit() {
 .user-chip.is-admin {
   border-color: var(--board-amber);
   color: var(--board-amber);
+}
+
+.user-chip.is-editor {
+  border-color: var(--board-green);
+  color: var(--board-green);
 }
 
 .user-chip.is-off {

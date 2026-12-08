@@ -44,6 +44,7 @@ const Role = mongoose.model('role', {
 //Roles the server needs; created on boot when missing
 const default_roles = [
     { name: 'user', description: 'User role' },
+    { name: 'editor', description: 'Editor role' },
     { name: 'admin', description: 'Admin role' }
 ];
 
