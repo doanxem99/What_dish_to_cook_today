@@ -11,7 +11,6 @@ const events = require('./events');
 const { inferMode } = require('./intent');
 
 const TRANSCRIPT_LIMIT = 20;
-const TRANSCRIPT_TTL_DAYS = 30;
 const CONTEXT_MESSAGES = 20;
 const PASSAGE_LIMIT = 6;
 
@@ -20,8 +19,6 @@ let testHooks = null;
 const setTestHooks = (hooks) => {
     testHooks = hooks || null;
 };
-
-const expiresAt = (now) => new Date(now.getTime() + TRANSCRIPT_TTL_DAYS * 86400 * 1000);
 
 const startOfUtcDay = (now = new Date()) => new Date(Date.UTC(
     now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()
@@ -178,8 +175,7 @@ const loadConversation = async (userId) => {
         user_id: userId,
         session_id: crypto.randomUUID(),
         messages: [],
-        updated_at: new Date(),
-        expires_at: expiresAt(new Date())
+        updated_at: new Date()
     });
 };
 
@@ -191,7 +187,7 @@ const appendMessages = async (conversationId, entries, now) => {
         { _id: conversationId },
         {
             $push: { messages: { $each: list, $slice: -TRANSCRIPT_LIMIT } },
-            $set: { updated_at: now, expires_at: expiresAt(now) }
+            $set: { updated_at: now }
         }
     );
 };

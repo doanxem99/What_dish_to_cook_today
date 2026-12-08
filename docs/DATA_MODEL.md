@@ -134,7 +134,7 @@ the Node process. Docs are limited to `PRODUCT.md`, `README.md` and `docs/help/*
 
 ### `ai_conversation`
 
-One rolling transcript per user; deleted by its owner or by the TTL.
+One rolling transcript per user; kept until its owner deletes it.
 
 | Field | Type | Notes |
 |---|---|---|
@@ -142,7 +142,6 @@ One rolling transcript per user; deleted by its owner or by the TTL.
 | `session_id` | String | UUID sent as `x-opencode-session` |
 | `messages` | Array | `{role, content, mode, citations, tool_summary, stopped, created_at}`; at most 20 stored |
 | `updated_at` | Date | |
-| `expires_at` | Date | TTL index with `expireAfterSeconds: 0`; 30 days |
 
 ### `ai_call`
 

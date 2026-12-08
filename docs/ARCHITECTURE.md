@@ -157,7 +157,7 @@ removing the last enabled admin answer 409.
 POST /api/ai/chat (SSE, verifyToken)
   AI on, not maintenance, user not disabled, budget not reached, quota remains
   1. validate message 1-2000, mode, capability, locale
-  2. load the one rolling AiConversation (20 stored messages, 30-day TTL)
+  2. load the one rolling AiConversation (20 stored messages, kept until deleted)
   3. embed the question through Ollama; on failure continue with tool-only retrieval
   4. retrieve top 6 ai_embedding passages by cosine, locale first, English fallback
   5. build the system prompt; retrieved text is wrapped in <retrieved_data> as data

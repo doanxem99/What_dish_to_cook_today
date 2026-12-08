@@ -130,6 +130,27 @@ router.delete('/conversation', verifyToken, wrap(async (req, res) => {
     return res.status(200).send({ status: 'ok' });
 }));
 
+//Full AI wipe for the caller: transcript, metrics, quota and chat events, never cooking history.
+//The second call is a no-op with zeros, so a retry is safe.
+router.delete('/data', verifyToken, wrap(async (req, res) => {
+    const userId = req.current_user._id;
+    const [conversation, calls, quota, chatEvents] = await Promise.all([
+        collections.AiConversation.deleteMany({ user_id: userId }),
+        collections.AiCall.deleteMany({ user_id: userId }),
+        collections.AiQuota.deleteMany({ user_id: userId }),
+        collections.UserEvent.collection.deleteMany({ user_id: userId, type: 'chat_message' })
+    ]);
+    return res.status(200).send({
+        status: 'ok',
+        deleted: {
+            conversation: conversation.deletedCount || 0,
+            calls: calls.deletedCount || 0,
+            quota: quota.deletedCount || 0,
+            chat_events: chatEvents.deletedCount || 0
+        }
+    });
+}));
+
 router.post('/capability', verifyToken, wrap(async (req, res) => {
     const capability = req.body && req.body.capability;
     if (!CAPABILITIES.includes(capability)) {

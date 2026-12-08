@@ -246,7 +246,7 @@ const AiEmbedding = mongoose.model('ai_embedding', {
 },'ai_embedding');
 AiEmbedding.schema.index({ target_type: 1, target_id: 1, locale: 1, model: 1 }, { unique: true });
 
-//One rolling transcript per user, capped at 20 messages and dropped after 30 days.
+//One rolling transcript per user, capped at 20 messages; kept until the user deletes it.
 const AiConversation = mongoose.model('ai_conversation', {
     user_id : {
         type: mongoose.Schema.Types.ObjectId,
@@ -264,10 +264,8 @@ const AiConversation = mongoose.model('ai_conversation', {
         stopped : Boolean,
         created_at : Date
     }],
-    updated_at : Date,
-    expires_at : Date
+    updated_at : Date
 },'ai_conversation');
-AiConversation.schema.index({ expires_at: 1 }, { expireAfterSeconds: 0 });
 
 //Per-call metrics only. No prompt, reply or retrieved text.
 const AiCall = mongoose.model('ai_call', {

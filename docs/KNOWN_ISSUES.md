@@ -109,6 +109,13 @@ re-reading the codebase.
 28. **`bge-m3` needs a few GB of RAM.** Compose runs it next to MongoDB and the server on the
     same host. Without enough memory the embedding calls fail, answers fall back to tool-only
     retrieval, and the stream reports `embed_down`.
+29. **An existing `ai_conversation` TTL index survives the upgrade.** The schema no longer defines
+    `expires_at`, but a deployment created before this change keeps the old `expires_at_1` index
+    and its rows still expire. Drop it once by hand:
+    `db.ai_conversation.dropIndex('expires_at_1')`. The server never runs that command.
+30. **Deleting AI data lowers the admin usage totals.** `DELETE /api/ai/data` removes the caller's
+    `ai_call` rows, so `/api/admin/ai/usage` counts and the month's budget estimate drop by that
+    user's usage. That is expected: the user asked for those rows to be removed.
 
 ## Deployment notes
 

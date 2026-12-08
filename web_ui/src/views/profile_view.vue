@@ -170,6 +170,19 @@ export default {
         this.aiError = 'common.errorBody'
       }
     },
+    async deleteAllAiData() {
+      if (!window.confirm(this.t('profile.deleteAiDataConfirm'))) return
+      this.aiError = ''
+      this.aiNotice = ''
+      try {
+        await aiApi.deleteAllData()
+        //Calls and chat events are gone, so quota and the history list must be re-read.
+        await this.loadAi()
+        this.aiNotice = 'profile.aiDataDeleted'
+      } catch (error) {
+        this.aiError = 'common.errorBody'
+      }
+    },
     async clearHistory() {
       if (!window.confirm(this.t('profile.clearHistoryConfirm'))) return
       this.historyBusy = true
@@ -245,8 +258,9 @@ export default {
               <option value="act_freely">{{ t('ask.capability.act_freely') }}</option>
             </select>
           </label>
-          <div v-if="ai" class="flex items-end">
+          <div v-if="ai" class="flex items-end gap-2">
             <button class="btn" type="button" @click="deleteConversation">{{ t('profile.deleteConversation') }}</button>
+            <button class="btn btn-quiet" type="button" @click="deleteAllAiData">{{ t('profile.deleteAiData') }}</button>
           </div>
         </div>
 
