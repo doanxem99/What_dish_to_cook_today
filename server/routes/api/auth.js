@@ -148,11 +148,6 @@ router.get('/', function(req, res, next){
 //Create the roles the server needs and promote the configured account once per boot.
 //A missing account is not an error.
 const promoteAdmin = async function(username = default_admin_username()) {
-    //Empty ADMIN_USERNAME means no boot promotion at all
-    if (!username) {
-        console.log('Admin promotion skipped: ADMIN_USERNAME is not set.');
-        return false;
-    }
     try {
         const roles = {};
         for (const seed of database.default_roles) {
@@ -161,6 +156,11 @@ const promoteAdmin = async function(username = default_admin_username()) {
                 { $setOnInsert: seed },
                 { returnDocument: 'after', upsert: true }
             );
+        }
+        //Empty ADMIN_USERNAME means no boot promotion, but the role rows exist above.
+        if (!username) {
+            console.log('Admin promotion skipped: ADMIN_USERNAME is not set.');
+            return false;
         }
         const user = await database.collections.User.findOne({
             $or: [{ username: username }, { email: username }]

@@ -95,10 +95,12 @@ re-reading the codebase.
     server/scripts/ai-check.mjs` reports `skipped: no key` without `OPENCODE_API_KEY`. Live
     tool calling against the default base URL is therefore unverified. Run the check once with
     the intended key before launch.
-25. **Flutter's assistant has two narrow gaps.** Action cards render and apply, the history pager
+25. **Flutter's assistant has three narrow gaps.** Action cards render and apply, the history pager
     works, and `pantry_count` now travels with the question. What is missing: the sheet never sends
-    `dish_id` because it opens from the navbar rather than a dish page, and `start_draft` opens the
-    editor without prefilling the draft. Both are small follow-ups, not server work.
+    `dish_id` because it opens from the navbar rather than a dish page, `start_draft` opens the
+    editor without prefilling the draft, and the Flutter profile has no "Delete all AI data"
+    button; only the Vue profile offers the full wipe. All three are small follow-ups, not server
+    work.
 26. **Quota is a UTC day.** `getQuotaStatus` resets at 00:00 UTC, not local midnight, and the
     UI shows the UTC reset time. A user east or west of UTC sees the limit reset mid-day or
     mid-evening.
@@ -109,6 +111,18 @@ re-reading the codebase.
 28. **`bge-m3` needs a few GB of RAM.** Compose runs it next to MongoDB and the server on the
     same host. Without enough memory the embedding calls fail, answers fall back to tool-only
     retrieval, and the stream reports `embed_down`.
+29. **An existing `ai_conversation` TTL index survives the upgrade.** The schema no longer defines
+    `expires_at`, but a deployment created before this change keeps the old `expires_at_1` index,
+    so a transcript written before the upgrade still expires when its stored `expires_at` passes.
+    New transcripts are not affected. Drop the index once by hand:
+    `db.ai_conversation.dropIndex('expires_at_1')`. The server never runs that command.
+30. **Deleting AI data lowers the admin usage totals.** `DELETE /api/ai/data` removes the caller's
+    `ai_call` rows, so `/api/admin/ai/usage` counts and the month's budget estimate drop by that
+    user's usage. That is expected: the user asked for those rows to be removed. The wipe does
+    not reset the daily quota: today's used count is copied to `user.ai_quota_floor` first and
+    added to the live `ai_call` count; the floor applies only to its own UTC day. Daily
+    `ai_quota` counters and their in-flight reservations survive the wipe. `chat_message` events
+    keep the 90-day `user_event` TTL.
 
 ## Deployment notes
 

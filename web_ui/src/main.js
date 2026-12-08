@@ -21,7 +21,7 @@ initI18n().then(async () => {
   app.use(pinia)
     .use(router)
     .component('font-awesome-icon', FontAwesome);
-  //Finish the session read before the first guard run, so a stored admin keeps its panel.
+  //Refresh the stored account before the first guard run, so a role change shows after reload.
   await useAuthStore(pinia).hydrate();
   //One redirect for a dead token: clear the stale account and keep the path for sign-in.
   setSessionExpiredHandler(() => {

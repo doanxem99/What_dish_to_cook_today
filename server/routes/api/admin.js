@@ -617,6 +617,38 @@ router.post('/users/:id/role', serializeAdminMutation, wrap(async function(req, 
     return res.status(200).send(await userRowWithRoles(user));
 }));
 
+router.post('/users/:id/editor', serializeAdminMutation, wrap(async function(req, res) {
+    if (typeof req.body.editor !== 'boolean') {
+        return fail(res, 400, 'invalid', 'editor must be true or false');
+    }
+    const user = await findUser(req.params.id);
+    if (!user) {
+        return fail(res, 404, 'not_found', 'User not found');
+    }
+
+    const editorRole = await collections.Role.findOneAndUpdate(
+        { name: 'editor' },
+        { $setOnInsert: { name: 'editor', description: 'Editor role' } },
+        { returnDocument: 'after', upsert: true }
+    );
+    const wasEditor = (user.roles || []).some(id => String(id) === String(editorRole._id));
+
+    //Nothing to change: no save and no audit row for a no-op.
+    if (req.body.editor === wasEditor) {
+        return res.status(200).send(await userRowWithRoles(user));
+    }
+
+    if (req.body.editor) {
+        user.roles = [...(user.roles || []), editorRole._id];
+    } else {
+        user.roles = (user.roles || []).filter(id => String(id) !== String(editorRole._id));
+    }
+    await user.save();
+
+    await audit(req, 'user.editor', 'user', user._id, req.body.editor ? 'editor granted' : 'editor removed');
+    return res.status(200).send(await userRowWithRoles(user));
+}));
+
 router.post('/users/:id/disabled', serializeAdminMutation, wrap(async function(req, res) {
     if (typeof req.body.disabled !== 'boolean') {
         return fail(res, 400, 'invalid', 'disabled must be true or false');

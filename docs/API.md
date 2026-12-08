@@ -218,6 +218,7 @@ maintenance gate answers 503 like any other public `/api/*` route. Errors use
 | POST | `/chat` | `{message, mode?, capability, locale, dish_id?, pantry_count?}` | SSE stream, see below; 400 bad input, 403 `ai_disabled` (switch, user, or budget), 429 `quota_reached` with `resets_at` |
 | GET | `/conversation` | - | `{messages, capability, quota}`; each message carries `role, content, mode, mode_source, citations, tool_summary, stopped, created_at` |
 | DELETE | `/conversation` | - | `{status:"ok"}` |
+| DELETE | `/data` | - | `{status:"ok", deleted:{conversation, calls, chat_events}}`; removes the caller's transcript, `ai_call` rows and `user_event` chat rows; cooking history, votes and comments stay; today's used quota is kept; daily `ai_quota` counters survive; a second call answers zeros; still answers with `AI_ENABLED` off |
 | POST | `/capability` | `{capability}` | `{status:"ok", capability}`; 400 for an unknown level |
 | POST | `/events` | `{type, target_id, dish_post_id?}` | `{status:"ok"}`; `type` is `dish_viewed`, `dish_cooked`, `dish_saved` or `ingredient_picked`; 400 when the target does not resolve. `dish_saved` toggles: the first call saves with today's row and answers `{status:"ok", saved:true}`, the second unsaves, removes every saved row for that dish and answers `{saved:false}` |
 | GET | `/events` | `?page=&type=&target_id=&pageSize=` | `{rows, total, page}`, newest first, names hydrated; `pageSize` is 1–100 (default 25); `type` and `target_id` narrow within the caller's own rows, and unknown types answer 400 |
@@ -248,6 +249,14 @@ from those ids. `action` is `{type:"select_ingredients"|"open_dish"|"start_draft
 The client may apply `select_ingredients` in `act_freely`; `start_draft` never applies itself.
 A stop aborts the stream and keeps the partial message with `stopped: true`.
 Stopped and failed replies do not consume quota; only completed turns count, per UTC day.
+
+AI data is kept until its owner deletes it. `DELETE /conversation` clears only the transcript,
+`DELETE /events` clears only the cooking history, and `DELETE /data` removes the transcript,
+`ai_call` rows and chat events for the caller in one call. The wipe copies today's used count to
+`user.ai_quota_floor` and keeps the daily `ai_quota` counters, so it does not reset the daily
+quota or drop in-flight reservations. Cooking history and `chat_message` events keep the 90-day
+`user_event` TTL; the conversation and usage rows have none. `DELETE /data` still answers while
+`AI_ENABLED` is off.
 
 ## Health - `/api/health`
 

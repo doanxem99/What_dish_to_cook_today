@@ -22,6 +22,7 @@ export const adminApi = {
   restore: (backupId, confirm) => api.post('/api/admin/restore', { backup_id: backupId, confirm }),
   reset: confirm => api.post('/api/admin/reset', { confirm }),
   setRole: (userId, admin) => api.post(`/api/admin/users/${userId}/role`, { admin }),
+  setEditor: (userId, editor) => api.post(`/api/admin/users/${userId}/editor`, { editor }),
   setDisabled: (userId, disabled) => api.post(`/api/admin/users/${userId}/disabled`, { disabled }),
   temporaryPassword: userId => api.post(`/api/admin/users/${userId}/password`),
   recalcBestPost: ingredientId => api.post('/api/admin/jobs/recalc-best-post', { ingredient_id: ingredientId }),

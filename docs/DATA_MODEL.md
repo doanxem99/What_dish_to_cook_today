@@ -32,6 +32,7 @@ cannot be demoted or disabled, and an admin cannot demote or disable themselves.
 | `ai_disabled` | Boolean | per-user AI block; a call answers 403 `ai_disabled` |
 | `ai_daily_limit` | Number or null | per-user UTC-day message cap; null uses `AI_DAILY_MESSAGE_LIMIT` |
 | `ai_capability` | String | `read_only` (default), `prepare` or `act_freely`; gates the assistant tools |
+| `ai_quota_floor` | `{day, used}` | completed turns carried across an AI-data wipe; added to the live `ai_call` count for the same UTC day |
 
 ### `ingredient`
 
@@ -134,7 +135,7 @@ the Node process. Docs are limited to `PRODUCT.md`, `README.md` and `docs/help/*
 
 ### `ai_conversation`
 
-One rolling transcript per user; deleted by its owner or by the TTL.
+One rolling transcript per user; kept until its owner deletes it.
 
 | Field | Type | Notes |
 |---|---|---|
@@ -142,7 +143,6 @@ One rolling transcript per user; deleted by its owner or by the TTL.
 | `session_id` | String | UUID sent as `x-opencode-session` |
 | `messages` | Array | `{role, content, mode, citations, tool_summary, stopped, created_at}`; at most 20 stored |
 | `updated_at` | Date | |
-| `expires_at` | Date | TTL index with `expireAfterSeconds: 0`; 30 days |
 
 ### `ai_call`
 

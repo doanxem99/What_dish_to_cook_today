@@ -62,6 +62,7 @@ export const aiApi = {
     status: () => api.get('/api/ai/status'),
     conversation: () => api.get('/api/ai/conversation'),
     clearConversation: () => api.del('/api/ai/conversation'),
+    deleteAllData: () => api.del('/api/ai/data'),
     setCapability: capability => api.post('/api/ai/capability', { capability }),
     //Browsing must never fail because history is unavailable.
     recordEvent: async (type, targetId, dishPostId) => {

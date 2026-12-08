@@ -77,7 +77,8 @@ export default {
         <h1 class="board-title">{{ t('ingredients.title') }}</h1>
         <p class="board-sub">{{ t('ingredients.subtitle') }}</p>
       </div>
-      <router-link v-if="auth.isLogin" class="btn" to="/ingredient_edit">{{ t('edit.createIngredientTitle') }}</router-link>
+      <router-link v-if="auth.isLogin && auth.isEditor" class="btn" to="/ingredient_edit">{{ t('edit.createIngredientTitle') }}</router-link>
+      <p v-else-if="auth.isLogin" class="text-sm" style="color: var(--board-dim)">{{ t('ingredients.editorOnly') }}</p>
     </div>
 
     <label class="sr-only" for="ingredient-filter">{{ t('ingredients.title') }}</label>

@@ -27,7 +27,8 @@ What the area does:
   and your own role cannot be removed. Each row also has an AI switch and a daily message limit
   override.
 - **AI** shows calls, latency, tokens, estimated cost and errors from `ai_call`, with a runtime
-  switch and an index rebuild. It never shows prompt or reply text.
+  switch and an index rebuild. It never shows prompt or reply text. A user who deletes their AI
+  data removes their `ai_call` rows too, so these totals drop by that usage.
 
 ## AI assistant
 
@@ -56,8 +57,10 @@ soft-stops new calls when the month's estimate passes it.
 
 History is visible on the profile: dish views, "I cooked this" marks, ingredient picks and chat
 messages. It personalises assistant suggestions only; the public board keeps ingredient-match
-order. The user can clear history or delete the conversation. Events expire after 90 days and the
-conversation after 30.
+order. The user can clear cooking history, delete the conversation, or delete all AI data in one
+click; that wipe keeps cooking history, votes and comments. Conversation and usage rows stay until
+they are deleted; cooking history and `chat_message` events still expire after 90 days. Daily
+quota counters survive a wipe, so deleting data cannot reset the message cap.
 
 Because matching comment text can be sent to the chat provider, the panel states once: "Answers
 may use public dish comments; they are sent to the AI provider." Embeddings stay local.

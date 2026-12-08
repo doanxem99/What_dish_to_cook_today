@@ -1,6 +1,5 @@
 import { defineStore } from "pinia";
 import authAction from "../js/auth_server_action.js";
-import { needsHydration } from "../../components/admin/admin_guard.js";
 import Cookie from 'js-cookie'
 
 const readUser = function(){
@@ -44,6 +43,8 @@ export const useAuthStore = defineStore("auth", {
     }),
     getters: {
         isAdmin: (state) => Boolean(state.user && Array.isArray(state.user.roles) && state.user.roles.includes('admin')),
+        isEditor: (state) => Boolean(state.user && Array.isArray(state.user.roles)
+            && (state.user.roles.includes('editor') || state.user.roles.includes('admin'))),
         mustChange: (state) => Boolean(state.user && state.user.mustChange),
     },
     actions: {
@@ -72,9 +73,10 @@ export const useAuthStore = defineStore("auth", {
                 return false;
             }
         },
-        //An account stored before roles and the password flag existed gets one server read on boot.
+        //A stored account is refreshed on every boot so a role change shows after a reload.
+        //A guest makes no request.
         async hydrate() {
-            if (!needsHydration(this.user)) {
+            if (!this.user) {
                 return;
             }
             try {

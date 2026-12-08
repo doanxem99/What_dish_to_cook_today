@@ -57,6 +57,9 @@ const confirmTitle = computed(() => {
   if (action.kind === 'role') {
     return action.admin ? t('admin.users.promoteTitle', { name }) : t('admin.users.demoteTitle', { name })
   }
+  if (action.kind === 'editor') {
+    return action.editor ? t('admin.users.makeEditorTitle', { name }) : t('admin.users.removeEditorTitle', { name })
+  }
   return action.disabled ? t('admin.users.disableTitle', { name }) : t('admin.users.enableTitle', { name })
 })
 
@@ -66,6 +69,9 @@ const confirmBody = computed(() => {
   if (action.kind === 'role') {
     return action.admin ? t('admin.users.promoteBody') : t('admin.users.demoteBody')
   }
+  if (action.kind === 'editor') {
+    return action.editor ? t('admin.users.makeEditorBody') : t('admin.users.removeEditorBody')
+  }
   return action.disabled ? t('admin.users.disableBody') : t('admin.users.enableBody')
 })
 
@@ -74,6 +80,9 @@ const confirmLabel = computed(() => {
   if (!action) return t('admin.common.confirm')
   if (action.kind === 'role') {
     return action.admin ? t('admin.users.promote') : t('admin.users.demote')
+  }
+  if (action.kind === 'editor') {
+    return action.editor ? t('admin.users.makeEditor') : t('admin.users.removeEditor')
   }
   return action.disabled ? t('admin.users.disable') : t('admin.users.enable')
 })
@@ -135,6 +144,11 @@ function askRole(row, admin) {
   confirmAction.value = { kind: 'role', row, admin }
 }
 
+function askEditor(row, editor) {
+  confirmError.value = ''
+  confirmAction.value = { kind: 'editor', row, editor }
+}
+
 function askDisabled(row, disabled) {
   confirmError.value = ''
   confirmAction.value = { kind: 'disabled', row, disabled }
@@ -167,7 +181,9 @@ async function submitConfirm() {
   try {
     const updated = action.kind === 'role'
       ? await adminApi.setRole(action.row.id, action.admin)
-      : await adminApi.setDisabled(action.row.id, action.disabled)
+      : action.kind === 'editor'
+        ? await adminApi.setEditor(action.row.id, action.editor)
+        : await adminApi.setDisabled(action.row.id, action.disabled)
     replaceRow(updated)
     clearRowError(action.row.id)
     notify(t('admin.users.saved'))
@@ -326,6 +342,7 @@ onMounted(load)
             :busy="busyId === row.id"
             :error="rowErrors[row.id] || ''"
             @role="askRole"
+            @editor="askEditor"
             @disabled="askDisabled"
             @password="issuePassword"
             @ai="(row, disabled) => saveUserAi(row, { disabled })"

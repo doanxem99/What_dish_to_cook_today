@@ -168,6 +168,17 @@ const clearUserEvents = async (userId) => {
     return result.deletedCount || 0;
 };
 
+//Only the assistant chat rows, so a full AI wipe leaves cooking history alone.
+//A row written before the id was normalised can carry the plain string form too.
+const clearChatEvents = async (userId) => {
+    //An id can be stored as an ObjectId or the plain hex string; match both forms.
+    const result = await collections.UserEvent.collection.deleteMany({
+        user_id: { $in: [userKey(userId), String(userId)] },
+        type: 'chat_message'
+    });
+    return result.deletedCount || 0;
+};
+
 const addBoost = (boosts, dishId, score, reason) => {
     if (!dishId) return;
     const key = String(dishId);
@@ -241,5 +252,6 @@ module.exports = {
     toggleDishSaved,
     listUserEvents,
     clearUserEvents,
+    clearChatEvents,
     loadUserSignals
 };

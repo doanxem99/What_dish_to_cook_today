@@ -14,7 +14,9 @@ export default {
 
     me : function() {
         return axios.get(serverInfo.serverUrl + 'api/auth/me', {
-            withCredentials: true
+            withCredentials: true,
+            //A stalled socket must not hold the first mount; the stored account covers it.
+            timeout: 4000
         });
     },
 
