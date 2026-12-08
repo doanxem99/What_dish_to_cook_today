@@ -18,6 +18,7 @@ let mongod;
 let collections;
 let httpServer;
 let baseUrl;
+let chat;
 
 before(async () => {
     mongod = await MongoMemoryServer.create();
@@ -27,6 +28,7 @@ before(async () => {
     const connection = require('../config/database/connection');
     await connection.mongoose.connection.asPromise();
     collections = connection.collections;
+    chat = require('../config/ai/chat');
 
     const app = express();
     app.use(express.json());
@@ -47,6 +49,7 @@ after(async () => {
 
 beforeEach(async () => {
     process.env.AI_ENABLED = 'true';
+    process.env.AI_DAILY_MESSAGE_LIMIT = '20';
     await Promise.all([
         collections.User.deleteMany({}),
         collections.AiConversation.deleteMany({}),
@@ -123,12 +126,13 @@ test('deletes the caller AI rows only and keeps cooking history, votes and comme
     assert.strictEqual(response.status, 200);
     assert.deepStrictEqual(await response.json(), {
         status: 'ok',
-        deleted: { conversation: 1, calls: 2, quota: 1, chat_events: 1 }
+        deleted: { conversation: 1, calls: 2, chat_events: 1 }
     });
 
     assert.strictEqual(await count(collections.AiConversation, { user_id: a.user._id }), 0);
     assert.strictEqual(await count(collections.AiCall, { user_id: a.user._id }), 0);
-    assert.strictEqual(await count(collections.AiQuota, { user_id: a.user._id }), 0);
+    //Daily quota counters are ephemeral and survive: deleting them would drop reservations.
+    assert.strictEqual(await count(collections.AiQuota, { user_id: a.user._id }), 1);
     assert.strictEqual(await count(collections.UserEvent, { user_id: a.user._id, type: 'chat_message' }), 0);
 
     // Cooking history and the social trail survive the wipe.
@@ -154,7 +158,7 @@ test('a second delete answers zeros instead of failing', async () => {
     assert.strictEqual(second.status, 200);
     assert.deepStrictEqual(await second.json(), {
         status: 'ok',
-        deleted: { conversation: 0, calls: 0, quota: 0, chat_events: 0 }
+        deleted: { conversation: 0, calls: 0, chat_events: 0 }
     });
 });
 
@@ -169,7 +173,7 @@ test('deletes while AI is switched off', async () => {
         assert.strictEqual(response.status, 200);
         assert.deepStrictEqual(await response.json(), {
             status: 'ok',
-            deleted: { conversation: 1, calls: 2, quota: 1, chat_events: 1 }
+            deleted: { conversation: 1, calls: 2, chat_events: 1 }
         });
     } finally {
         process.env.AI_ENABLED = 'true';
@@ -206,6 +210,51 @@ test('a wipe keeps today used count and the floor stops applying tomorrow', asyn
     const refused = await postChat(a.token, { message: 'hello', locale: 'en' });
     assert.strictEqual(refused.status, 429);
     assert.strictEqual((await refused.json()).error.code, 'quota_reached');
+});
+
+test('calls after a wipe add to the floor instead of restarting the count', async () => {
+    const a = await makeUser('demo_a');
+    const now = new Date();
+    await collections.AiCall.insertMany(Array.from({ length: 19 }, () => ({
+        user_id: a.user._id,
+        status: 'ok',
+        created_at: now
+    })));
+
+    assert.strictEqual((await deleteData(a.token)).status, 200);
+    assert.strictEqual((await (await getStatus(a.token)).json()).quota.used, 19);
+
+    //One completed turn after the wipe must land on top of the floor, not at one.
+    await collections.AiCall.create({ user_id: a.user._id, status: 'ok', created_at: new Date() });
+    assert.strictEqual((await (await getStatus(a.token)).json()).quota.used, 20);
+
+    const refused = await postChat(a.token, { message: 'hello', locale: 'en' });
+    assert.strictEqual(refused.status, 429);
+    assert.strictEqual((await refused.json()).error.code, 'quota_reached');
+});
+
+test('a wipe keeps in-flight quota reservations', async () => {
+    const a = await makeUser('demo_a');
+    process.env.AI_DAILY_MESSAGE_LIMIT = '2';
+    try {
+        const config = require('../config/ai/config').readConfig();
+        const user = await collections.User.findById(a.user._id);
+        assert.ok(await chat.reserveQuota(user, config));
+        assert.ok(await chat.reserveQuota(user, config));
+
+        const response = await deleteData(a.token);
+        assert.deepStrictEqual((await response.json()).deleted, {
+            conversation: 0,
+            calls: 0,
+            chat_events: 0
+        });
+        //The row and its two reservations are still there, so a third turn is refused.
+        assert.strictEqual(await count(collections.AiQuota, { user_id: a.user._id }), 1);
+        const fresh = await collections.User.findById(a.user._id);
+        assert.strictEqual(await chat.reserveQuota(fresh, config), null);
+    } finally {
+        process.env.AI_DAILY_MESSAGE_LIMIT = '20';
+    }
 });
 
 test('removes string-keyed chat rows as well', async () => {

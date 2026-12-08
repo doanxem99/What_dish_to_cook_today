@@ -134,16 +134,16 @@ router.delete('/conversation', verifyToken, wrap(async (req, res) => {
     return res.status(200).send({ status: 'ok' });
 }));
 
-//Full AI wipe for the caller: transcript, metrics, quota and chat events, never cooking history.
+//Full AI wipe for the caller: transcript, metrics and chat events, never cooking history.
+//The quota counters are ephemeral and stay: removing them would drop in-flight reservations.
 //The second call is a no-op with zeros, so a retry is safe.
 router.delete('/data', verifyToken, wrap(async (req, res) => {
     const userId = req.current_user._id;
     //Keep today's spent count before ai_call goes, or the wipe would reset the daily quota.
     await chat.recordQuotaFloor(req.current_user, aiConfig.readConfig());
-    const [conversation, calls, quota, chatEvents] = await Promise.all([
+    const [conversation, calls, chatEvents] = await Promise.all([
         collections.AiConversation.deleteMany({ user_id: userId }),
         collections.AiCall.deleteMany({ user_id: userId }),
-        collections.AiQuota.deleteMany({ user_id: userId }),
         events.clearChatEvents(userId)
     ]);
     return res.status(200).send({
@@ -151,7 +151,6 @@ router.delete('/data', verifyToken, wrap(async (req, res) => {
         deleted: {
             conversation: conversation.deletedCount || 0,
             calls: calls.deletedCount || 0,
-            quota: quota.deletedCount || 0,
             chat_events: chatEvents || 0
         }
     });

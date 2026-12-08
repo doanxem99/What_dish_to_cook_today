@@ -30,8 +30,8 @@ const startOfUtcMonth = (now = new Date()) => new Date(Date.UTC(
 
 const dayKey = (now = new Date()) => now.toISOString().slice(0, 10);
 
-//A wipe deletes ai_call, so the day's spent count also lives on the user. The floor only
-//counts for its own day; a new day starts from zero again.
+//A wipe deletes ai_call, so the day's spent count also lives on the user. The floor is added
+//to the live count: the rows restart at zero after a wipe, the floor carries what they held.
 const floorUsed = (user, day) => {
     const floor = user && user.ai_quota_floor;
     if (!floor || floor.day !== day) return 0;
@@ -45,7 +45,7 @@ const usedToday = async (user, now = new Date()) => {
         status: 'ok',
         created_at: { $gte: startOfUtcDay(now) }
     });
-    return Math.max(count, floorUsed(user, day));
+    return count + floorUsed(user, day);
 };
 
 const dailyLimitFor = (user, config) => {

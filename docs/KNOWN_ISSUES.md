@@ -119,9 +119,10 @@ re-reading the codebase.
 30. **Deleting AI data lowers the admin usage totals.** `DELETE /api/ai/data` removes the caller's
     `ai_call` rows, so `/api/admin/ai/usage` counts and the month's budget estimate drop by that
     user's usage. That is expected: the user asked for those rows to be removed. The wipe does
-    not reset the daily quota: today's used count is copied to `user.ai_quota_floor` first, and
-    that floor applies only to its own UTC day. `chat_message` events keep the 90-day
-    `user_event` TTL.
+    not reset the daily quota: today's used count is copied to `user.ai_quota_floor` first and
+    added to the live `ai_call` count; the floor applies only to its own UTC day. Daily
+    `ai_quota` counters and their in-flight reservations survive the wipe. `chat_message` events
+    keep the 90-day `user_event` TTL.
 
 ## Deployment notes
 

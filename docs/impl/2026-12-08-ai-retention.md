@@ -26,11 +26,12 @@ removes every AI-owned row for the caller.
 `DELETE /api/ai/data`, signed in, answers:
 
 ```json
-{ "status": "ok", "deleted": { "conversation": 1, "calls": 2, "quota": 1, "chat_events": 1 } }
+{ "status": "ok", "deleted": { "conversation": 1, "calls": 2, "chat_events": 1 } }
 ```
 
 Deletes only rows whose `user_id` matches the caller: one `ai_conversation`, all `ai_call`,
-all `ai_quota`, and `user_event` rows with `type: "chat_message"`. It never touches
+and `user_event` rows with `type: "chat_message"`. Daily `ai_quota` counters stay, because they
+hold in-flight reservations. It never touches
 `dish_cooked`, `dish_viewed`, `ingredient_picked`, `dish_saved`, votes or comments.
 A second call answers zeros with status 200.
 
@@ -51,15 +52,16 @@ A second call answers zeros with status 200.
 - `cd server && npm test` — all pass, including the new file.
 - `cd web_ui && npx vitest run && npm run build` — all pass.
 - `cd flutter_web_dev && flutter test` — all pass.
-- Live: demo_a asks, deletes AI data, then `/api/ai/conversation` is empty, `ai_quota` and
-  `ai_call` rows are gone, `chat_message` events are gone, cooking history remains.
+- Live: demo_a asks, deletes AI data, then `/api/ai/conversation` is empty, `ai_call`
+  rows are gone, `ai_quota` counters stay, `chat_message` events are gone, cooking history remains.
 
 ## Live evidence
 
 - Before: `conv 1, calls 1, quota 1, chat 1, cooked 1`, no `expires_at` written.
 - `DELETE /api/ai/data` →
-  `{"status":"ok","deleted":{"conversation":1,"calls":1,"quota":1,"chat_events":1}}`.
-- After: `conv 0, calls 0, quota 0, chat 0, cooked 1`; second call returned all zeros.
+  `{"status":"ok","deleted":{"conversation":1,"calls":1,"chat_events":1}}`.
+- After: `conv 0, calls 0, chat 0, quota row kept, cooked 1`; second call returned all zeros.
+  Round 2 live: used stayed 2 across the wipe (floor 1 + one call), matching the summed floor.
 - The pre-change deployment still had the `expires_at_1` index, matching the documented drop.
 
 ## Accepted risks
@@ -69,7 +71,8 @@ A second call answers zeros with status 200.
 - Deleting `ai_call` rows lowers the admin usage totals and the monthly budget estimate for
   that user. That is expected: the user asked for the data to be removed.
 - A wipe would reset the daily quota, so the day's used count is copied to `user.ai_quota_floor`
-  first and `getQuotaStatus`/`reserveQuota` take the larger of the live count and that floor.
-  The floor applies only to its own UTC day.
+  first; `getQuotaStatus` and `reserveQuota` use `floor.used + count(ai_call today)` for the same
+  UTC day. Daily `ai_quota` counters are not deleted: they are ephemeral and hold in-flight
+  reservations.
 - `DELETE /data` is exempt from the router-wide `ai_not_configured` gate: an admin switching the
   assistant off must not make stored AI rows undeletable.
