@@ -5,6 +5,7 @@ import { useAuthStore } from './auth_store.js'
 
 const state = vi.hoisted(() => ({
     stored: JSON.stringify({ id: 'u1', username: 'cook', roles: ['user'], mustChange: false }),
+    session: null,
     meResponse: null,
     meError: null,
     meCalls: 0
@@ -12,7 +13,7 @@ const state = vi.hoisted(() => ({
 
 vi.mock('js-cookie', () => ({
     default: {
-        get: () => state.stored,
+        get: (name) => name === 'session' ? state.session : state.stored,
         set: vi.fn(),
         remove: vi.fn()
     }
@@ -38,7 +39,9 @@ describe('auth store hydration', () => {
         setActivePinia(createPinia())
         state.meCalls = 0
         state.meError = null
+        state.session = null
         Cookie.set.mockClear()
+        Cookie.remove.mockClear()
         state.meResponse = {
             data: {
                 user: { id: 'u1', username: 'cook', roles: ['user', 'editor'] },
@@ -67,5 +70,49 @@ describe('auth store hydration', () => {
         expect(store.user.roles).toEqual(['user'])
         expect(store.isLogin).toBe(true)
         expect(Cookie.set).not.toHaveBeenCalled()
+    })
+
+    it('restores a cookie-only session from /me when only the marker and token survive', async () => {
+        state.session = '1'
+        const store = useAuthStore()
+        store.user = null
+        store.isLogin = false
+
+        await store.hydrate()
+
+        expect(state.meCalls).toBe(1)
+        expect(store.user.id).toBe('u1')
+        expect(store.user.username).toBe('cook')
+        expect(store.user.roles).toEqual(['user', 'editor'])
+        expect(store.isLogin).toBe(true)
+        expect(Cookie.set).toHaveBeenCalledWith('user', JSON.stringify(store.user))
+        expect(Cookie.set).toHaveBeenCalledWith('session', '1')
+    })
+
+    it('makes no request for a guest with no marker', async () => {
+        const store = useAuthStore()
+        store.user = null
+        store.isLogin = false
+
+        await store.hydrate()
+
+        expect(state.meCalls).toBe(0)
+        expect(store.isLogin).toBe(false)
+    })
+
+    it('clears both cookies when the marker is stale and /me answers 401', async () => {
+        state.session = '1'
+        state.meError = { response: { status: 401 } }
+        const store = useAuthStore()
+        store.user = null
+        store.isLogin = false
+
+        await store.hydrate()
+
+        expect(state.meCalls).toBe(1)
+        expect(store.user).toBeNull()
+        expect(store.isLogin).toBe(false)
+        expect(Cookie.remove).toHaveBeenCalledWith('user')
+        expect(Cookie.remove).toHaveBeenCalledWith('session')
     })
 })
