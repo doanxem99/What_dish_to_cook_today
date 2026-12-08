@@ -68,3 +68,8 @@ A second call answers zeros with status 200.
   `db.ai_conversation.dropIndex('expires_at_1')`. Documented, not run in code.
 - Deleting `ai_call` rows lowers the admin usage totals and the monthly budget estimate for
   that user. That is expected: the user asked for the data to be removed.
+- A wipe would reset the daily quota, so the day's used count is copied to `user.ai_quota_floor`
+  first and `getQuotaStatus`/`reserveQuota` take the larger of the live count and that floor.
+  The floor applies only to its own UTC day.
+- `DELETE /data` is exempt from the router-wide `ai_not_configured` gate: an admin switching the
+  assistant off must not make stored AI rows undeletable.

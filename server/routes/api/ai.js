@@ -26,8 +26,12 @@ const wrap = (handler) => (req, res, next) => {
     });
 };
 
-//The whole surface disappears when the feature is not configured.
+//The whole surface disappears when the feature is not configured, except the data wipe:
+//stored AI rows must stay deletable after an admin switches the assistant off.
 router.use((req, res, next) => {
+    if (req.method === 'DELETE' && req.path === '/data') {
+        return next();
+    }
     if (!aiConfig.readConfig().enabled) {
         return fail(res, 404, 'ai_not_configured', 'AI is not enabled');
     }
@@ -134,11 +138,13 @@ router.delete('/conversation', verifyToken, wrap(async (req, res) => {
 //The second call is a no-op with zeros, so a retry is safe.
 router.delete('/data', verifyToken, wrap(async (req, res) => {
     const userId = req.current_user._id;
+    //Keep today's spent count before ai_call goes, or the wipe would reset the daily quota.
+    await chat.recordQuotaFloor(req.current_user, aiConfig.readConfig());
     const [conversation, calls, quota, chatEvents] = await Promise.all([
         collections.AiConversation.deleteMany({ user_id: userId }),
         collections.AiCall.deleteMany({ user_id: userId }),
         collections.AiQuota.deleteMany({ user_id: userId }),
-        collections.UserEvent.collection.deleteMany({ user_id: userId, type: 'chat_message' })
+        events.clearChatEvents(userId)
     ]);
     return res.status(200).send({
         status: 'ok',
@@ -146,7 +152,7 @@ router.delete('/data', verifyToken, wrap(async (req, res) => {
             conversation: conversation.deletedCount || 0,
             calls: calls.deletedCount || 0,
             quota: quota.deletedCount || 0,
-            chat_events: chatEvents.deletedCount || 0
+            chat_events: chatEvents || 0
         }
     });
 }));

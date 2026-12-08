@@ -32,6 +32,7 @@ cannot be demoted or disabled, and an admin cannot demote or disable themselves.
 | `ai_disabled` | Boolean | per-user AI block; a call answers 403 `ai_disabled` |
 | `ai_daily_limit` | Number or null | per-user UTC-day message cap; null uses `AI_DAILY_MESSAGE_LIMIT` |
 | `ai_capability` | String | `read_only` (default), `prepare` or `act_freely`; gates the assistant tools |
+| `ai_quota_floor` | `{day, used}` | today's spent count kept across an AI-data wipe; applies only to its own UTC day |
 
 ### `ingredient`
 

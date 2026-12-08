@@ -59,7 +59,7 @@ History is visible on the profile: dish views, "I cooked this" marks, ingredient
 messages. It personalises assistant suggestions only; the public board keeps ingredient-match
 order. The user can clear cooking history, delete the conversation, or delete all AI data in one
 click; that wipe keeps cooking history, votes and comments. Conversation and usage rows stay until
-the user deletes them; cooking history expires after 90 days.
+they are deleted; cooking history and `chat_message` events still expire after 90 days.
 
 Because matching comment text can be sent to the chat provider, the panel states once: "Answers
 may use public dish comments; they are sent to the AI provider." Embeddings stay local.

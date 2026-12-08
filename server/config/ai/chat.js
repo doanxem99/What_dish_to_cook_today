@@ -30,6 +30,24 @@ const startOfUtcMonth = (now = new Date()) => new Date(Date.UTC(
 
 const dayKey = (now = new Date()) => now.toISOString().slice(0, 10);
 
+//A wipe deletes ai_call, so the day's spent count also lives on the user. The floor only
+//counts for its own day; a new day starts from zero again.
+const floorUsed = (user, day) => {
+    const floor = user && user.ai_quota_floor;
+    if (!floor || floor.day !== day) return 0;
+    return Math.max(0, Number(floor.used) || 0);
+};
+
+const usedToday = async (user, now = new Date()) => {
+    const day = dayKey(now);
+    const count = await collections.AiCall.countDocuments({
+        user_id: user._id,
+        status: 'ok',
+        created_at: { $gte: startOfUtcDay(now) }
+    });
+    return Math.max(count, floorUsed(user, day));
+};
+
 const dailyLimitFor = (user, config) => {
     const override = user.ai_daily_limit;
     return override === null || override === undefined ? config.dailyLimit : Number(override);
@@ -88,14 +106,9 @@ const buildSystemPrompt = ({ mode = 'cook', locale = 'en', capability = 'read_on
     ].join('\n');
 };
 
-const getQuotaStatus = async (user, config) => {
-    const now = new Date();
+const getQuotaStatus = async (user, config, now = new Date()) => {
     const resets = new Date(startOfUtcDay(now).getTime() + 86400 * 1000);
-    const used = await collections.AiCall.countDocuments({
-        user_id: user._id,
-        status: 'ok',
-        created_at: { $gte: startOfUtcDay(now) }
-    });
+    const used = await usedToday(user, now);
     const limit = dailyLimitFor(user, config);
     return {
         used,
@@ -103,6 +116,18 @@ const getQuotaStatus = async (user, config) => {
         remaining: Math.max(0, limit - used),
         resets_at: resets.toISOString()
     };
+};
+
+//Record the day's spent count on the user before an AI-data wipe removes the ai_call rows.
+//Zero writes nothing: the previous day's floor is already irrelevant.
+const recordQuotaFloor = async (user, config, now = new Date()) => {
+    const { used } = await getQuotaStatus(user, config, now);
+    if (used <= 0) return 0;
+    await collections.User.updateOne(
+        { _id: user._id },
+        { $set: { ai_quota_floor: { day: dayKey(now), used } } }
+    );
+    return used;
 };
 
 //Reserve a slot before the provider call. The $inc is atomic, so a second parallel
@@ -127,11 +152,7 @@ const reserveQuota = async (user, config) => {
     //A failed count must not leave the increment behind, or the slot leaks for the day.
     const reservation = { userId: user._id, day, released: false };
     try {
-        const used = await collections.AiCall.countDocuments({
-            user_id: user._id,
-            status: 'ok',
-            created_at: { $gte: startOfUtcDay() }
-        });
+        const used = await usedToday(user);
         if (used + Number(doc.reserved || 0) > limit) {
             await releaseQuota(reservation);
             return null;
@@ -1021,6 +1042,7 @@ module.exports = {
     buildSystemPrompt,
     enforceGrounding,
     getQuotaStatus,
+    recordQuotaFloor,
     isMonthlyBudgetReached,
     reserveQuota,
     releaseQuota,

@@ -96,6 +96,11 @@ const User = mongoose.model('user', {
         type: String,
         enum: ['read_only', 'prepare', 'act_freely'],
         default: 'read_only'
+    },
+    //Today's spent count, kept across an AI-data wipe so deleting data cannot reset quota.
+    ai_quota_floor: {
+        day: String,
+        used: Number
     }
 },'user'); 
 

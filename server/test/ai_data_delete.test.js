@@ -46,6 +46,7 @@ after(async () => {
 });
 
 beforeEach(async () => {
+    process.env.AI_ENABLED = 'true';
     await Promise.all([
         collections.User.deleteMany({}),
         collections.AiConversation.deleteMany({}),
@@ -100,6 +101,16 @@ const deleteData = (token) => fetch(`${baseUrl}/api/ai/data`, {
     headers: token ? { cookie: `token=${token}` } : {}
 });
 
+const getStatus = (token) => fetch(`${baseUrl}/api/ai/status`, {
+    headers: { cookie: `token=${token}` }
+});
+
+const postChat = (token, body) => fetch(`${baseUrl}/api/ai/chat`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', cookie: `token=${token}` },
+    body: JSON.stringify(body)
+});
+
 const count = (model, filter) => model.countDocuments(filter);
 
 test('deletes the caller AI rows only and keeps cooking history, votes and comments', async () => {
@@ -145,6 +156,76 @@ test('a second delete answers zeros instead of failing', async () => {
         status: 'ok',
         deleted: { conversation: 0, calls: 0, quota: 0, chat_events: 0 }
     });
+});
+
+test('deletes while AI is switched off', async () => {
+    const a = await makeUser('demo_a');
+    await seedUser(a.user);
+    process.env.AI_ENABLED = 'false';
+    try {
+        //The rest of the router is gone, but the wipe still works.
+        assert.strictEqual((await getStatus(a.token)).status, 404);
+        const response = await deleteData(a.token);
+        assert.strictEqual(response.status, 200);
+        assert.deepStrictEqual(await response.json(), {
+            status: 'ok',
+            deleted: { conversation: 1, calls: 2, quota: 1, chat_events: 1 }
+        });
+    } finally {
+        process.env.AI_ENABLED = 'true';
+    }
+});
+
+test('a wipe keeps today used count and the floor stops applying tomorrow', async () => {
+    const a = await makeUser('demo_a');
+    await seedUser(a.user);
+
+    assert.strictEqual((await deleteData(a.token)).status, 200);
+
+    const status = await (await getStatus(a.token)).json();
+    assert.strictEqual(status.quota.used, 2, 'the wipe must not hand back quota');
+
+    const today = new Date().toISOString().slice(0, 10);
+    const stored = await collections.User.findById(a.user._id);
+    assert.strictEqual(stored.ai_quota_floor.day, today);
+    assert.strictEqual(stored.ai_quota_floor.used, 2);
+
+    //A floor from an earlier day is ignored, so the new day starts clean.
+    await collections.User.updateOne(
+        { _id: a.user._id },
+        { $set: { ai_quota_floor: { day: '2000-01-01', used: 19 } } }
+    );
+    const tomorrow = await (await getStatus(a.token)).json();
+    assert.strictEqual(tomorrow.quota.used, 0);
+
+    //Reservation honours the floor too: a full day refuses before reaching the provider.
+    await collections.User.updateOne(
+        { _id: a.user._id },
+        { $set: { ai_quota_floor: { day: today, used: 20 } } }
+    );
+    const refused = await postChat(a.token, { message: 'hello', locale: 'en' });
+    assert.strictEqual(refused.status, 429);
+    assert.strictEqual((await refused.json()).error.code, 'quota_reached');
+});
+
+test('removes string-keyed chat rows as well', async () => {
+    const a = await makeUser('demo_a');
+    await collections.UserEvent.collection.insertOne({
+        user_id: String(a.user._id),
+        type: 'chat_message',
+        target_type: 'chat',
+        target_id: String(a.user._id),
+        day: '2026-12-08',
+        created_at: new Date()
+    });
+
+    const response = await deleteData(a.token);
+    assert.strictEqual(response.status, 200);
+    assert.strictEqual((await response.json()).deleted.chat_events, 1);
+    assert.strictEqual(
+        await count(collections.UserEvent, { user_id: String(a.user._id), type: 'chat_message' }),
+        0
+    );
 });
 
 test('signed-out callers are refused', async () => {
