@@ -14,6 +14,12 @@ const readUser = function(){
 
 const user = readUser();
 
+//The token cookie is httpOnly, so this readable marker is the only way a page
+//can tell a cookie-only session from a guest. It carries no account data.
+const hasSession = function(){
+    return Cookie.get('session') === '1';
+}
+
 const initialState = {
     user: user,
     isLogin: user != null,
@@ -55,7 +61,8 @@ export const useAuthStore = defineStore("auth", {
                 this.user = accountFrom(response);
                 this.isLogin = true;
                 this.errorMessage = null;
-                Cookie.set('user', JSON.stringify(this.user));
+                Cookie.set('user', JSON.stringify(this.user), { expires: 1 });
+                Cookie.set('session', '1', { expires: 1 });
                 return true;
             } catch (error) {
                 this.errorMessage = errorText(error);
@@ -74,9 +81,10 @@ export const useAuthStore = defineStore("auth", {
             }
         },
         //A stored account is refreshed on every boot so a role change shows after a reload.
-        //A guest makes no request.
+        //A guest makes no request. A cookie-only session has no stored account, but the
+        //marker still restores it from /me.
         async hydrate() {
-            if (!this.user) {
+            if (!this.user && !hasSession()) {
                 return;
             }
             try {
@@ -84,13 +92,22 @@ export const useAuthStore = defineStore("auth", {
                 const data = response.data || {};
                 const account = data.user || {};
                 this.user = {
-                    ...this.user,
-                    id: account.id ? String(account.id) : this.user.id,
-                    roles: Array.isArray(account.roles) ? account.roles : [],
+                    ...(this.user || {}),
+                    ...account,
+                    id: account.id ? String(account.id) : (this.user ? this.user.id : ''),
+                    roles: Array.isArray(account.roles)
+                        ? account.roles
+                        : (Array.isArray(this.user?.roles) ? this.user.roles : []),
                     mustChange: data.must_change_password === true,
                 };
-                Cookie.set('user', JSON.stringify(this.user));
+                this.isLogin = true;
+                Cookie.set('user', JSON.stringify(this.user), { expires: 1 });
+                Cookie.set('session', '1', { expires: 1 });
             } catch (error) {
+                //A dead token drops the whole local session, marker included.
+                if (error?.response?.status === 401) {
+                    this.expireSession();
+                }
                 //Keep the stored session; the guard still blocks the admin area without the role.
             }
         },
@@ -119,6 +136,7 @@ export const useAuthStore = defineStore("auth", {
             this.isLogin = false;
             this.jumpPage = null;
             Cookie.remove('user');
+            Cookie.remove('session');
         },
         async signOut() {
             try {
@@ -129,6 +147,7 @@ export const useAuthStore = defineStore("auth", {
                 this.user = null;
                 this.isLogin = false;
                 Cookie.remove('user');
+                Cookie.remove('session');
             }
         },
     }
