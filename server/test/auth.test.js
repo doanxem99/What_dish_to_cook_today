@@ -264,6 +264,17 @@ test('boot promotion does nothing when ADMIN_USERNAME is empty', async () => {
     delete process.env.ADMIN_USERNAME;
 });
 
+test('boot seeding creates the editor role when ADMIN_USERNAME is empty', async () => {
+    await collections.Role.deleteOne({ name: 'editor' });
+    process.env.ADMIN_USERNAME = '';
+
+    assert.strictEqual(await authRouter.promoteAdmin(), false);
+    const editor = await collections.Role.findOne({ name: 'editor' });
+    assert.ok(editor);
+    assert.strictEqual(editor.description, 'Editor role');
+    delete process.env.ADMIN_USERNAME;
+});
+
 test('an admin sign-in writes an audit row without password material', async () => {
     const user = await createUser({ username: 'audit-admin', roles: ['admin'] });
 
