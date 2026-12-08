@@ -18,6 +18,7 @@ export default {
       failed: false,
       coverError: false,
       ai: null,
+      aiOff: false,
       aiCapabilitySaved: 'read_only',
       aiLoading: true,
       aiError: '',
@@ -43,6 +44,11 @@ export default {
     quotaText() {
       return this.ai && this.ai.quota ? formatQuotaUsage(this.ai.quota, this.t) : ''
     },
+    //A 404 status means the server has the assistant off, not that the section is unavailable:
+    //stored AI rows stay deletable, so the wipe must stay reachable.
+    showAiSection() { return !!(this.ai || this.aiOff || this.historyLoaded) },
+    showCapability() { return !!this.ai },
+    showWipeButton() { return !!(this.ai || this.aiOff) },
     historyPages() {
       return Math.max(1, Math.ceil(this.eventTotal / HISTORY_PAGE_SIZE))
     }
@@ -108,12 +114,16 @@ export default {
       this.aiLoading = true
       this.aiError = ''
       this.aiNotice = ''
+      this.aiOff = false
       this.historyFailed = false
       const [status, history] = await Promise.allSettled([aiApi.status(), aiApi.listEvents(1)])
       if (status.status === 'fulfilled') {
         this.ai = status.value || null
         this.aiCapabilitySaved = (this.ai && this.ai.capability) || 'read_only'
-      } else if ((status.reason && status.reason.status) !== 404) {
+      } else if ((status.reason && status.reason.status) === 404) {
+        this.ai = null
+        this.aiOff = true
+      } else {
         this.aiError = 'common.errorBody'
       }
       if (history.status === 'fulfilled') {
@@ -236,7 +246,7 @@ export default {
         <button class="btn" type="button" @click="signOut">{{ t('nav.signOut') }}</button>
       </div>
 
-      <section v-if="ai || historyLoaded" class="ruled p-4 mt-4">
+      <section v-if="showAiSection" class="ruled p-4 mt-4">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 class="eyebrow">{{ t('profile.aiTitle') }}</h2>
           <p v-if="quotaText" class="text-sm" style="color: var(--board-dim)">{{ quotaText }}</p>
@@ -245,7 +255,7 @@ export default {
         <p v-if="aiLoading" class="state text-sm">{{ t('common.loading') }}</p>
 
         <div v-else class="grid gap-3 sm:grid-cols-2 mt-2">
-          <label v-if="ai" class="field">
+          <label v-if="showCapability" class="field">
             <span class="eyebrow">{{ t('profile.capability') }}</span>
             <select
               v-model="ai.capability"
@@ -258,13 +268,14 @@ export default {
               <option value="act_freely">{{ t('ask.capability.act_freely') }}</option>
             </select>
           </label>
-          <div v-if="ai" class="flex items-end gap-2">
-            <button class="btn" type="button" @click="deleteConversation">{{ t('profile.deleteConversation') }}</button>
+          <div v-if="showWipeButton" class="flex items-end gap-2">
+            <button v-if="ai" class="btn" type="button" @click="deleteConversation">{{ t('profile.deleteConversation') }}</button>
             <button class="btn btn-quiet" type="button" @click="deleteAllAiData">{{ t('profile.deleteAiData') }}</button>
           </div>
         </div>
 
         <p v-if="ai && ai.enabled === false" class="text-sm mt-2" style="color: var(--board-dim)">{{ t('ask.disabled') }}</p>
+        <p v-if="aiOff" class="text-sm mt-2" style="color: var(--board-dim)">{{ t('ask.disabled') }}</p>
         <p v-if="aiError" class="text-sm mt-2" role="alert" style="color: var(--board-danger)">{{ t(aiError) }}</p>
         <p v-if="aiNotice" class="text-sm mt-2" role="status" style="color: var(--board-green)">{{ t(aiNotice) }}</p>
 

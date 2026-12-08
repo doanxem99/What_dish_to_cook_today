@@ -42,10 +42,10 @@ A second call answers zeros with status 200.
 - [x] Implement the endpoint; drop the TTL field, index and refresh.
 - [x] Profile button, confirm and notice; three keys in both catalogues.
 - [x] Docs: retention is until the user deletes it; admin usage totals drop on a wipe.
-- [ ] Verify: server tests, web tests and build, Flutter tests; live round trip.
-      Server 328 pass, web 138 pass, build ok, Flutter 115 pass. Live API round trip passed on the
-      Compose stack. The profile button was not clicked in a browser: the in-app browser was
-      disconnected; the built bundle and the served catalogue contain the button and copy.
+- [x] Verify: server tests, web tests and build, Flutter tests; live round trip.
+      Server 333 pass, web 139 pass, build ok, Flutter 115 pass. Live API round trip passed on the
+      Compose stack. The profile button was clicked in a headless Chrome session driven over CDP
+      (the in-app browser was disconnected); see the fix wave below.
 
 ## Verification
 
@@ -76,3 +76,21 @@ A second call answers zeros with status 200.
   reservations.
 - `DELETE /data` is exempt from the router-wide `ai_not_configured` gate: an admin switching the
   assistant off must not make stored AI rows undeletable.
+
+## Fix wave: wipe reachable while the assistant is off
+
+With `AI_ENABLED=false`, `GET /api/ai/status` answers 404, so the profile section used to be
+absent and its wipe button was unreachable exactly when the server exemption allowed the wipe.
+`web_ui/src/views/profile_view.vue` now records `aiOff` when the status call answers 404 and
+renders the section through `showAiSection`, with `showCapability` and `showWipeButton` splitting
+the controls:
+
+- capability select and "Delete conversation": only after a successful status;
+- "Delete all AI data": present after success or a 404;
+- `ask.disabled`: shown when the status answered 404.
+
+`web_ui/src/views/profile_ai.test.js` covers the 404 case. Live check on a local server with
+`AI_ENABLED=false`: the wipe button was present, the capability select absent, the confirm dialog
+read "Delete your assistant conversation, usage records and chat history? Cooking history stays.",
+and the notice "AI data deleted." appeared. With `AI_ENABLED=true` the section was unchanged
+(capability select, both buttons, no off note).
