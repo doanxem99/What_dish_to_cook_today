@@ -61,8 +61,8 @@ export const useAuthStore = defineStore("auth", {
                 this.user = accountFrom(response);
                 this.isLogin = true;
                 this.errorMessage = null;
-                Cookie.set('user', JSON.stringify(this.user));
-                Cookie.set('session', '1');
+                Cookie.set('user', JSON.stringify(this.user), { expires: 1 });
+                Cookie.set('session', '1', { expires: 1 });
                 return true;
             } catch (error) {
                 this.errorMessage = errorText(error);
@@ -101,8 +101,8 @@ export const useAuthStore = defineStore("auth", {
                     mustChange: data.must_change_password === true,
                 };
                 this.isLogin = true;
-                Cookie.set('user', JSON.stringify(this.user));
-                Cookie.set('session', '1');
+                Cookie.set('user', JSON.stringify(this.user), { expires: 1 });
+                Cookie.set('session', '1', { expires: 1 });
             } catch (error) {
                 //A dead token drops the whole local session, marker included.
                 if (error?.response?.status === 401) {

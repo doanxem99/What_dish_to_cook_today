@@ -8,6 +8,7 @@ const state = vi.hoisted(() => ({
     session: null,
     meResponse: null,
     meError: null,
+    signinResponse: null,
     meCalls: 0
 }))
 
@@ -28,7 +29,7 @@ vi.mock('../js/auth_server_action.js', () => ({
             }
             return state.meResponse
         },
-        signin: vi.fn(),
+        signin: async () => state.signinResponse,
         signup: vi.fn(),
         signout: vi.fn()
     }
@@ -48,6 +49,13 @@ describe('auth store hydration', () => {
                 must_change_password: false
             }
         }
+        state.signinResponse = {
+            data: {
+                user: { id: 'u1', username: 'cook' },
+                roles: ['user'],
+                must_change_password: false
+            }
+        }
     })
 
     it('replaces a stored account with the server payload on every boot', async () => {
@@ -57,7 +65,7 @@ describe('auth store hydration', () => {
 
         expect(state.meCalls).toBe(1)
         expect(store.user.roles).toEqual(['user', 'editor'])
-        expect(Cookie.set).toHaveBeenCalledWith('user', JSON.stringify(store.user))
+        expect(Cookie.set).toHaveBeenCalledWith('user', JSON.stringify(store.user), { expires: 1 })
     })
 
     it('keeps the stored account when /me stalls or fails', async () => {
@@ -85,8 +93,17 @@ describe('auth store hydration', () => {
         expect(store.user.username).toBe('cook')
         expect(store.user.roles).toEqual(['user', 'editor'])
         expect(store.isLogin).toBe(true)
-        expect(Cookie.set).toHaveBeenCalledWith('user', JSON.stringify(store.user))
-        expect(Cookie.set).toHaveBeenCalledWith('session', '1')
+        expect(Cookie.set).toHaveBeenCalledWith('user', JSON.stringify(store.user), { expires: 1 })
+        expect(Cookie.set).toHaveBeenCalledWith('session', '1', { expires: 1 })
+    })
+
+    it('sign-in writes both cookies with a one-day expiry', async () => {
+        const store = useAuthStore()
+
+        await expect(store.signIn({ username: 'cook', password: 'demo1234' })).resolves.toBe(true)
+
+        expect(Cookie.set).toHaveBeenCalledWith('user', JSON.stringify(store.user), { expires: 1 })
+        expect(Cookie.set).toHaveBeenCalledWith('session', '1', { expires: 1 })
     })
 
     it('makes no request for a guest with no marker', async () => {
