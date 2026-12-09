@@ -278,6 +278,7 @@
   "admin.job.type.reset": "Đặt lại",
   "admin.job.type.restore": "Phục hồi",
   "admin.job.type.recalc_best_post": "Tính lại bài tốt nhất",
+  "admin.job.type.thumb_cleanup": "Dọn ảnh thu nhỏ",
   "admin.job.status.queued": "Đang chờ",
   "admin.job.status.running": "Đang chạy",
   "admin.job.status.done": "Xong",

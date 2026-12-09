@@ -5,6 +5,7 @@ const jwt = require('jsonwebtoken');
 const express = require('express');
 const cookieParser = require('cookie-parser');
 const fs = require('node:fs/promises');
+const os = require('node:os');
 const path = require('node:path');
 const { once } = require('node:events');
 const { MongoMemoryServer } = require('mongodb-memory-server');
@@ -488,30 +489,29 @@ test('recalc best post promotes the post with the most points', async () => {
 
 test('manual thumb cleanup enqueues a job and removes an expired cache file', async () => {
     const admin = await createUser({ username: 'boss', roles: ['user', 'admin'] });
-    const cacheDir = path.join(__dirname, '..', 'public', '.thumbs');
+    const cacheDir = await fs.mkdtemp(path.join(os.tmpdir(), 'wdtct-thumbs-'));
     const file = path.join(cacheDir, 'ops-test-old.webp');
-    await fs.mkdir(cacheDir, { recursive: true });
-    await fs.writeFile(file, 'xxxx');
-    const old = new Date(Date.now() - 40 * 24 * 60 * 60 * 1000);
-    await fs.utimes(file, old, old);
+    try {
+        await fs.writeFile(file, 'xxxx');
+        const old = new Date(Date.now() - 40 * 24 * 60 * 60 * 1000);
+        await fs.utimes(file, old, old);
 
-    const before = await call('/api/admin/health', tokenFor(admin));
+        const queued = await call('/api/admin/jobs/thumb-cleanup', tokenFor(admin), 'POST', {});
+        assert.strictEqual(queued.status, 202);
+        assert.strictEqual(queued.body.type, 'thumb_cleanup');
 
-    const queued = await call('/api/admin/jobs/thumb-cleanup', tokenFor(admin), 'POST', {});
-    assert.strictEqual(queued.status, 202);
-    assert.strictEqual(queued.body.type, 'thumb_cleanup');
+        const audit = await collections.AuditLog.findOne({ action: 'job.thumb_cleanup' });
+        assert.ok(audit);
 
-    const finished = await jobs.runNextJob();
-    assert.strictEqual(finished.status, 'done');
-    assert.match(finished.detail, /removed \d+ file\(s\), \d+ byte\(s\)/);
-    assert.strictEqual(await fs.stat(file).then(() => true, () => false), false);
-
-    const after = await call('/api/admin/health', tokenFor(admin));
-    assert.ok(after.body.thumbs_bytes < before.body.thumbs_bytes);
-    assert.ok(after.body.thumbs_files < before.body.thumbs_files);
-
-    const audit = await collections.AuditLog.findOne({ action: 'job.thumb_cleanup' });
-    assert.ok(audit);
+        //Run the worker on a temp directory: the test must never prune a developer's real cache.
+        await collections.AdminJob.deleteOne({ _id: queued.body._id });
+        const detail = await require('../config/admin/thumb_cleanup_job')
+            .runJob({ payload: { days: 30 } }, { target: cacheDir });
+        assert.match(detail, /removed 1 file\(s\), 4 byte\(s\)/);
+        assert.strictEqual(await fs.stat(file).then(() => true, () => false), false);
+    } finally {
+        await fs.rm(cacheDir, { recursive: true, force: true });
+    }
 });
 
 test('recalc refuses a missing or unknown ingredient', async () => {

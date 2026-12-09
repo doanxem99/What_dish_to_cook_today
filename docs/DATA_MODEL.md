@@ -91,6 +91,7 @@ cannot be demoted or disabled, and an admin cannot demote or disable themselves.
 | `nutrition` | Object | per portion: `calories`, `protein`, `fat`, `carbs`, `fiber`, `sodium` |
 | `ingredient_amounts` | Array | `{ingredient_id, grams}` for each catalog ingredient |
 | `display_blocks` | Array | rendered content, see below |
+| `hidden` | Boolean | set by a report decision; hidden posts leave public lists and best-post selection, the author still reads them flagged |
 
 ### `comment`
 
@@ -100,8 +101,27 @@ cannot be demoted or disabled, and an admin cannot demote or disable themselves.
 | `user_id` | String | author id from the token |
 | `body` | String | 1–1000 characters, stored as plain text; clients must render it as text, never HTML |
 | `date_time` | Date | creation time |
+| `hidden` | Boolean | set by a report decision; hidden comments leave the public list and stay visible to their author flagged |
 
 Listing joins `user.username`; deleting keeps `dish_post.comments` in step. Comments exist only for dish posts.
+
+### `report`
+
+One row per reporter and target. A repeat report is not stored: the route answers the same success.
+
+| Field | Type | Notes |
+|---|---|---|
+| `target_type` | String | `comment` or `dish_post` |
+| `target_id` | String | target `_id`, stored lowercase |
+| `reporter_id` | ObjectId → `user` | who reported; never returned to a non-admin |
+| `reason` | String | `spam`, `abuse`, `wrong` or `other` |
+| `note` | String | optional text, at most 500 characters |
+| `status` | String | `open` (default), `hidden` or `dismissed` |
+| `created_at`, `updated_at` | Date | |
+
+Unique index on `{reporter_id, target_type, target_id}`. The admin queue groups one row per target,
+counts its reporters and resolves every report on that target at once. `hidden` on the target is
+the public switch; `report.hide` and `report.dismiss` audit rows record the admin action.
 
 ### `vote`
 

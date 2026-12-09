@@ -137,6 +137,18 @@ well formed but unknown are ignored. No model call.
 Creating a post for a pair that already exists edits the existing post instead
 (`unique_id = "<parent id>_<user id>"`). There is no separate update route.
 
+## Reports — `/api/report`
+
+| Method | Path | Body | Answer |
+|---|---|---|---|
+| POST | `/` (auth) | `{target_type, target_id, reason, note?}` | `{status:"ok"}`; 400 for a bad type, id, reason or note, 404 for a missing target |
+
+`target_type` is `comment` or `dish_post`; `target_id` is that row's Mongo id; `reason` is one of
+`spam`, `abuse`, `wrong`, `other`; `note` is optional text of at most 500 characters. One reporter
+may report one target once: a repeat answers `{status:"ok"}` and writes nothing. The route needs a
+session, is rate-limited, and never returns the report row or the reporter. Errors use the profile
+envelope `{status:2, status_code, detail}`.
+
 ## Templates — `/api/template`
 
 | Method | Path | Answer |
@@ -280,6 +292,9 @@ hash, token or AI prompt text is ever returned.
 | GET | `/jobs` | `?type=&status=&page=` | `{rows, total, page}`, newest first, 25 per page |
 | POST | `/jobs/recalc-best-post` | `{ingredient_id}` | job row, 202; 400 bad id, 404 unknown ingredient |
 | POST | `/jobs/thumb-cleanup` | – | `thumb_cleanup` job row, 202; removes cache files older than `THUMB_CLEANUP_DAYS` |
+| GET | `/reports` | `?status=open\|hidden\|dismissed` | `{rows, total, page}`; one row per target, newest first, max 200, `status` omitted lists every state |
+| POST | `/reports/:id/hide` | – | `{status:"hidden", target_type, target_id}`, 200; hides the comment or dish post, clears it from best-post selection, drops its AI rows and closes every report on that target; 404 unknown report |
+| POST | `/reports/:id/dismiss` | – | `{status:"dismissed", target_type, target_id}`, 200; keeps the content and closes every report on that target; 404 unknown report |
 | POST | `/backup` | – | job row, 202 |
 | GET | `/backups` | – | `{rows, total}` newest first |
 | GET | `/backups/:id` | – | gzip archive download with its filename; 404 unknown id |

@@ -278,6 +278,7 @@
   "admin.job.type.reset": "Reset",
   "admin.job.type.restore": "Restore",
   "admin.job.type.recalc_best_post": "Recalculate best post",
+  "admin.job.type.thumb_cleanup": "Thumbnail cleanup",
   "admin.job.status.queued": "Queued",
   "admin.job.status.running": "Running",
   "admin.job.status.done": "Done",

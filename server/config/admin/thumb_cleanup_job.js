@@ -79,10 +79,13 @@ const runPrune = function(options) {
     return { removed: expired.length, bytes };
 };
 
-const runJob = function(job) {
+const runJob = function(job, options) {
     const config = readConfig(process.env);
     const days = job && job.payload && Number.isFinite(job.payload.days) ? job.payload.days : config.days;
-    const target = resolveCacheTarget(path.join(__dirname, '..', '..'));
+    //Tests pass a temp directory; production always resolves the fixed cache root.
+    const target = options && options.target
+        ? path.resolve(options.target)
+        : resolveCacheTarget(path.join(__dirname, '..', '..'));
     const result = runPrune({ target, days, now: Date.now() });
     return `removed ${result.removed} file(s), ${result.bytes} byte(s)`;
 };
