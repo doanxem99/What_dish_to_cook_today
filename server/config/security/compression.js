@@ -15,6 +15,10 @@ const createCompression = function() {
             if (typeof type === 'string' && MEDIA_TYPE.test(type)) {
                 return false;
             }
+            //A gzip stream buffers tokens until the compressor flushes; SSE must stay incremental.
+            if (typeof type === 'string' && type.toLowerCase().startsWith('text/event-stream')) {
+                return false;
+            }
             return compression.filter(req, res);
         }
     });

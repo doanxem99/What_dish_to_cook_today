@@ -42,8 +42,9 @@ const userKey = function(req) {
 };
 
 //Health checks and the built clients have no abuse surface worth blocking.
+//Express matches paths case-insensitively, so the checks must too.
 const skipGlobal = function(req) {
-    const requestPath = req.path || '';
+    const requestPath = (req.path || '').toLowerCase();
     if (!(requestPath === '/api' || requestPath.startsWith('/api/'))) {
         return true;
     }

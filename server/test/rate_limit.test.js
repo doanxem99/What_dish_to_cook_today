@@ -180,9 +180,13 @@ test('the global limiter skips health, public files and the built clients', asyn
         for (const path of ['/api/health', '/api/health', '/public/file.txt', '/public/file.txt', '/', '/flutter/']) {
             assert.strictEqual((await fetch(baseUrl + path)).status, 200, path);
         }
+        //Express matches routes case-insensitively, so the skip list must too.
+        for (const path of ['/API/HEALTH', '/Api/Health', '/PUBLIC/file.txt']) {
+            assert.strictEqual((await fetch(baseUrl + path)).status, 200, path);
+        }
 
         assert.strictEqual((await fetch(`${baseUrl}/api/dish/selection`)).status, 200);
-        assert.strictEqual((await fetch(`${baseUrl}/api/dish/selection`)).status, 429);
+        assert.strictEqual((await fetch(`${baseUrl}/API/DISH/SELECTION`)).status, 429);
     } finally {
         server.close();
     }

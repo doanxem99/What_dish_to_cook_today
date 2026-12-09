@@ -19,6 +19,12 @@ async function startApp(env) {
     app.get('/api/small', (req, res) => res.send({ ok: true }));
     app.get('/image.jpg', (req, res) => res.type('image/jpeg').send(Buffer.alloc(2048, 1)));
     app.get('/api/image/thumb', (req, res) => res.type('image/webp').send(Buffer.alloc(2048, 1)));
+    app.get('/public/file.jpg', (req, res) => res.type('image/jpeg').send(Buffer.alloc(2048, 1)));
+    app.get('/api/ai/chat', (req, res) => {
+        res.type('text/event-stream');
+        res.write('data: one\n\n');
+        res.end('data: ' + 'x'.repeat(2048) + '\n\n');
+    });
 
     const server = app.listen(0);
     await once(server, 'listening');
@@ -90,6 +96,28 @@ test('large JSON is gzipped and large images are not', async () => {
 
         const small = await fetch(`${baseUrl}/api/small`, { headers: { 'accept-encoding': 'gzip' } });
         assert.strictEqual(small.headers.get('content-encoding'), null);
+
+        //An SSE stream must not be gzipped, or tokens arrive in one burst at the end.
+        const events = await fetch(`${baseUrl}/api/ai/chat`, { headers: { 'accept-encoding': 'gzip' } });
+        assert.strictEqual(events.headers.get('content-type'), 'text/event-stream; charset=utf-8');
+        assert.strictEqual(events.headers.get('content-encoding'), null);
+    } finally {
+        server.close();
+    }
+});
+
+test('stored images may be read cross-origin, other API responses may not', async () => {
+    const { server, baseUrl } = await startApp({});
+
+    try {
+        for (const path of ['/public/file.jpg', '/PUBLIC/file.jpg', '/api/image/thumb']) {
+            const image = await fetch(baseUrl + path);
+            assert.strictEqual(image.status, 200, path);
+            assert.strictEqual(image.headers.get('cross-origin-resource-policy'), 'cross-origin', path);
+        }
+
+        const api = await fetch(`${baseUrl}/api/dish/selection`);
+        assert.strictEqual(api.headers.get('cross-origin-resource-policy'), 'same-origin');
     } finally {
         server.close();
     }

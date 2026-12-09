@@ -24,6 +24,9 @@ const limiters = createLimiters();
 //Only trust X-Forwarded-* when the app really runs behind a proxy (reverse proxy, PaaS)
 app.set('trust proxy', process.env.TRUST_PROXY === '1' ? 1 : false);
 
+//The global ceiling needs only the address, so it runs before any body reader.
+app.use(limiters.global);
+
 //These classes must count before a body reader consumes the upload or JSON body.
 app.use('/api/gallery_upload', limiters.upload);
 app.use('/api/ai/chat', limiters.ai);
@@ -36,8 +39,7 @@ app.use(require('./config/body_error'));
 
 app.use(cookieParser());
 
-//The global ceiling and the authenticated classes sit after cookies, so a user key is available.
-app.use(limiters.global);
+//The authenticated classes sit after cookies, so a user key is available.
 app.use('/api/auth/password', limiters.password);
 //Only posting a comment spends the comment budget; deleting one does not.
 app.use('/api/dish/profile/comment', (req, res, next) => (
@@ -99,31 +101,40 @@ app.use(require('./routes/web/error.js'));
 
 
 //*Listening
-app.listen("3000", async () => {
-  console.log('Begin listening on port 3000');
+const start = function() {
+  app.listen("3000", async () => {
+    console.log('Begin listening on port 3000');
 
-  //Recovery and admin promotion both read Mongo, so wait for the connection first
-  const connected = await database.waitForMongo();
-  if (!connected) {
-    console.error('Startup could not reach MongoDB; the API stays up but database routes will fail.');
-  }
+    //Recovery and admin promotion both read Mongo, so wait for the connection first
+    const connected = await database.waitForMongo();
+    if (!connected) {
+      console.error('Startup could not reach MongoDB; the API stays up but database routes will fail.');
+    }
 
-  //A row left queued or running by the previous process can never finish
-  try {
-    await adminJobs.markInterruptedJobs();
-  } catch (error) {
-    console.error('Cannot recover interrupted jobs: ' + error.message);
-  }
+    //A row left queued or running by the previous process can never finish
+    try {
+      await adminJobs.markInterruptedJobs();
+    } catch (error) {
+      console.error('Cannot recover interrupted jobs: ' + error.message);
+    }
 
-  //Promote ADMIN_USERNAME when it is set and the account exists.
-  //It logs one line for promoted, already admin and skipped.
-  await require('./routes/api/auth').promoteAdmin();
+    //Promote ADMIN_USERNAME when it is set and the account exists.
+    //It logs one line for promoted, already admin and skipped.
+    await require('./routes/api/auth').promoteAdmin();
 
-  //Admin jobs run in-process, one at a time.
-  const jobTimer = setInterval(() => {
-    adminJobs.runNextJob().catch((error) => {
-      console.error('Job runner error: ' + error.message);
-    });
-  }, 2000);
-  jobTimer.unref();
-});
+    //Admin jobs run in-process, one at a time.
+    const jobTimer = setInterval(() => {
+      adminJobs.runNextJob().catch((error) => {
+        console.error('Job runner error: ' + error.message);
+      });
+    }, 2000);
+    jobTimer.unref();
+  });
+};
+
+//Tests import the app; only a direct `node app.js` opens the port and starts the jobs.
+if (require.main === module) {
+  start();
+}
+
+module.exports = app;
