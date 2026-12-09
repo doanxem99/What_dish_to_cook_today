@@ -416,6 +416,14 @@ test('admin health reports probes without user secrets', async () => {
     assert.strictEqual(typeof response.body.reports.open, 'number');
     assert.strictEqual(response.body.ai.configured, false);
     assert.strictEqual(response.body.backup.dir_writable, true);
+    //Operations extras: numbers only, so the page can render sizes without parsing text.
+    assert.strictEqual(typeof response.body.disk_free_bytes, 'number');
+    assert.strictEqual(typeof response.body.thumbs_bytes, 'number');
+    assert.strictEqual(typeof response.body.thumbs_files, 'number');
+    assert.strictEqual(typeof response.body.memory_rss_bytes, 'number');
+    assert.ok(response.body.disk_free_bytes > 0);
+    assert.ok(response.body.memory_rss_bytes > 0);
+    assert.ok(response.body.thumbs_bytes >= 0);
     //No user data in the health payload
     assert.strictEqual(JSON.stringify(response.body).includes('boss'), false);
 });
@@ -476,6 +484,34 @@ test('recalc best post promotes the post with the most points', async () => {
     const audit = await collections.AuditLog.findOne({ action: 'job.recalc_best_post' });
     assert.ok(audit);
     assert.strictEqual(audit.actor_name, 'boss');
+});
+
+test('manual thumb cleanup enqueues a job and removes an expired cache file', async () => {
+    const admin = await createUser({ username: 'boss', roles: ['user', 'admin'] });
+    const cacheDir = path.join(__dirname, '..', 'public', '.thumbs');
+    const file = path.join(cacheDir, 'ops-test-old.webp');
+    await fs.mkdir(cacheDir, { recursive: true });
+    await fs.writeFile(file, 'xxxx');
+    const old = new Date(Date.now() - 40 * 24 * 60 * 60 * 1000);
+    await fs.utimes(file, old, old);
+
+    const before = await call('/api/admin/health', tokenFor(admin));
+
+    const queued = await call('/api/admin/jobs/thumb-cleanup', tokenFor(admin), 'POST', {});
+    assert.strictEqual(queued.status, 202);
+    assert.strictEqual(queued.body.type, 'thumb_cleanup');
+
+    const finished = await jobs.runNextJob();
+    assert.strictEqual(finished.status, 'done');
+    assert.match(finished.detail, /removed \d+ file\(s\), \d+ byte\(s\)/);
+    assert.strictEqual(await fs.stat(file).then(() => true, () => false), false);
+
+    const after = await call('/api/admin/health', tokenFor(admin));
+    assert.ok(after.body.thumbs_bytes < before.body.thumbs_bytes);
+    assert.ok(after.body.thumbs_files < before.body.thumbs_files);
+
+    const audit = await collections.AuditLog.findOne({ action: 'job.thumb_cleanup' });
+    assert.ok(audit);
 });
 
 test('recalc refuses a missing or unknown ingredient', async () => {

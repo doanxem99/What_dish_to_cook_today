@@ -11,6 +11,7 @@ const jobs = require('../../config/admin/jobs');
 const backups = require('../../config/admin/backups');
 const { recordAudit } = require('../../config/admin/audit');
 const { hideTarget } = require('../../config/moderation/hide');
+const thumbCleanup = require('../../config/admin/thumb_cleanup_job');
 const aiConfig = require('../../config/ai/config');
 const aiChat = require('../../config/ai/chat');
 const indexJob = require('../../config/ai/index_job');
@@ -191,6 +192,44 @@ const probeTranslation = async function() {
 
 let backupProbeCache = { dir: null, at: 0, value: null };
 
+//Recursive so a future nested layout still reports the real size, and symlinks stay out.
+const thumbsStats = async function(dir) {
+    let files = 0;
+    let bytes = 0;
+    let entries;
+    try {
+        entries = await fs.readdir(dir, { withFileTypes: true });
+    } catch (error) {
+        return { files, bytes };
+    }
+    for (const entry of entries) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+            const nested = await thumbsStats(full);
+            files += nested.files;
+            bytes += nested.bytes;
+        } else if (entry.isFile()) {
+            try {
+                const stats = await fs.stat(full);
+                files += 1;
+                bytes += stats.size;
+            } catch (error) {
+                //A file removed between readdir and stat is not an error.
+            }
+        }
+    }
+    return { files, bytes };
+};
+
+const diskFreeBytes = async function() {
+    try {
+        const stats = await fs.statfs(path.join(__dirname, '..', '..'));
+        return Number(stats.bavail) * Number(stats.bsize);
+    } catch (error) {
+        return 0;
+    }
+};
+
 const probeBackupDir = async function() {
     const dir = backups.backupDir();
     if (backupProbeCache.value && backupProbeCache.dir === dir
@@ -226,7 +265,7 @@ router.get('/health', wrap(async function(req, res) {
     const [
         users, ingredients, dishes, dish_posts, comments, votes,
         translation, backupDir, lastBackupRows, lastReset, maintenanceDoc,
-        aiEnabled, aiBudgetReached, openReports
+        aiEnabled, aiBudgetReached, openReports, thumbs, diskFree
     ] = await Promise.all([
         collections.User.countDocuments({}),
         collections.Ingredient.countDocuments({}),
@@ -241,7 +280,9 @@ router.get('/health', wrap(async function(req, res) {
         collections.Setting.findOne({ key: 'maintenance' }),
         aiConfig.isAiRuntimeEnabled().catch(() => false),
         aiChat.isMonthlyBudgetReached(aiConfig.readConfig()).catch(() => false),
-        collections.Report.countDocuments({ status: 'open' }).catch(() => 0)
+        collections.Report.countDocuments({ status: 'open' }).catch(() => 0),
+        thumbsStats(path.join(__dirname, '..', '..', 'public', '.thumbs')),
+        diskFreeBytes()
     ]);
 
     const aiSettings = aiConfig.readConfig();
@@ -251,6 +292,11 @@ router.get('/health', wrap(async function(req, res) {
     return res.status(200).send({
         version,
         uptime_s: Math.round(process.uptime()),
+        //Numbers only; the page formats them. A failed walk reports zero rather than breaking health.
+        disk_free_bytes: diskFree,
+        thumbs_bytes: thumbs.bytes,
+        thumbs_files: thumbs.files,
+        memory_rss_bytes: process.memoryUsage().rss,
         database: databaseProbe,
         counts: { users, ingredients, dishes, dish_posts, comments, votes },
         //The admin nav badge follows this count; a failed count never breaks health
@@ -320,6 +366,13 @@ router.post('/jobs/recalc-best-post', wrap(async function(req, res) {
 
     const job = await jobs.enqueueJob('recalc_best_post', actorOf(req), { ingredient_id: ingredientId });
     await audit(req, 'job.recalc_best_post', 'ingredient', ingredientId, `job ${job._id}`);
+    return res.status(202).send(job);
+}));
+
+//The scheduler does this daily; the endpoint lets an operator reclaim space now.
+router.post('/jobs/thumb-cleanup', wrap(async function(req, res) {
+    const job = await jobs.enqueueJob('thumb_cleanup', actorOf(req), { days: thumbCleanup.readConfig(process.env).days });
+    await audit(req, 'job.thumb_cleanup', 'job', job._id, 'thumbnail cleanup queued');
     return res.status(202).send(job);
 }));
 

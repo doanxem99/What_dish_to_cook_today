@@ -10,6 +10,7 @@ const cookieParser = require('cookie-parser');
 const { createLimiters } = require('./config/security/rate_limit');
 const createSecurityHeaders = require('./config/security/headers');
 const createCompression = require('./config/security/compression');
+const alerts = require('./config/admin/alerts');
 
  //*Create app
 const app = express();
@@ -18,6 +19,8 @@ const app = express();
 app.disable('x-powered-by');
 app.use(createSecurityHeaders());
 app.use(createCompression());
+//A finished 5xx response (except a deliberate 503) is an incident worth one webhook POST.
+app.use(alerts.statusAlertMiddleware);
 
 const limiters = createLimiters();
 
@@ -131,6 +134,9 @@ const start = function() {
       });
     }, 2000);
     jobTimer.unref();
+
+    //Prunes the thumbnail cache once a day; THUMB_CLEANUP_HOURS=0 turns it off.
+    require('./config/admin/thumb_cleanup_job').startScheduler();
   });
 };
 

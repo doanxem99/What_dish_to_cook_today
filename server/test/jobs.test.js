@@ -1,6 +1,7 @@
 const { test, before, after, beforeEach } = require('node:test');
 const assert = require('node:assert');
 const express = require('express');
+const http = require('node:http');
 const { once } = require('node:events');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 
@@ -318,4 +319,45 @@ test('markInterruptedJobs fails stale queued and running rows only', async () =>
     assert.strictEqual(storedRunning.status, 'failed');
     assert.strictEqual(storedRunning.detail, 'server restarted');
     assert.strictEqual(storedDone.status, 'done');
+});
+
+test('a failed job posts one alert to the webhook without secrets', async () => {
+    const received = [];
+    const stub = http.createServer((req, res) => {
+        let body = '';
+        req.on('data', chunk => { body += chunk; });
+        req.on('end', () => {
+            received.push(JSON.parse(body));
+            res.writeHead(200).end('ok');
+        });
+    });
+    stub.listen(0);
+    await once(stub, 'listening');
+
+    const saved = process.env.ALERT_WEBHOOK_URL;
+    process.env.ALERT_WEBHOOK_URL = `http://127.0.0.1:${stub.address().port}/hook`;
+    try {
+        jobs.registerHandler('alert_boom_type', async () => {
+            throw new Error('backup failed token=abc123\n    at handler (/app/jobs.js:1:1)');
+        });
+        await jobs.enqueueJob('alert_boom_type', { id: '64b000000000000000000001', name: 'boss' }, {});
+        await jobs.runNextJob();
+
+        const until = Date.now() + 2000;
+        while (received.length === 0 && Date.now() < until) {
+            await new Promise(resolve => setTimeout(resolve, 20));
+        }
+        assert.strictEqual(received.length, 1);
+        assert.strictEqual(received[0].event, 'job_failed');
+        assert.strictEqual(received[0].detail, 'job alert_boom_type failed: backup failed token [redacted]');
+        //Job failures only: the actor name and payload never leave the process.
+        assert.strictEqual(JSON.stringify(received[0]).includes('boss'), false);
+    } finally {
+        if (saved === undefined) {
+            delete process.env.ALERT_WEBHOOK_URL;
+        } else {
+            process.env.ALERT_WEBHOOK_URL = saved;
+        }
+        stub.close();
+    }
 });

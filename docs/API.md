@@ -279,6 +279,7 @@ hash, token or AI prompt text is ever returned.
 | GET | `/health` | – | probes and counts, see below; 200 |
 | GET | `/jobs` | `?type=&status=&page=` | `{rows, total, page}`, newest first, 25 per page |
 | POST | `/jobs/recalc-best-post` | `{ingredient_id}` | job row, 202; 400 bad id, 404 unknown ingredient |
+| POST | `/jobs/thumb-cleanup` | – | `thumb_cleanup` job row, 202; removes cache files older than `THUMB_CLEANUP_DAYS` |
 | POST | `/backup` | – | job row, 202 |
 | GET | `/backups` | – | `{rows, total}` newest first |
 | GET | `/backups/:id` | – | gzip archive download with its filename; 404 unknown id |
@@ -297,6 +298,8 @@ hash, token or AI prompt text is ever returned.
 `/health` answers:
 
 - `version`, `uptime_s`.
+- `disk_free_bytes`, `thumbs_bytes`, `thumbs_files`, `memory_rss_bytes`: numbers for the runbook;
+  the thumbnail walk reports zero when the cache folder is missing.
 - `database`: `{ok, latency_ms}` from a ping.
 - `counts`: `{users, ingredients, dishes, dish_posts, comments, votes}`.
 - `translation`: `{ok, configured, languages}` or `{ok:false, configured, error}`. The base URL is

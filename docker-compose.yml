@@ -93,10 +93,19 @@ services:
       AI_EMBED_TIMEOUT_MS: ${AI_EMBED_TIMEOUT_MS:-15000}
       MAINTENANCE_DISABLED: ${MAINTENANCE_DISABLED:-0}
       TRUST_PROXY: ${TRUST_PROXY:-}
+      #Debug log rotation and the thumbnail cleanup scheduler.
+      LOG_MAX_BYTES: ${LOG_MAX_BYTES:-5242880}
+      LOG_KEEP: ${LOG_KEEP:-5}
+      THUMB_CLEANUP_DAYS: ${THUMB_CLEANUP_DAYS:-30}
+      THUMB_CLEANUP_HOURS: ${THUMB_CLEANUP_HOURS:-24}
+      #Optional incident endpoint; empty disables alerts.
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
     volumes:
       - backup-data:/app/backups
       #Only gallery: mounting all of /app/public hides pictures, templates and the defaults.
       - gallery:/app/public/gallery
+      #Rendered thumbnails: a recreate must not lose the cache, the cleanup job owns its age.
+      - thumb-cache:/app/public/.thumbs
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 15s
@@ -108,5 +117,6 @@ volumes:
   mongo-data:
   backup-data:
   gallery:
+  thumb-cache:
   translate-models:
   ollama-models:
