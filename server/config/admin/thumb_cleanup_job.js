@@ -87,12 +87,35 @@ const runJob = function(job) {
     return `removed ${result.removed} file(s), ${result.bytes} byte(s)`;
 };
 
+//A restart must not look like a missed day: seed from the newest row, not from the process start.
+const seedState = async function(state, options) {
+    const newest = await options.findNewest();
+    state.lastEnqueuedAt = newest && newest.created_at
+        ? new Date(newest.created_at).getTime()
+        : options.now;
+    return state.lastEnqueuedAt;
+};
+
 //Registered lazily by jobs.js, so this file can require jobs without a cycle.
-const startScheduler = function() {
+const startScheduler = async function() {
     const { collections } = require('../database/connection');
     const jobs = require('./jobs');
     const maintenance = require('./maintenance');
     const state = { lastEnqueuedAt: null };
+
+    try {
+        await seedState(state, {
+            now: Date.now(),
+            findNewest: () => collections.AdminJob.findOne({ type: 'thumb_cleanup' })
+                .sort({ created_at: -1 })
+                .select('created_at')
+                .lean()
+        });
+    } catch (error) {
+        //Without a timestamp the first tick would prune on every boot; wait a full interval instead.
+        state.lastEnqueuedAt = Date.now();
+        console.error(`Cannot seed the thumb cleanup schedule: ${error.message}`);
+    }
 
     const tick = function() {
         return (async () => {
@@ -127,6 +150,7 @@ module.exports = {
     readConfig,
     decideSchedule,
     runScheduleCheck,
+    seedState,
     runPrune,
     runJob,
     startScheduler

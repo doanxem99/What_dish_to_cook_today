@@ -68,7 +68,8 @@ variables from the root `.env`; see [.env.example](.env.example).
 - `THUMB_CLEANUP_HOURS` (default `24`): scheduler interval; `0` turns the scheduler off.
 - The scheduler enqueues at most one `thumb_cleanup` job per interval. It skips the tick while a
   `thumb_cleanup` job is queued or running, and while maintenance is active, so it never runs
-  during a reset or restore.
+  during a reset or restore. On boot the last-enqueued time is seeded from the newest
+  `thumb_cleanup` job row, so a restart inside the interval does not prune early.
 
 Compose keeps the cache on the `thumb-cache` named volume (`/app/public/.thumbs`), so recreating
 the container does not lose it. To clear it completely:
@@ -94,6 +95,8 @@ Set `ALERT_WEBHOOK_URL` to receive one JSON POST per incident. With no value, al
 ```
 
 - Events: `http_5xx` (any finished 5xx response except a deliberate 503) and `job_failed`.
+- At most one POST per event and route every 60 seconds. Later ones are dropped and counted in a
+  debug log, so an error storm cannot open one socket per failing request.
 - Timeout is 3 seconds. Delivery is fire-and-forget; a slow or dead endpoint never blocks a
   request or a job.
 - `detail` is one line, truncated to 200 characters. Stack traces, tokens, cookies and request

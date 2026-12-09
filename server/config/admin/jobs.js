@@ -113,7 +113,7 @@ const runNextJob = async function(timeoutMs) {
         job.error = error.message;
         timedOut = error.timedOut === true;
         //Detail is the job type plus a message; buildPayload drops the stack and secrets.
-        alerts.sendAlert('job_failed', `job ${job.type} failed: ${error.message}`);
+        alerts.sendAlert('job_failed', `job ${job.type} failed: ${error.message}`, { route: job.type });
     }
 
     job.finished_at = new Date();

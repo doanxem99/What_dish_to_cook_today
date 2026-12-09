@@ -136,7 +136,9 @@ const start = function() {
     jobTimer.unref();
 
     //Prunes the thumbnail cache once a day; THUMB_CLEANUP_HOURS=0 turns it off.
-    require('./config/admin/thumb_cleanup_job').startScheduler();
+    require('./config/admin/thumb_cleanup_job').startScheduler().catch((error) => {
+      console.error('Cannot start the thumbnail cleanup scheduler: ' + error.message);
+    });
   });
 };
 

@@ -7,6 +7,7 @@ const {
     readConfig,
     decideSchedule,
     runScheduleCheck,
+    seedState,
     runPrune
 } = require('../config/admin/thumb_cleanup_job');
 
@@ -75,6 +76,47 @@ test('runScheduleCheck does not enqueue while one is active or during maintenanc
     assert.strictEqual(await runScheduleCheck({ ...options, activeJob: false, maintenance: true }), null);
     assert.strictEqual(calls, 0);
     assert.strictEqual(state.lastEnqueuedAt, null);
+});
+
+test('a restart within the interval waits; a stale row allows an immediate prune', async () => {
+    const now = 100 * HOUR;
+    const enqueued = [];
+    const options = {
+        env: { THUMB_CLEANUP_HOURS: '24' },
+        activeJob: false,
+        maintenance: false,
+        enqueue: async () => {
+            const job = { type: 'thumb_cleanup' };
+            enqueued.push(job);
+            return job;
+        }
+    };
+
+    //Restart one hour after the last run: nothing is due.
+    const fresh = { lastEnqueuedAt: null };
+    await seedState(fresh, {
+        now,
+        findNewest: async () => ({ created_at: new Date(now - HOUR) })
+    });
+    assert.strictEqual(await runScheduleCheck({ ...options, now, state: fresh }), null);
+    assert.strictEqual(enqueued.length, 0);
+
+    //The last run is 30 h old: the first tick enqueues once.
+    const stale = { lastEnqueuedAt: null };
+    await seedState(stale, {
+        now,
+        findNewest: async () => ({ created_at: new Date(now - 30 * HOUR) })
+    });
+    assert.strictEqual((await runScheduleCheck({ ...options, now, state: stale })).type, 'thumb_cleanup');
+    assert.strictEqual(enqueued.length, 1);
+});
+
+test('seedState falls back to now when no cleanup row exists', async () => {
+    const state = { lastEnqueuedAt: null };
+    const seeded = await seedState(state, { now: 5000, findNewest: async () => null });
+
+    assert.strictEqual(seeded, 5000);
+    assert.strictEqual(state.lastEnqueuedAt, 5000);
 });
 
 test('runPrune removes only expired cache files and reports bytes', () => {

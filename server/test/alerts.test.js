@@ -3,7 +3,18 @@ const assert = require('node:assert');
 const http = require('node:http');
 const { once } = require('node:events');
 const express = require('express');
-const { buildPayload, sendAlert, statusAlertMiddleware } = require('../config/admin/alerts');
+const {
+    buildPayload,
+    sendAlert,
+    statusAlertMiddleware,
+    resetThrottle,
+    throttleDropped,
+    THROTTLE_MS
+} = require('../config/admin/alerts');
+
+test.beforeEach(() => {
+    resetThrottle();
+});
 
 test('buildPayload keeps the documented shape and truncates detail to 200 chars', () => {
     const payload = buildPayload('job_failed', 'x'.repeat(500), Date.UTC(2026, 0, 2, 3, 4, 5));
@@ -88,6 +99,43 @@ test('the status middleware alerts once on a 5xx and not on a 4xx or 503', async
     } finally {
         if (saved === undefined) { delete process.env.ALERT_WEBHOOK_URL; } else { process.env.ALERT_WEBHOOK_URL = saved; }
         server.close();
+        stub.close();
+    }
+});
+
+test('sendAlert throttles one event+route per 60 s and counts the drops', async () => {
+    const received = [];
+    const stub = http.createServer((req, res) => {
+        let body = '';
+        req.on('data', chunk => { body += chunk; });
+        req.on('end', () => {
+            received.push(JSON.parse(body));
+            res.writeHead(200).end('ok');
+        });
+    });
+    stub.listen(0);
+    await once(stub, 'listening');
+
+    const saved = process.env.ALERT_WEBHOOK_URL;
+    process.env.ALERT_WEBHOOK_URL = `http://127.0.0.1:${stub.address().port}/hook`;
+    try {
+        const first = await sendAlert('http_5xx', 'first', { route: '/api/x', now: 1000 });
+        assert.strictEqual(first.detail, 'first');
+
+        const dropped = await sendAlert('http_5xx', 'storm', { route: '/api/x', now: 1000 + THROTTLE_MS - 1 });
+        assert.strictEqual(dropped, null);
+        assert.strictEqual(received.length, 1);
+        assert.strictEqual(throttleDropped().get('http_5xx:/api/x'), 1);
+
+        //A different route keeps its own budget.
+        await sendAlert('http_5xx', 'other', { route: '/api/y', now: 1000 });
+        assert.strictEqual(received.length, 2);
+
+        //The first key opens again once the window has passed.
+        await sendAlert('http_5xx', 'after', { route: '/api/x', now: 1000 + THROTTLE_MS });
+        assert.strictEqual(received.length, 3);
+    } finally {
+        if (saved === undefined) { delete process.env.ALERT_WEBHOOK_URL; } else { process.env.ALERT_WEBHOOK_URL = saved; }
         stub.close();
     }
 });

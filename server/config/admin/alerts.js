@@ -1,9 +1,23 @@
 const APP_NAME = 'what-dish';
 const DETAIL_MAX = 200;
 const TIMEOUT_MS = 3000;
+const THROTTLE_MS = 60 * 1000;
 
 //One line, no stack, no credentials. Call sites pass a safe summary; this is the belt to that braces.
 const SECRETS = /\b(token|cookie|authorization|password|secret|api[_-]?key)\b\s*[:=]\s*\S+/gi;
+
+//A database outage fails thousands of requests; one socket per event+route per minute is enough.
+const lastSentAt = new Map();
+const droppedByKey = new Map();
+
+const resetThrottle = function() {
+    lastSentAt.clear();
+    droppedByKey.clear();
+};
+
+const throttleDropped = function() {
+    return new Map(droppedByKey);
+};
 
 const redact = function(value) {
     return String(value === undefined || value === null ? '' : value)
@@ -25,12 +39,25 @@ const buildPayload = function(event, detail, now) {
 };
 
 //Fire-and-forget at every call site; awaiting the returned promise is only for tests.
-const sendAlert = async function(event, detail) {
+//options: {route, now} - route scopes the throttle, now is the fake clock tests use.
+const sendAlert = async function(event, detail, options) {
     const url = String(process.env.ALERT_WEBHOOK_URL || '').trim();
     if (!url) {
         return null;
     }
-    const payload = buildPayload(event, detail);
+    const opts = options || {};
+    const now = Number.isFinite(opts.now) ? opts.now : Date.now();
+    const key = `${event || ''}:${opts.route || ''}`;
+    const previous = lastSentAt.get(key);
+    if (previous !== undefined && now - previous < THROTTLE_MS) {
+        const dropped = (droppedByKey.get(key) || 0) + 1;
+        droppedByKey.set(key, dropped);
+        console.debug(`Alert ${key} throttled (${dropped} dropped).`);
+        return null;
+    }
+    lastSentAt.set(key, now);
+
+    const payload = buildPayload(event, detail, now);
     try {
         const response = await fetch(url, {
             method: 'POST',
@@ -56,7 +83,7 @@ const statusAlertMiddleware = function(req, res, next) {
             return;
         }
         //Path only: a query string can carry a token, and the body can carry user text.
-        sendAlert('http_5xx', `${req.method} ${req.path} ${res.statusCode}`);
+        sendAlert('http_5xx', `${req.method} ${req.path} ${res.statusCode}`, { route: req.path });
     });
     next();
 };
@@ -64,7 +91,10 @@ const statusAlertMiddleware = function(req, res, next) {
 module.exports = {
     APP_NAME,
     DETAIL_MAX,
+    THROTTLE_MS,
     buildPayload,
     sendAlert,
-    statusAlertMiddleware
+    statusAlertMiddleware,
+    resetThrottle,
+    throttleDropped
 };
