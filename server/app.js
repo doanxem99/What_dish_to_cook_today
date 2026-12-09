@@ -41,6 +41,7 @@ app.use(cookieParser());
 
 //The authenticated classes sit after cookies, so a user key is available.
 app.use('/api/auth/password', limiters.password);
+app.use('/api/report', limiters.report);
 //Only posting a comment spends the comment budget; deleting one does not.
 app.use('/api/dish/profile/comment', (req, res, next) => (
     req.method === 'POST' ? limiters.comment(req, res, next) : next()
@@ -77,6 +78,7 @@ app.use('/api/auth', require('./routes/api/auth'));
 app.use('/api/health', require('./routes/api/health'));
 app.use('/api/image', require('./routes/api/image')({ serverRoot: rootPath }));
 app.use('/api/admin', require('./routes/api/admin'));
+app.use('/api/report', require('./routes/api/report'));
 app.use('/api/ingredient', require('./routes/api/ingredient'));
 app.use('/api/dish', require('./routes/api/dish'));
 app.use('/api/catalog', require('./routes/api/catalog'));

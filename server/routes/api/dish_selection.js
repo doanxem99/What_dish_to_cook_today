@@ -70,7 +70,7 @@ const toPreviews = async function(_dishPosts, _selectedIds = [], _filters = pars
 const findDishSelectionByIds = async function(_ingredientIds, _filters){
     //- Read all dish post is best post and contain _ingredientId
     //No cap: filters run after the query and must see every best post
-    const filter = { is_best_post: true };
+    const filter = { is_best_post: true, hidden: { $ne: true } };
     if (_ingredientIds.length > 0) {
         filter.ingredients = { $in: _ingredientIds };
     }
@@ -95,7 +95,7 @@ const findHomemadeDishSelection = async function(_filters){
 
     const seedAdminId = seedAdmin._id.toString();
     const dishPosts = await database.collections.DishPost.find(
-        { is_best_post: true, user_id: { $exists: true, $nin: ['unknow', seedAdminId] } },
+        { is_best_post: true, hidden: { $ne: true }, user_id: { $exists: true, $nin: ['unknow', seedAdminId] } },
         "dish_id user_id short_detail short_detail_vi profile_image servings nutrition"
     );
 

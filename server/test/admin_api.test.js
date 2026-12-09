@@ -410,6 +410,8 @@ test('admin health reports probes without user secrets', async () => {
         ['comments', 'dish_posts', 'dishes', 'ingredients', 'users', 'votes']
     );
     assert.strictEqual(typeof response.body.uptime_s, 'number');
+    //The admin nav badge reads the open report count from this poll
+    assert.strictEqual(typeof response.body.reports.open, 'number');
     assert.strictEqual(response.body.ai.configured, false);
     assert.strictEqual(response.body.backup.dir_writable, true);
     //No user data in the health payload

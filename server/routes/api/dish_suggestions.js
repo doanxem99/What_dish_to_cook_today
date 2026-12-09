@@ -35,7 +35,7 @@ const findSuggestions = async function({ userId, pantryIds, limit }) {
 
     const since = new Date(Date.now() - HISTORY_DAYS * 86400 * 1000);
     const posts = await collections.DishPost.find(
-        { is_best_post: true, ingredients: { $in: pantryIds } },
+        { is_best_post: true, hidden: { $ne: true }, ingredients: { $in: pantryIds } },
         'dish_id ingredients profile_image servings points'
     );
     if (posts.length === 0) return [];

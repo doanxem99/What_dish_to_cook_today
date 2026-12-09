@@ -172,6 +172,22 @@ test('the comment mount blocks the 31st post for one user', async () => {
     assert.strictEqual(removal.status, 404);
 });
 
+test('the report mount blocks the 21st report for one user', async () => {
+    const body = {
+        target_type: 'comment',
+        target_id: '000000000000000000000000',
+        reason: 'spam'
+    };
+    for (let attempt = 1; attempt <= 20; attempt += 1) {
+        const response = await post('/api/report', body, { cookie });
+        //The stub database has no such comment, so the limiter is what the test observes
+        assert.strictEqual(response.status, 404, `attempt ${attempt}`);
+    }
+    const blocked = await post('/api/report', body, { cookie });
+    assert.strictEqual(blocked.status, 429);
+    assert.ok(Number(blocked.headers.get('retry-after')) > 0);
+});
+
 test('the upload mount answers 429 before it reads the body', async () => {
     for (let attempt = 1; attempt <= 40; attempt += 1) {
         const response = await post('/api/gallery_upload/temporary', {});

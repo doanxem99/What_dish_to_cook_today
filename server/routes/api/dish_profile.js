@@ -318,7 +318,7 @@ const getDishPostDetail = async function(_dishPostId, req, countView) {
     try {
         const response = await database.collections.DishPost.findById(
             _dishPostId,
-            "name name_vi dish_id user_id is_best_post date_time points ingredients short_detail short_detail_vi profile_image images servings nutrition ingredient_amounts display_blocks"
+            "name name_vi dish_id user_id is_best_post date_time points ingredients short_detail short_detail_vi profile_image images servings nutrition ingredient_amounts display_blocks hidden"
         );
 
         // Update views count; a caller that only needs the post says count_view=0
@@ -336,6 +336,7 @@ const getDishPostDetail = async function(_dishPostId, req, countView) {
         }
         if (data) {
             data.image_credit = imageCredit('dish', data.name, data.profile_image);
+            data.is_hidden = data.hidden === true;
             Object.assign(data, await getViewerDishState(req, data));
         }
 
@@ -355,7 +356,7 @@ const getBestDishPost = async function() {
     try {
         // Find the best dish post based on the maximum points in the DishPost collection
         const dishPost = await database.collections.DishPost.findOne(
-            { is_best_post: true },
+            { is_best_post: true, hidden: { $ne: true } },
             "name name_vi dish_id user_id is_best_post date_time points views comments ingredients short_detail short_detail_vi profile_image images servings nutrition ingredient_amounts display_blocks"
         ).sort({ points: -1 });
 
@@ -421,11 +422,20 @@ const toCommentData = function(_comment, _username, _viewerId) {
         'username' : _username || "Unknown User",
         'date_time' : _comment.date_time,
         'is_mine' : _viewerId != null && _viewerId.toString() === String(_comment.user_id),
+        //The author keeps their hidden row; everyone else never receives it
+        'is_hidden' : _comment.hidden === true,
     };
 };
 
 const listComments = async function(_dishPostId, _viewerId) {
-    const comments = await database.collections.Comment.find({ dish_post_id: _dishPostId })
+    //A signed-in viewer also gets their own hidden rows, which they see flagged
+    const filter = _viewerId == null
+        ? { dish_post_id: _dishPostId, hidden: { $ne: true } }
+        : {
+            dish_post_id: _dishPostId,
+            $or: [{ hidden: { $ne: true } }, { user_id: _viewerId.toString() }]
+        };
+    const comments = await database.collections.Comment.find(filter)
         .sort({ date_time: -1 })
         .limit(50);
     const userIds = [...new Set(comments.map(comment => comment.user_id))];
@@ -500,6 +510,7 @@ router.get('/mine', verifyToken, async function(req, res) {
                 'short_detail' : post.short_detail,
                 'profile_image' : post.profile_image,
                 'is_best_post' : !!post.is_best_post,
+                'is_hidden' : post.hidden === true,
                 'date_time' : post.date_time,
             }))
         });

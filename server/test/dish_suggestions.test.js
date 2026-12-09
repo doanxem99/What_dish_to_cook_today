@@ -181,6 +181,17 @@ test('a well-formed id that matches no ingredient is ignored', async () => {
     assert.deepStrictEqual(body.rows, []);
 });
 
+test('a hidden best post is not a suggestion candidate', async () => {
+    const i1 = ingredientId();
+    const dish = await seedDish({ name: 'Hidden', ingredients: [i1], points: 9 });
+    await collections.DishPost.updateOne({ dish_id: String(dish._id) }, { $set: { hidden: true } });
+
+    const { status, body } = await get(`?ingredients=${i1}`);
+
+    assert.strictEqual(status, 200);
+    assert.deepStrictEqual(body.rows, []);
+});
+
 test('suggestions require a session', async () => {
     const { status } = await get('', null);
     assert.strictEqual(status, 401);

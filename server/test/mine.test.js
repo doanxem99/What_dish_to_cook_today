@@ -11,7 +11,7 @@ process.env.JWT_SECRET = 'test-secret';
 const connectionPath = require.resolve('../config/database/connection');
 const queries = { dish: { filter: null, sort: null, limit: null }, ingredient: { filter: null, sort: null, limit: null } };
 let dishRows = [
-    { _id: 'p1', name: 'Stew', name_vi: 'Món hầm', short_detail: 'Warm', profile_image: 'a.png', is_best_post: true, date_time: new Date() },
+    { _id: 'p1', name: 'Stew', name_vi: 'Món hầm', short_detail: 'Warm', profile_image: 'a.png', is_best_post: true, hidden: true, date_time: new Date() },
     { _id: 'p2', name: 'Soup', short_detail: 'Light', profile_image: 'b.png', is_best_post: false, date_time: new Date() }
 ];
 let ingredientRows = [
@@ -97,6 +97,8 @@ test('dish mine lists the token user posts with the best flag', async () => {
     assert.strictEqual(body.data.length, 2);
     assert.strictEqual(body.data[0].is_best_post, true);
     assert.strictEqual(body.data[0].name_vi, 'Món hầm');
+    //The author keeps seeing a hidden post, marked as hidden
+    assert.strictEqual(body.data[0].is_hidden, true);
     assert.strictEqual(body.data[1].is_best_post, false);
 });
 

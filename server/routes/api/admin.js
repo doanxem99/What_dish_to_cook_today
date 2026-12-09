@@ -10,6 +10,7 @@ const { requireAdmin } = require('../../config/admin/require_admin');
 const jobs = require('../../config/admin/jobs');
 const backups = require('../../config/admin/backups');
 const { recordAudit } = require('../../config/admin/audit');
+const { hideTarget } = require('../../config/moderation/hide');
 const aiConfig = require('../../config/ai/config');
 const aiChat = require('../../config/ai/chat');
 const indexJob = require('../../config/ai/index_job');
@@ -224,7 +225,7 @@ router.get('/health', wrap(async function(req, res) {
     const [
         users, ingredients, dishes, dish_posts, comments, votes,
         translation, backupDir, lastBackupRows, lastReset, maintenanceDoc,
-        aiEnabled, aiBudgetReached
+        aiEnabled, aiBudgetReached, openReports
     ] = await Promise.all([
         collections.User.countDocuments({}),
         collections.Ingredient.countDocuments({}),
@@ -238,7 +239,8 @@ router.get('/health', wrap(async function(req, res) {
         collections.AdminJob.findOne({ type: 'reset' }).sort({ created_at: -1 }),
         collections.Setting.findOne({ key: 'maintenance' }),
         aiConfig.isAiRuntimeEnabled().catch(() => false),
-        aiChat.isMonthlyBudgetReached(aiConfig.readConfig()).catch(() => false)
+        aiChat.isMonthlyBudgetReached(aiConfig.readConfig()).catch(() => false),
+        collections.Report.countDocuments({ status: 'open' }).catch(() => 0)
     ]);
 
     const aiSettings = aiConfig.readConfig();
@@ -250,6 +252,8 @@ router.get('/health', wrap(async function(req, res) {
         uptime_s: Math.round(process.uptime()),
         database: databaseProbe,
         counts: { users, ingredients, dishes, dish_posts, comments, votes },
+        //The admin nav badge follows this count; a failed count never breaks health
+        reports: { open: Number(openReports) || 0 },
         translation,
         //Counts only; no prompt or reply text passes through this route.
         ai: {
@@ -695,6 +699,136 @@ router.post('/users/:id/password', wrap(async function(req, res) {
 
     await audit(req, 'user.password', 'user', user._id, 'temporary password issued, shown once');
     return res.status(200).send({ password, user: await userRowWithRoles(user) });
+}));
+
+//------------ Reports
+
+const REPORT_STATUSES = ['open', 'hidden', 'dismissed'];
+const REPORT_LIMIT = 200;
+const LABEL_MAX = 80;
+
+const excerpt = function(value) {
+    const text = String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+    return text.length > LABEL_MAX ? text.slice(0, LABEL_MAX) + '...' : text;
+};
+
+//One read per target type for the whole queue; a deleted target keeps its raw id.
+const reportTargetLabels = async function(rows) {
+    const commentIds = [];
+    const postIds = [];
+    rows.forEach((row) => {
+        const id = String(row.target_id || '');
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return;
+        }
+        if (row.target_type === 'comment') {
+            commentIds.push(id);
+        } else if (row.target_type === 'dish_post') {
+            postIds.push(id);
+        }
+    });
+
+    const labels = new Map();
+    const work = [];
+
+    if (commentIds.length > 0) {
+        work.push(collections.Comment.find({ _id: { $in: commentIds } }).select('body').then((docs) => {
+            docs.forEach((doc) => {
+                labels.set(`comment:${String(doc._id)}`, excerpt(doc.body));
+            });
+        }));
+    }
+
+    if (postIds.length > 0) {
+        work.push((async () => {
+            const posts = await collections.DishPost.find({ _id: { $in: postIds } }).select('dish_id');
+            const dishIds = [...new Set(posts.map(post => post.dish_id).filter(Boolean).map(String))]
+                .filter(id => mongoose.Types.ObjectId.isValid(id));
+            const dishes = await collections.Dish.find({ _id: { $in: dishIds } }).select('name');
+            const names = new Map(dishes.map(dish => [String(dish._id), dish.name]));
+            posts.forEach((post) => {
+                const name = names.get(String(post.dish_id || ''));
+                if (name) {
+                    labels.set(`dish_post:${String(post._id)}`, name);
+                }
+            });
+        })());
+    }
+
+    await Promise.all(work);
+    return labels;
+};
+
+//The queue lists one row per target; reporters counts the report rows on it.
+const reportQueue = async function(status) {
+    const filter = REPORT_STATUSES.includes(status) ? { status } : {};
+    const rows = await collections.Report.find(filter).sort({ created_at: -1 }).limit(REPORT_LIMIT);
+    const labels = await reportTargetLabels(rows);
+    const groups = new Map();
+
+    for (const row of rows) {
+        const key = `${row.target_type || ''}:${String(row.target_id || '')}`;
+        const current = groups.get(key);
+        if (current) {
+            current.reporters += 1;
+            continue;
+        }
+        groups.set(key, {
+            id: String(row._id),
+            target_type: row.target_type || '',
+            target_id: String(row.target_id || ''),
+            target_label: labels.get(key) || String(row.target_id || ''),
+            reason: row.reason || '',
+            note: row.note || '',
+            status: row.status || 'open',
+            reporters: 1,
+            created_at: row.created_at || null
+        });
+    }
+
+    return [...groups.values()];
+};
+
+const resolveReport = async function(req, res, id, status, action) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+        return fail(res, 404, 'not_found', 'Report not found');
+    }
+    const report = await collections.Report.findById(id);
+    if (!report) {
+        return fail(res, 404, 'not_found', 'Report not found');
+    }
+
+    //A target deleted between the report and this action still closes the queue row.
+    const applied = status === 'hidden'
+        ? await hideTarget(collections, report.target_type, report.target_id)
+        : { found: true };
+    await collections.Report.updateMany(
+        { target_type: report.target_type, target_id: report.target_id },
+        { $set: { status, updated_at: new Date() } }
+    );
+    await audit(
+        req, action, report.target_type, report.target_id,
+        status === 'hidden' && !applied.found ? 'target missing' : status
+    );
+    return res.status(200).send({
+        status,
+        target_type: report.target_type,
+        target_id: String(report.target_id)
+    });
+};
+
+router.get('/reports', wrap(async function(req, res) {
+    const rows = await reportQueue(String(req.query.status || ''));
+    return res.status(200).send({ rows, total: rows.length, page: 1 });
+}));
+
+//Both actions are idempotent: repeating returns the same state and writes another audit row.
+router.post('/reports/:id/hide', wrap(async function(req, res) {
+    return resolveReport(req, res, req.params.id, 'hidden', 'report.hide');
+}));
+
+router.post('/reports/:id/dismiss', wrap(async function(req, res) {
+    return resolveReport(req, res, req.params.id, 'dismissed', 'report.dismiss');
 }));
 
 //------------ Audit

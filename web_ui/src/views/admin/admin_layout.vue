@@ -61,12 +61,16 @@ provide('adminHealth', { health, healthError, healthLoading, checkedAt, failedAt
 
 const aiConfigured = computed(() => Boolean(health.value && health.value.ai && health.value.ai.configured))
 
+//The nav badge counts open reports; a missing health answer keeps it quiet.
+const reportOpen = computed(() => Number(health.value && health.value.reports && health.value.reports.open) || 0)
+
 const tabs = computed(() => [
   { path: '/admin', key: 'admin.nav.overview' },
   { path: '/admin/jobs', key: 'admin.nav.jobs' },
   { path: '/admin/backups', key: 'admin.nav.backups' },
   { path: '/admin/users', key: 'admin.nav.users' },
   ...(aiConfigured.value ? [{ path: '/admin/ai', key: 'admin.nav.ai' }] : []),
+  { path: '/admin/reports', key: 'admin.nav.reports', badge: reportOpen.value },
   { path: '/admin/audit', key: 'admin.nav.audit' }
 ])
 
@@ -134,7 +138,11 @@ onBeforeUnmount(() => {
           class="admin-tab"
           :class="{ 'is-active': route.path === tab.path }"
           :aria-current="route.path === tab.path ? 'page' : undefined"
-        >{{ t(tab.key) }}</router-link>
+        >{{ t(tab.key) }}<span
+          v-if="tab.badge"
+          class="admin-tab-badge"
+          :title="t('admin.reports.openCount', { n: tab.badge })"
+        >{{ tab.badge }}</span></router-link>
       </nav>
 
       <p v-if="maintenance" class="maintenance-banner" role="status">
@@ -212,6 +220,19 @@ onBeforeUnmount(() => {
   color: var(--board-amber);
   border-bottom-color: var(--board-amber);
   font-weight: 700;
+}
+
+/*A count beside the label, painted from the same amber the active tab uses.*/
+.admin-tab-badge {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--board-amber);
+  color: var(--board-bg);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
 }
 
 /*Quiet inline actions keep their painted size; a transparent box owns the 44 px target.*/

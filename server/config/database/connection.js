@@ -173,7 +173,11 @@ const DishPost = mongoose.model('dish_post', {
     servings : Number,
     nutrition : Object,
     ingredient_amounts : Array,
-    display_blocks : Array
+    display_blocks : Array,
+    hidden : {
+        type: Boolean,
+        default: false
+    }
 },'dish_post');
 
 const Comment = mongoose.model('comment', {
@@ -181,6 +185,10 @@ const Comment = mongoose.model('comment', {
     user_id : String,
     body : String,
     date_time : Date,
+    hidden : {
+        type: Boolean,
+        default: false
+    }
 },'comment');
 
 const Vote = mongoose.model('vote', {
@@ -190,6 +198,33 @@ const Vote = mongoose.model('vote', {
 },'vote');
 //One vote per user and post
 Vote.schema.index({ user_id: 1, dish_post_id: 1 }, { unique: true });
+
+//One report per reporter and target; a repeat returns the row already stored.
+const Report = mongoose.model('report', {
+    target_type : {
+        type: String,
+        enum: ['comment', 'dish_post']
+    },
+    target_id : String,
+    reporter_id : {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'user'
+    },
+    reason : {
+        type: String,
+        enum: ['spam', 'abuse', 'wrong', 'other']
+    },
+    note : String,
+    status : {
+        type: String,
+        enum: ['open', 'hidden', 'dismissed'],
+        default: 'open'
+    },
+    created_at : Date,
+    updated_at : Date
+},'report');
+Report.schema.index({ reporter_id: 1, target_type: 1, target_id: 1 }, { unique: true });
+Report.schema.index({ status: 1, created_at: -1 });
 
 //Immutable admin actions. No update or delete path exists in code.
 const AuditLog = mongoose.model('audit_log', {
@@ -364,6 +399,7 @@ module.exports = {
         DishPost,
         Comment,
         Vote,
+        Report,
         AuditLog,
         AdminJob,
         AiEmbedding,

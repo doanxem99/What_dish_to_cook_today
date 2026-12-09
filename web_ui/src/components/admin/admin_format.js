@@ -30,6 +30,21 @@ const label = function(value, keys, translate) {
 export const jobTypeLabel = (value, translate) => label(value, TYPE_KEYS, translate)
 export const jobStatusLabel = (value, translate) => label(value, STATUS_KEYS, translate)
 
+const REPORT_TYPE_KEYS = {
+  comment: 'admin.reports.target.comment',
+  dish_post: 'admin.reports.target.dish_post'
+}
+
+const REPORT_REASON_KEYS = {
+  spam: 'admin.reports.reason.spam',
+  abuse: 'admin.reports.reason.abuse',
+  wrong: 'admin.reports.reason.wrong',
+  other: 'admin.reports.reason.other'
+}
+
+export const reportTypeLabel = (value, translate) => label(value, REPORT_TYPE_KEYS, translate)
+export const reportReasonLabel = (value, translate) => label(value, REPORT_REASON_KEYS, translate)
+
 const BYTE_UNITS = ['KB', 'MB', 'GB']
 
 //Binary units, one decimal below ten so a 1.5 MB archive does not read as 1 MB.
