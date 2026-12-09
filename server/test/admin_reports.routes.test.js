@@ -23,7 +23,22 @@ const state = {
     postUpdates: [],
     dishUpdates: [],
     statusUpdates: [],
-    audits: []
+    audits: [],
+    deletes: []
+};
+
+//The route delegates row removal to the indexer; this stub records the call.
+const embeddingsPath = require.resolve('../config/ai/embeddings');
+require.cache[embeddingsPath] = {
+    id: embeddingsPath,
+    filename: embeddingsPath,
+    loaded: true,
+    exports: {
+        deleteTarget: async (targetType, targetId) => {
+            state.deletes.push({ target_type: targetType, target_id: String(targetId) });
+            return { deleted: 1 };
+        }
+    }
 };
 
 const rowsWith = (rows) => ({ sort: () => ({ limit: async () => rows }) });
@@ -68,6 +83,7 @@ require.cache[connectionPath] = {
                 }
             },
             Comment: {
+                findById: async () => ({ _id: COMMENT_ID, dish_post_id: POST_ID }),
                 find: () => selectRows([{ _id: COMMENT_ID, body: 'Buy my pills now' }]),
                 updateOne: async (filter, update) => {
                     state.commentUpdates.push({ filter, update });
@@ -128,6 +144,7 @@ const reset = function() {
     state.dishUpdates = [];
     state.statusUpdates = [];
     state.audits = [];
+    state.deletes = [];
 };
 
 test('the report queue is admin-only', async () => {
@@ -183,6 +200,11 @@ test('hide marks the comment, closes its reports and audits the action', async (
     ]);
     assert.deepStrictEqual(state.statusUpdates[0].filter, { target_type: 'comment', target_id: COMMENT_ID });
     assert.deepStrictEqual(state.statusUpdates[0].update.$set.status, 'hidden');
+    //The parent post and its dish can no longer be quoted by the assistant
+    assert.deepStrictEqual(state.deletes, [
+        { target_type: 'dish_post', target_id: POST_ID },
+        { target_type: 'dish', target_id: 'd1' }
+    ]);
     assert.ok(state.audits.some(row => row.action === 'report.hide'
         && row.target_type === 'comment' && row.target_id === COMMENT_ID));
 });
@@ -202,6 +224,10 @@ test('hiding a best dish post moves the dish best post and audits the post', asy
         update: { $set: { hidden: true, is_best_post: false } }
     });
     assert.deepStrictEqual(state.dishUpdates, [{ id: 'd1', update: { best_post_id: NEXT_POST_ID } }]);
+    assert.deepStrictEqual(state.deletes, [
+        { target_type: 'dish_post', target_id: POST_ID },
+        { target_type: 'dish', target_id: 'd1' }
+    ]);
     assert.ok(state.audits.some(row => row.action === 'report.hide'
         && row.target_type === 'dish_post' && row.target_id === POST_ID));
 });
@@ -217,6 +243,7 @@ test('dismiss closes the reports and leaves the content visible', async () => {
     assert.strictEqual(status, 200);
     assert.deepStrictEqual(body, { status: 'dismissed', target_type: 'comment', target_id: COMMENT_ID });
     assert.deepStrictEqual(state.commentUpdates, []);
+    assert.deepStrictEqual(state.deletes, []);
     assert.deepStrictEqual(state.statusUpdates[0].update.$set.status, 'dismissed');
     assert.ok(state.audits.some(row => row.action === 'report.dismiss'));
 });

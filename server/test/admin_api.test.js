@@ -128,7 +128,9 @@ beforeEach(async () => {
         collections.Dish.deleteMany({}),
         collections.DishPost.deleteMany({}),
         collections.Vote.deleteMany({}),
-        collections.Comment.deleteMany({})
+        collections.Comment.deleteMany({}),
+        collections.Report.deleteMany({}),
+        collections.AiEmbedding.deleteMany({})
     ]);
 });
 
@@ -650,6 +652,55 @@ test('a demotion that empties the admins is rolled back', async () => {
     const stored = await collections.User.findById(second._id);
     assert.strictEqual(stored.roles.length, 2);
     assert.strictEqual(await collections.AuditLog.countDocuments({ action: 'user.role' }), 0);
+});
+
+test('hiding reported content removes its assistant passages', async () => {
+    const admin = await createUser({ username: 'boss', roles: ['user', 'admin'] });
+    const dish = await collections.Dish.create({ name: 'Pho', best_post_id: '' });
+    const post = await collections.DishPost.create({
+        dish_id: String(dish._id),
+        user_id: 'u1',
+        unique_id: `${dish._id}_u1`,
+        is_best_post: true,
+        name: 'Pho',
+        short_detail: 'Beef broth'
+    });
+    dish.best_post_id = String(post._id);
+    await dish.save();
+
+    const seedEmbeddings = async () => {
+        await collections.AiEmbedding.create([
+            {
+                target_type: 'dish_post', target_id: String(post._id), locale: 'en',
+                model: 'bge-m3', text: 'Beef broth', source_hash: 'a', vector: [1]
+            },
+            {
+                target_type: 'dish', target_id: String(dish._id), locale: 'en',
+                model: 'bge-m3', text: 'Pho', source_hash: 'b', vector: [1]
+            }
+        ]);
+    };
+
+    await seedEmbeddings();
+    const postReport = await collections.Report.create({
+        target_type: 'dish_post', target_id: String(post._id), reporter_id: admin._id,
+        reason: 'spam', status: 'open', created_at: new Date()
+    });
+    const hiddenPost = await call(`/api/admin/reports/${postReport._id}/hide`, tokenFor(admin), 'POST', {});
+    assert.strictEqual(hiddenPost.status, 200);
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({}), 0);
+
+    const comment = await collections.Comment.create({
+        dish_post_id: String(post._id), user_id: 'u2', body: 'Buy my pills', date_time: new Date()
+    });
+    await seedEmbeddings();
+    const commentReport = await collections.Report.create({
+        target_type: 'comment', target_id: String(comment._id), reporter_id: admin._id,
+        reason: 'spam', status: 'open', created_at: new Date()
+    });
+    const hiddenComment = await call(`/api/admin/reports/${commentReport._id}/hide`, tokenFor(admin), 'POST', {});
+    assert.strictEqual(hiddenComment.status, 200);
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({}), 0);
 });
 
 test('a malformed JSON body answers the documented error envelope', async () => {

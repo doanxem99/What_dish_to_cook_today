@@ -17,7 +17,8 @@ const state = {
     postExists: true,
     existing: null,
     created: [],
-    duplicateOnCreate: false
+    duplicateOnCreate: false,
+    lastFindOne: null
 };
 
 require.cache[connectionPath] = {
@@ -38,7 +39,15 @@ require.cache[connectionPath] = {
                 findById: async () => (state.postExists ? { _id: POST_ID, dish_id: 'd1', is_best_post: false } : null)
             },
             Report: {
-                findOne: async () => state.existing,
+                findOne: async (filter) => {
+                    state.lastFindOne = filter;
+                    if (state.existing) {
+                        return state.existing;
+                    }
+                    return state.created.find(row => row.reporter_id === filter.reporter_id
+                        && row.target_type === filter.target_type
+                        && row.target_id === filter.target_id) || null;
+                },
                 create: async (doc) => {
                     if (state.duplicateOnCreate) {
                         const error = new Error('duplicate key');
@@ -154,4 +163,19 @@ test('a concurrent duplicate insert still answers ok', async () => {
     assert.strictEqual(status, 200);
     assert.deepStrictEqual(body, { status: 'ok' });
     state.duplicateOnCreate = false;
+});
+
+test('upper and lower case spellings of one id produce one report', async () => {
+    state.created.length = 0;
+    state.existing = null;
+
+    const upper = await call({ ...valid(), target_id: COMMENT_ID.toUpperCase() });
+    const lower = await call(valid());
+
+    assert.strictEqual(upper.status, 200);
+    assert.strictEqual(lower.status, 200);
+    assert.strictEqual(state.created.length, 1);
+    //Validated, deduped and stored in one spelling so the unique index holds
+    assert.strictEqual(state.created[0].target_id, COMMENT_ID);
+    assert.strictEqual(state.lastFindOne.target_id, COMMENT_ID);
 });

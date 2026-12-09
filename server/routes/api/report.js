@@ -28,7 +28,8 @@ const targetExists = async function(targetType, targetId) {
 router.post('/', verifyToken, async function(req, res) {
     const body = req.body || {};
     const targetType = typeof body.target_type === 'string' ? body.target_type : '';
-    const targetId = typeof body.target_id === 'string' ? body.target_id.trim() : '';
+    //ObjectId hex is case-insensitive; store one spelling so the unique index holds
+    const targetId = typeof body.target_id === 'string' ? body.target_id.trim().toLowerCase() : '';
     const reason = typeof body.reason === 'string' ? body.reason : '';
     const hasNote = body.note !== undefined && body.note !== null;
     const note = typeof body.note === 'string' ? body.note.trim() : '';

@@ -14,6 +14,7 @@ const { hideTarget } = require('../../config/moderation/hide');
 const aiConfig = require('../../config/ai/config');
 const aiChat = require('../../config/ai/chat');
 const indexJob = require('../../config/ai/index_job');
+const embeddings = require('../../config/ai/embeddings');
 const { version } = require('../../package.json');
 
 const { collections, mongoose } = database;
@@ -801,7 +802,11 @@ const resolveReport = async function(req, res, id, status, action) {
     //A target deleted between the report and this action still closes the queue row.
     const applied = status === 'hidden'
         ? await hideTarget(collections, report.target_type, report.target_id)
-        : { found: true };
+        : { found: true, affected: [] };
+    //Hidden text must leave the assistant corpus before the queue row closes.
+    for (const row of applied.affected || []) {
+        await embeddings.deleteTarget(row.target_type, row.target_id);
+    }
     await collections.Report.updateMany(
         { target_type: report.target_type, target_id: report.target_id },
         { $set: { status, updated_at: new Date() } }

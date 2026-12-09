@@ -94,8 +94,7 @@ dish_post.hidden: Boolean
 
 ## Verification
 
-- `cd server && npm test` -> 373 tests, 373 pass, 0 fail (including the 21st report 429 mount
-  test).
+- `cd server && npm test` -> 379 tests, 379 pass, 0 fail (fix round 1 included).
 - `cd web_ui && npx vitest run && npm run build` -> 22 files, 146 tests pass; build succeeds.
 - Live: report a demo comment as demo_a, hide as demo, public list loses it, demo_a sees it
   flagged, `/admin/reports` renders. Dismiss leaves a second comment public.
@@ -107,6 +106,9 @@ dish_post.hidden: Boolean
 - The hide action does not schedule an AI reindex. The moderation queue covers lists and search;
   AI retrieval of hidden text is a Phase 3 concern.
 - Dismissing an already hidden target keeps it hidden and only closes the reports.
+- Fix round 1: target ids are lowercased before validation, dedupe and store. AI reads
+  (`tools.js`, `embeddings.js`) exclude hidden posts and comments, and a hide deletes the
+  affected post/dish embedding rows through `embeddings.deleteTarget`.
 
 ## Risks and limits
 
@@ -114,6 +116,5 @@ dish_post.hidden: Boolean
 - `shortcut: report queue loads the newest 200 reports, paginate when the queue grows`.
 - Hiding a comment does not decrement `dish_post.comments`, so the stored counter can include
   hidden rows. No current screen reads that field as a public total.
-- AI tools and embeddings still read dish posts without a hidden filter, so a hidden post or
-  comment text can still surface in an AI answer. Listed for Phase 3.
-
+- AI tools and embeddings apply `hidden: {$ne: true}` (fix round 1). A hide also deletes the
+  target's `ai_embedding` rows until the reindex rebuilds the visible passages.

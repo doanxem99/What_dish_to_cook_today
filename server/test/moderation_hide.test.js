@@ -10,13 +10,16 @@ const fakeDb = function(state) {
         calls,
         collections: {
             Comment: {
+                findById: async () => state.comment || null,
                 updateOne: async (filter, update) => {
                     calls.commentUpdates.push({ filter, update });
                     return { matchedCount: state.commentExists ? 1 : 0 };
                 }
             },
             DishPost: {
-                findById: async () => state.post || null,
+                findById: async (id) => (state.post && String(state.post._id) === String(id)
+                    ? state.post
+                    : (state.parentPost && String(state.parentPost._id) === String(id) ? state.parentPost : null)),
                 updateOne: async (filter, update) => {
                     calls.postUpdates.push({ filter, update });
                     return { matchedCount: 1 };
@@ -39,12 +42,22 @@ const fakeDb = function(state) {
     };
 };
 
-test('hiding a comment sets only the hidden flag', async () => {
-    const db = fakeDb({ commentExists: true });
+test('hiding a comment sets only the hidden flag and names the passages to drop', async () => {
+    const db = fakeDb({
+        commentExists: true,
+        comment: { _id: 'c1', dish_post_id: 'p1' },
+        parentPost: { _id: 'p1', dish_id: 'd1' }
+    });
 
     const result = await hideTarget(db.collections, 'comment', 'c1');
 
-    assert.deepStrictEqual(result, { found: true });
+    assert.deepStrictEqual(result, {
+        found: true,
+        affected: [
+            { target_type: 'dish_post', target_id: 'p1' },
+            { target_type: 'dish', target_id: 'd1' }
+        ]
+    });
     assert.deepStrictEqual(db.calls.commentUpdates, [{ filter: { _id: 'c1' }, update: { $set: { hidden: true } } }]);
     assert.deepStrictEqual(db.calls.postUpdates, []);
 });
@@ -54,7 +67,7 @@ test('hiding a missing comment reports that nothing matched', async () => {
 
     const result = await hideTarget(db.collections, 'comment', 'c1');
 
-    assert.deepStrictEqual(result, { found: false });
+    assert.deepStrictEqual(result, { found: false, affected: [] });
 });
 
 test('hiding a best post moves the best flag to the next visible post by points', async () => {
@@ -64,7 +77,13 @@ test('hiding a best post moves the best flag to the next visible post by points'
 
     const result = await hideTarget(db.collections, 'dish_post', 'p1');
 
-    assert.deepStrictEqual(result, { found: true });
+    assert.deepStrictEqual(result, {
+        found: true,
+        affected: [
+            { target_type: 'dish_post', target_id: 'p1' },
+            { target_type: 'dish', target_id: 'd1' }
+        ]
+    });
     assert.deepStrictEqual(db.calls.postUpdates[0], {
         filter: { _id: 'p1' },
         update: { $set: { hidden: true, is_best_post: false } }
@@ -111,6 +130,6 @@ test('hiding an unknown target type changes nothing', async () => {
 
     const result = await hideTarget(db.collections, 'user', 'u1');
 
-    assert.deepStrictEqual(result, { found: false });
+    assert.deepStrictEqual(result, { found: false, affected: [] });
     assert.deepStrictEqual(db.calls.commentUpdates, []);
 });

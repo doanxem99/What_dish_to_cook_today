@@ -131,11 +131,11 @@ const findDish = async (reference) => {
 const postForDish = async (dish) => {
     if (dish.best_post_id && HEX_ID.test(String(dish.best_post_id))) {
         const byId = await collections.DishPost.findById(String(dish.best_post_id));
-        if (byId) return byId;
+        if (byId && byId.hidden !== true) return byId;
     }
-    const best = await collections.DishPost.findOne({ dish_id: String(dish._id), is_best_post: true });
+    const best = await collections.DishPost.findOne({ dish_id: String(dish._id), is_best_post: true, hidden: { $ne: true } });
     if (best) return best;
-    return collections.DishPost.findOne({ dish_id: String(dish._id) }).sort({ points: -1 });
+    return collections.DishPost.findOne({ dish_id: String(dish._id), hidden: { $ne: true } }).sort({ points: -1 });
 };
 
 const blocksToSteps = (blocks) => (Array.isArray(blocks) ? blocks : [])
@@ -165,11 +165,11 @@ const searchDishes = async (args, ctx) => {
     const passageDishIds = new Set(passages.filter(row => row.target_type === 'dish').map(row => String(row.target_id)));
     const passagePostIds = passages.filter(row => row.target_type === 'dish_post').map(row => String(row.target_id));
     if (passagePostIds.length > 0) {
-        const posts = await collections.DishPost.find({ _id: { $in: passagePostIds } }, 'dish_id');
+        const posts = await collections.DishPost.find({ _id: { $in: passagePostIds }, hidden: { $ne: true } }, 'dish_id');
         for (const post of posts) passageDishIds.add(String(post.dish_id));
     }
 
-    const posts = await collections.DishPost.find({ is_best_post: true });
+    const posts = await collections.DishPost.find({ is_best_post: true, hidden: { $ne: true } });
     const dishes = await collections.Dish.find({ _id: { $in: posts.map(post => post.dish_id).filter(Boolean) } });
     const dishById = new Map(dishes.map(dish => [String(dish._id), dish]));
     const ingredientById = new Map();

@@ -1,20 +1,31 @@
-//Hiding content is shared by the report queue actions. The caller owns audit and report state.
+//Hiding content is shared by the report queue actions. The caller owns audit, report state
+//and removing the listed assistant passages.
 const hideTarget = async function(collections, targetType, targetId) {
     if (targetType === 'comment') {
         const result = await collections.Comment.updateOne(
             { _id: targetId },
             { $set: { hidden: true } }
         );
-        return { found: Number(result && (result.matchedCount || result.n)) > 0 };
+        const found = Number(result && (result.matchedCount || result.n)) > 0;
+        const affected = [];
+        const comment = found ? await collections.Comment.findById(targetId) : null;
+        if (comment && comment.dish_post_id) {
+            affected.push({ target_type: 'dish_post', target_id: String(comment.dish_post_id) });
+            const post = await collections.DishPost.findById(String(comment.dish_post_id));
+            if (post && post.dish_id) {
+                affected.push({ target_type: 'dish', target_id: String(post.dish_id) });
+            }
+        }
+        return { found, affected };
     }
 
     if (targetType !== 'dish_post') {
-        return { found: false };
+        return { found: false, affected: [] };
     }
 
     const post = await collections.DishPost.findById(targetId);
     if (!post) {
-        return { found: false };
+        return { found: false, affected: [] };
     }
 
     await collections.DishPost.updateOne(
@@ -41,7 +52,11 @@ const hideTarget = async function(collections, targetType, targetId) {
         }
     }
 
-    return { found: true };
+    const affected = [{ target_type: 'dish_post', target_id: String(post._id) }];
+    if (post.dish_id) {
+        affected.push({ target_type: 'dish', target_id: String(post.dish_id) });
+    }
+    return { found: true, affected };
 };
 
 module.exports = { hideTarget };
