@@ -7,18 +7,42 @@ const adminMaintenance = require('./config/admin/maintenance');
 const database = require('./config/database/connection');
 const appDebug = require('./config/debug/app_debug');
 const cookieParser = require('cookie-parser');
+const { createLimiters } = require('./config/security/rate_limit');
+const createSecurityHeaders = require('./config/security/headers');
+const createCompression = require('./config/security/compression');
 
  //*Create app
 const app = express();
 
+//Security headers and compression run on every response, including errors and 429s.
+app.disable('x-powered-by');
+app.use(createSecurityHeaders());
+app.use(createCompression());
+
+const limiters = createLimiters();
+
 //Only trust X-Forwarded-* when the app really runs behind a proxy (reverse proxy, PaaS)
 app.set('trust proxy', process.env.TRUST_PROXY === '1' ? 1 : false);
+
+//These classes must count before a body reader consumes the upload or JSON body.
+app.use('/api/gallery_upload', limiters.upload);
+app.use('/api/ai/chat', limiters.ai);
+app.use('/api/auth/signin', limiters.auth);
+app.use('/api/auth/signup', limiters.signup);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(require('./config/body_error'));
 
 app.use(cookieParser());
+
+//The global ceiling and the authenticated classes sit after cookies, so a user key is available.
+app.use(limiters.global);
+app.use('/api/auth/password', limiters.password);
+//Only posting a comment spends the comment budget; deleting one does not.
+app.use('/api/dish/profile/comment', (req, res, next) => (
+    req.method === 'POST' ? limiters.comment(req, res, next) : next()
+));
 
 //Flutter need cors to work with api.
 const { corsForRequest } = require('./config/cors');
