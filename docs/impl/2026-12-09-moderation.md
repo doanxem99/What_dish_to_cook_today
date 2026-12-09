@@ -94,7 +94,7 @@ dish_post.hidden: Boolean
 
 ## Verification
 
-- `cd server && npm test` -> 379 tests, 379 pass, 0 fail (fix round 1 included).
+- `cd server && npm test` -> 380 tests, 380 pass, 0 fail (fix round 2 included).
 - `cd web_ui && npx vitest run && npm run build` -> 22 files, 146 tests pass; build succeeds.
 - Live: report a demo comment as demo_a, hide as demo, public list loses it, demo_a sees it
   flagged, `/admin/reports` renders. Dismiss leaves a second comment public.
@@ -109,6 +109,9 @@ dish_post.hidden: Boolean
 - Fix round 1: target ids are lowercased before validation, dedupe and store. AI reads
   (`tools.js`, `embeddings.js`) exclude hidden posts and comments, and a hide deletes the
   affected post/dish embedding rows through `embeddings.deleteTarget`.
+- Fix round 2: the hide path uses `embeddings.deleteTargetRows`, an exact
+  `(target_type, target_id)` delete with no cascade, so sibling post vectors survive.
+  `deleteTarget` keeps the cascade for the indexer and delegates to the exact helper.
 
 ## Risks and limits
 

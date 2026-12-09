@@ -34,7 +34,8 @@ require.cache[embeddingsPath] = {
     filename: embeddingsPath,
     loaded: true,
     exports: {
-        deleteTarget: async (targetType, targetId) => {
+        //Admin hides remove only the exact rows; a related-row cascade is for a whole dish.
+        deleteTargetRows: async (targetType, targetId) => {
             state.deletes.push({ target_type: targetType, target_id: String(targetId) });
             return { deleted: 1 };
         }

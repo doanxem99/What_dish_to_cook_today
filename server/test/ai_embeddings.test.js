@@ -174,6 +174,20 @@ test('deleteTarget removes the rows a hidden target contributed', async () => {
     assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish' }), 1);
 });
 
+test('deleteTargetRows removes one target and leaves sibling posts alone', async () => {
+    await collections.AiEmbedding.create([
+        { target_type: 'dish_post', target_id: 'p1', locale: 'en', model: 'bge-m3', text: 'one', source_hash: 'a' },
+        { target_type: 'dish_post', target_id: 'p2', locale: 'en', model: 'bge-m3', text: 'two', source_hash: 'b' },
+        { target_type: 'dish', target_id: 'd1', locale: 'en', model: 'bge-m3', text: 'dish', source_hash: 'c' }
+    ]);
+
+    await embeddings.deleteTargetRows('dish_post', 'p1');
+
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish_post', target_id: 'p1' }), 0);
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish_post', target_id: 'p2' }), 1);
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish', target_id: 'd1' }), 1);
+});
+
 test('rebuildIndex embeds catalog rows and only allowlisted docs', async () => {    const ing = await collections.Ingredient.create({ name: 'Egg', name_vi: 'Trứng' });
     const dish = await collections.Dish.create({ name: 'Egg Rice', name_vi: 'Cơm trứng', best_post_id: '' });
     const post = await collections.DishPost.create({

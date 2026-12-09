@@ -665,14 +665,27 @@ test('hiding reported content removes its assistant passages', async () => {
         name: 'Pho',
         short_detail: 'Beef broth'
     });
+    const sibling = await collections.DishPost.create({
+        dish_id: String(dish._id),
+        user_id: 'u3',
+        unique_id: `${dish._id}_u3`,
+        is_best_post: false,
+        name: 'Pho sibling',
+        short_detail: 'Other bowl'
+    });
     dish.best_post_id = String(post._id);
     await dish.save();
 
     const seedEmbeddings = async () => {
+        await collections.AiEmbedding.deleteMany({});
         await collections.AiEmbedding.create([
             {
                 target_type: 'dish_post', target_id: String(post._id), locale: 'en',
                 model: 'bge-m3', text: 'Beef broth', source_hash: 'a', vector: [1]
+            },
+            {
+                target_type: 'dish_post', target_id: String(sibling._id), locale: 'en',
+                model: 'bge-m3', text: 'Other bowl', source_hash: 'c', vector: [1]
             },
             {
                 target_type: 'dish', target_id: String(dish._id), locale: 'en',
@@ -688,7 +701,10 @@ test('hiding reported content removes its assistant passages', async () => {
     });
     const hiddenPost = await call(`/api/admin/reports/${postReport._id}/hide`, tokenFor(admin), 'POST', {});
     assert.strictEqual(hiddenPost.status, 200);
-    assert.strictEqual(await collections.AiEmbedding.countDocuments({}), 0);
+    //The hidden post and its dish passage go; the sibling post keeps its vector
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish_post', target_id: String(post._id) }), 0);
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish', target_id: String(dish._id) }), 0);
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish_post', target_id: String(sibling._id) }), 1);
 
     const comment = await collections.Comment.create({
         dish_post_id: String(post._id), user_id: 'u2', body: 'Buy my pills', date_time: new Date()
@@ -700,7 +716,10 @@ test('hiding reported content removes its assistant passages', async () => {
     });
     const hiddenComment = await call(`/api/admin/reports/${commentReport._id}/hide`, tokenFor(admin), 'POST', {});
     assert.strictEqual(hiddenComment.status, 200);
-    assert.strictEqual(await collections.AiEmbedding.countDocuments({}), 0);
+    //The comment lives inside its post and dish passages; no sibling post row is touched
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish_post', target_id: String(post._id) }), 0);
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish', target_id: String(dish._id) }), 0);
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish_post', target_id: String(sibling._id) }), 1);
 });
 
 test('a malformed JSON body answers the documented error envelope', async () => {

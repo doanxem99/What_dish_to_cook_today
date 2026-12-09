@@ -804,8 +804,9 @@ const resolveReport = async function(req, res, id, status, action) {
         ? await hideTarget(collections, report.target_type, report.target_id)
         : { found: true, affected: [] };
     //Hidden text must leave the assistant corpus before the queue row closes.
+    //Exact rows only: sibling posts keep their vectors for the next reindex.
     for (const row of applied.affected || []) {
-        await embeddings.deleteTarget(row.target_type, row.target_id);
+        await embeddings.deleteTargetRows(row.target_type, row.target_id);
     }
     await collections.Report.updateMany(
         { target_type: report.target_type, target_id: report.target_id },

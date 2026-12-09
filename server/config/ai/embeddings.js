@@ -225,11 +225,21 @@ const relatedDelete = async (targetType, targetId) => {
     });
 };
 
-const deleteTarget = async function(targetType, targetId) {
+//Exact rows only: no cascade, so hiding one post cannot take a sibling post's vector.
+const deleteTargetRows = async function(targetType, targetId) {
     const id = String(targetId);
-    await collections.AiEmbedding.deleteMany({ target_type: targetType, target_id: id });
-    await relatedDelete(targetType, id);
-    return { target_type: targetType, target_id: id, embedded: 0, deleted: true };
+    const result = await collections.AiEmbedding.deleteMany({ target_type: targetType, target_id: id });
+    return {
+        target_type: targetType,
+        target_id: id,
+        deleted: Number(result && (result.deletedCount || result.n)) > 0
+    };
+};
+
+const deleteTarget = async function(targetType, targetId) {
+    const result = await deleteTargetRows(targetType, targetId);
+    await relatedDelete(targetType, result.target_id);
+    return { ...result, embedded: 0, deleted: true };
 };
 
 const syncTarget = async ({ targetType, targetId, embedFn, model }) => {
@@ -471,5 +481,6 @@ module.exports = {
     retrievePassages,
     syncTarget,
     deleteTarget,
+    deleteTargetRows,
     rebuildIndex
 };
