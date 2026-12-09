@@ -16,6 +16,10 @@ const indexCalls = [];
 let otherComment = { _id: 'c9', user_id: 'u2', body: 'not yours', dish_post_id: 'p1', date_time: new Date() };
 let postExists = true;
 let deleteReturnsNull = false;
+let commentRows = [
+    { _id: 'c1', user_id: 'u1', body: 'hi', dish_post_id: 'p1', date_time: new Date() }
+];
+let listFilter = null;
 
 require.cache[connectionPath] = {
     id: connectionPath,
@@ -34,13 +38,14 @@ require.cache[connectionPath] = {
                 updateOne: async (filter, update) => { commentCounts.push(update); }
             },
             Comment: {
-                find: () => ({
-                    sort: () => ({
-                        limit: async () => [
-                            { _id: 'c1', user_id: 'u1', body: 'hi', dish_post_id: 'p1', date_time: new Date() }
-                        ]
-                    })
-                }),
+                find: (filter) => {
+                    listFilter = filter;
+                    return {
+                        sort: () => ({
+                            limit: async () => commentRows
+                        })
+                    };
+                },
                 create: async (doc) => {
                     created.push(doc);
                     return { _id: 'c1', ...doc };
@@ -127,6 +132,33 @@ test('GET comments lists newest first and marks the viewer own comment', async (
     assert.strictEqual(body.data.length, 1);
     assert.strictEqual(body.data[0].username, 'ana');
     assert.strictEqual(body.data[0].is_mine, true);
+});
+
+test('GET comments hides a hidden row from guests and other users', async () => {
+    const { status } = await call('GET', '/comments/p1');
+
+    assert.strictEqual(status, 200);
+    assert.deepStrictEqual(listFilter, { dish_post_id: 'p1', hidden: { $ne: true } });
+});
+
+test('GET comments shows the author their own hidden row with the flag', async () => {
+    commentRows = [
+        { _id: 'c2', user_id: 'u1', body: 'flagged', dish_post_id: 'p1', date_time: new Date(), hidden: true }
+    ];
+
+    const { status, body } = await call('GET', '/comments/p1', undefined, true);
+
+    assert.strictEqual(status, 200);
+    //A signed-in viewer sees the public rows plus their own hidden ones
+    assert.deepStrictEqual(listFilter, {
+        dish_post_id: 'p1',
+        $or: [{ hidden: { $ne: true } }, { user_id: 'u1' }]
+    });
+    assert.strictEqual(body.data.length, 1);
+    assert.strictEqual(body.data[0].is_hidden, true);
+    commentRows = [
+        { _id: 'c1', user_id: 'u1', body: 'hi', dish_post_id: 'p1', date_time: new Date() }
+    ];
 });
 
 test('DELETE rejects deleting another user comment', async () => {

@@ -111,8 +111,84 @@ test('editing a dish re-embeds only changed hash and deleting it removes the vec
     assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_id: String(dish._id) }), 0);
 });
 
-test('rebuildIndex embeds catalog rows and only allowlisted docs', async () => {
-    const ing = await collections.Ingredient.create({ name: 'Egg', name_vi: 'Trứng' });
+test('hidden comments never enter dish or post passages', async () => {
+    const dish = await collections.Dish.create({ name: 'Herb Rice', best_post_id: '' });
+    const post = await collections.DishPost.create({
+        dish_id: String(dish._id),
+        user_id: 'u1',
+        unique_id: `${dish._id}_u1`,
+        is_best_post: true,
+        name: 'Herb Rice',
+        short_detail: 'Green rice'
+    });
+    dish.best_post_id = String(post._id);
+    await dish.save();
+    await collections.Comment.create({ dish_post_id: String(post._id), user_id: 'u2', body: 'Visible note', date_time: new Date() });
+    await collections.Comment.create({ dish_post_id: String(post._id), user_id: 'u3', body: 'Hidden note', date_time: new Date(), hidden: true });
+
+    await embeddings.syncTarget({ targetType: 'dish', targetId: String(dish._id), embedFn: fakeEmbed });
+    await embeddings.syncTarget({ targetType: 'dish_post', targetId: String(post._id), embedFn: fakeEmbed });
+
+    const rows = await collections.AiEmbedding.find({ target_type: { $in: ['dish', 'dish_post'] } });
+    const text = rows.map(row => row.text).join(' ');
+    assert.ok(text.includes('Visible note'));
+    assert.ok(!text.includes('Hidden note'));
+});
+
+test('a hidden post is not indexed and hidden text never becomes a passage', async () => {
+    const dish = await collections.Dish.create({ name: 'Hidden Curry', best_post_id: '' });
+    const post = await collections.DishPost.create({
+        dish_id: String(dish._id),
+        user_id: 'u1',
+        unique_id: `${dish._id}_u1`,
+        is_best_post: true,
+        hidden: true,
+        name: 'Hidden Curry',
+        short_detail: 'Secret curry detail',
+        display_blocks: [{ type: 'text', text: 'Secret curry step.' }]
+    });
+    dish.best_post_id = String(post._id);
+    await dish.save();
+
+    const removed = await embeddings.syncTarget({ targetType: 'dish_post', targetId: String(post._id), embedFn: fakeEmbed });
+    assert.strictEqual(removed.deleted, true);
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish_post' }), 0);
+
+    //The dish row may exist, but it never borrows the hidden post's text
+    await embeddings.syncTarget({ targetType: 'dish', targetId: String(dish._id), embedFn: fakeEmbed });
+    const dishRows = await collections.AiEmbedding.find({ target_type: 'dish', target_id: String(dish._id) });
+    assert.ok(dishRows.every(row => !row.text.includes('Secret curry')));
+});
+
+test('deleteTarget removes the rows a hidden target contributed', async () => {
+    await collections.AiEmbedding.create({
+        target_type: 'dish_post', target_id: 'p1', locale: 'en', model: 'bge-m3', text: 'x', source_hash: 'a'
+    });
+    await collections.AiEmbedding.create({
+        target_type: 'dish', target_id: 'd1', locale: 'en', model: 'bge-m3', text: 'y', source_hash: 'b'
+    });
+
+    await embeddings.deleteTarget('dish_post', 'p1');
+
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish_post' }), 0);
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish' }), 1);
+});
+
+test('deleteTargetRows removes one target and leaves sibling posts alone', async () => {
+    await collections.AiEmbedding.create([
+        { target_type: 'dish_post', target_id: 'p1', locale: 'en', model: 'bge-m3', text: 'one', source_hash: 'a' },
+        { target_type: 'dish_post', target_id: 'p2', locale: 'en', model: 'bge-m3', text: 'two', source_hash: 'b' },
+        { target_type: 'dish', target_id: 'd1', locale: 'en', model: 'bge-m3', text: 'dish', source_hash: 'c' }
+    ]);
+
+    await embeddings.deleteTargetRows('dish_post', 'p1');
+
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish_post', target_id: 'p1' }), 0);
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish_post', target_id: 'p2' }), 1);
+    assert.strictEqual(await collections.AiEmbedding.countDocuments({ target_type: 'dish', target_id: 'd1' }), 1);
+});
+
+test('rebuildIndex embeds catalog rows and only allowlisted docs', async () => {    const ing = await collections.Ingredient.create({ name: 'Egg', name_vi: 'Trứng' });
     const dish = await collections.Dish.create({ name: 'Egg Rice', name_vi: 'Cơm trứng', best_post_id: '' });
     const post = await collections.DishPost.create({
         dish_id: String(dish._id),

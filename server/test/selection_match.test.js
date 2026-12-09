@@ -4,6 +4,7 @@ const express = require('express');
 const { once } = require('node:events');
 
 const connectionPath = require.resolve('../config/database/connection');
+const captured = { postFilter: null };
 require.cache[connectionPath] = {
     id: connectionPath,
     filename: connectionPath,
@@ -12,9 +13,12 @@ require.cache[connectionPath] = {
         mongoose: {},
         collections: {
             DishPost: {
-                find: async () => [
-                    { dish_id: 'd1', short_detail: 'Broth', short_detail_vi: 'Nước dùng', profile_image: 'a.png', ingredients: ['i1', 'i2', 'i3'] }
-                ]
+                find: async (filter) => {
+                    captured.postFilter = filter;
+                    return [
+                        { dish_id: 'd1', short_detail: 'Broth', short_detail_vi: 'Nước dùng', profile_image: 'a.png', ingredients: ['i1', 'i2', 'i3'] }
+                    ];
+                }
             },
             Dish: {
                 find: async () => [{ _id: 'd1', name: 'Phở', name_vi: 'Phở bò' }]
@@ -44,6 +48,8 @@ test('selection reports how many chosen ingredients each dish matches', async ()
         assert.deepStrictEqual(body.data[0].matched_ids, ['i1', 'i2']);
         assert.deepStrictEqual(body.data[0].missing_ids, ['i3']);
         assert.strictEqual(body.data[0].missing[0].name, 'Ginger');
+        //A hidden best post stays off the selection board
+        assert.deepStrictEqual(captured.postFilter.hidden, { $ne: true });
     } finally {
         server.close();
     }

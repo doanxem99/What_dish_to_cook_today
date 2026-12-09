@@ -58,6 +58,8 @@ test('homemade lists best posts that are not from the seed admin', async () => {
         assert.strictEqual(body.data[0].name_vi, 'Cơm tô');
         assert.deepStrictEqual(captured.adminLookup, { username: 'moonshine@gmail.com' });
         assert.strictEqual(captured.filter.is_best_post, true);
+        //Hidden posts never reach the homemade board
+        assert.deepStrictEqual(captured.filter.hidden, { $ne: true });
         assert.strictEqual(captured.filter.user_id.$exists, true);
         assert.deepStrictEqual(captured.filter.user_id.$nin, ['unknow', '507f1f77bcf86cd799439011']);
     } finally {

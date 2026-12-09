@@ -13,6 +13,8 @@ import {
   jobStatusLabel,
   jobTypeLabel,
   maintenanceReason,
+  reportReasonLabel,
+  reportTypeLabel,
   rowGuard,
   sortProbes,
   typedWordMatches
@@ -157,6 +159,29 @@ describe('healthFailure', () => {
     expect(healthFailure({ status: 403 })).toBe('demoted')
     expect(healthFailure({ status: 502 })).toBe('retry')
     expect(healthFailure({})).toBe('retry')
+  })
+})
+
+describe('report labels', () => {
+  const labels = {
+    'admin.reports.target.comment': 'Comment',
+    'admin.reports.target.dish_post': 'Dish post',
+    'admin.reports.reason.spam': 'Spam',
+    'admin.reports.reason.abuse': 'Abuse',
+    'common.unknown': 'Unknown'
+  }
+  const translate = key => labels[key] || key
+
+  it('translates the two target types and four reasons', () => {
+    expect(reportTypeLabel('comment', translate)).toBe('Comment')
+    expect(reportTypeLabel('dish_post', translate)).toBe('Dish post')
+    expect(reportReasonLabel('spam', translate)).toBe('Spam')
+    expect(reportReasonLabel('abuse', translate)).toBe('Abuse')
+  })
+
+  it('keeps an unknown server value readable and an empty one unknown', () => {
+    expect(reportReasonLabel('copyright', translate)).toBe('copyright')
+    expect(reportReasonLabel('', translate)).toBe('Unknown')
   })
 })
 

@@ -35,7 +35,8 @@ const findDishsByKeyword = async function(_keyword, _filters, _selectedIds = [])
     const dishPosts = await database.collections.DishPost.find(
         {
             _id: { $in: dishs.map(dish => dish.best_post_id) },
-            dish_id: { $in: dishs.map(dish => dish._id) }
+            dish_id: { $in: dishs.map(dish => dish._id) },
+            hidden: { $ne: true }
         },
         'dish_id short_detail short_detail_vi profile_image ingredients'
     );

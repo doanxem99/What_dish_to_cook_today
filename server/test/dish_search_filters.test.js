@@ -7,7 +7,7 @@ const { once } = require('node:events');
 const connectionPath = require.resolve('../config/database/connection');
 
 const thaiNames = ['Pad thai', 'Green curry', 'Massaman curry', 'Tom yum'];
-const calls = { dishFilter: null, dishLimit: null, postCandidates: 0 };
+const calls = { dishFilter: null, dishLimit: null, postCandidates: 0, postFilter: null };
 
 //This dish is inside the cap but its post is missing, so only the drop branch hides it
 const noPostDish = { _id: 'lost', name: 'Missing post soup', name_vi: null, best_post_id: 'missing-post' };
@@ -61,6 +61,7 @@ require.cache[connectionPath] = {
             },
             DishPost: {
                 find: async (filter) => {
+                    calls.postFilter = filter;
                     const dishIds = new Set((filter.dish_id.$in || []).map(String));
                     const postIds = new Set((filter._id.$in || []).map(String));
                     const rows = posts.filter(post => dishIds.has(String(post.dish_id)) && postIds.has(String(post._id)));
@@ -78,6 +79,7 @@ async function search(path) {
     calls.dishFilter = null;
     calls.dishLimit = null;
     calls.postCandidates = 0;
+    calls.postFilter = null;
     const app = express();
     app.use('/api/dish/search', dishSearch);
 
@@ -110,6 +112,8 @@ test('search bounds candidates before the 24-row slice', async () => {
     //One of the 200 candidates has no post in the stub
     assert.strictEqual(calls.postCandidates, 199);
     assert.strictEqual(body.length, 24);
+    //A hidden best post is not a search candidate
+    assert.deepStrictEqual(calls.postFilter.hidden, { $ne: true });
 
     const filtered = await search('/keyword/soup?cuisine=thai');
     assert.deepStrictEqual(filtered.body.map(row => row.name), thaiNames);

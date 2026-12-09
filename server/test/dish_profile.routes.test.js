@@ -46,13 +46,14 @@ async function fetchDishPost() {
     }
 }
 
-function dishPost(name, profileImage) {
+function dishPost(name, profileImage, hidden = false) {
     return {
         _id: 'p1',
         name: name,
         profile_image: profileImage,
         user_id: 'u1',
-        toObject: function() { return { _id: 'p1', name: name, profile_image: profileImage, user_id: 'u1' }; }
+        hidden: hidden,
+        toObject: function() { return { _id: 'p1', name: name, profile_image: profileImage, user_id: 'u1', hidden: hidden }; }
     };
 }
 
@@ -79,4 +80,12 @@ test('a dish name with no catalog photo has no credit', async () => {
     const body = await fetchDishPost();
 
     assert.strictEqual(body.data.image_credit, null);
+});
+
+test('a hidden dish post stays readable with the hidden flag', async () => {
+    stubDishPost = dishPost('Hue beef noodle soup', 'public/gallery/dishes/1/1/0.png', true);
+
+    const body = await fetchDishPost();
+
+    assert.strictEqual(body.data.is_hidden, true);
 });

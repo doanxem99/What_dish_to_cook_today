@@ -7,18 +7,48 @@ const adminMaintenance = require('./config/admin/maintenance');
 const database = require('./config/database/connection');
 const appDebug = require('./config/debug/app_debug');
 const cookieParser = require('cookie-parser');
+const { createLimiters } = require('./config/security/rate_limit');
+const createSecurityHeaders = require('./config/security/headers');
+const createCompression = require('./config/security/compression');
+const alerts = require('./config/admin/alerts');
 
  //*Create app
 const app = express();
 
+//Security headers and compression run on every response, including errors and 429s.
+app.disable('x-powered-by');
+app.use(createSecurityHeaders());
+app.use(createCompression());
+//A finished 5xx response (except a deliberate 503) is an incident worth one webhook POST.
+app.use(alerts.statusAlertMiddleware);
+
+const limiters = createLimiters();
+
 //Only trust X-Forwarded-* when the app really runs behind a proxy (reverse proxy, PaaS)
 app.set('trust proxy', process.env.TRUST_PROXY === '1' ? 1 : false);
+
+//The global ceiling needs only the address, so it runs before any body reader.
+app.use(limiters.global);
+
+//These classes must count before a body reader consumes the upload or JSON body.
+app.use('/api/gallery_upload', limiters.upload);
+app.use('/api/ai/chat', limiters.ai);
+app.use('/api/auth/signin', limiters.auth);
+app.use('/api/auth/signup', limiters.signup);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(require('./config/body_error'));
 
 app.use(cookieParser());
+
+//The authenticated classes sit after cookies, so a user key is available.
+app.use('/api/auth/password', limiters.password);
+app.use('/api/report', limiters.report);
+//Only posting a comment spends the comment budget; deleting one does not.
+app.use('/api/dish/profile/comment', (req, res, next) => (
+    req.method === 'POST' ? limiters.comment(req, res, next) : next()
+));
 
 //Flutter need cors to work with api.
 const { corsForRequest } = require('./config/cors');
@@ -51,6 +81,7 @@ app.use('/api/auth', require('./routes/api/auth'));
 app.use('/api/health', require('./routes/api/health'));
 app.use('/api/image', require('./routes/api/image')({ serverRoot: rootPath }));
 app.use('/api/admin', require('./routes/api/admin'));
+app.use('/api/report', require('./routes/api/report'));
 app.use('/api/ingredient', require('./routes/api/ingredient'));
 app.use('/api/dish', require('./routes/api/dish'));
 app.use('/api/catalog', require('./routes/api/catalog'));
@@ -75,31 +106,45 @@ app.use(require('./routes/web/error.js'));
 
 
 //*Listening
-app.listen("3000", async () => {
-  console.log('Begin listening on port 3000');
+const start = function() {
+  app.listen("3000", async () => {
+    console.log('Begin listening on port 3000');
 
-  //Recovery and admin promotion both read Mongo, so wait for the connection first
-  const connected = await database.waitForMongo();
-  if (!connected) {
-    console.error('Startup could not reach MongoDB; the API stays up but database routes will fail.');
-  }
+    //Recovery and admin promotion both read Mongo, so wait for the connection first
+    const connected = await database.waitForMongo();
+    if (!connected) {
+      console.error('Startup could not reach MongoDB; the API stays up but database routes will fail.');
+    }
 
-  //A row left queued or running by the previous process can never finish
-  try {
-    await adminJobs.markInterruptedJobs();
-  } catch (error) {
-    console.error('Cannot recover interrupted jobs: ' + error.message);
-  }
+    //A row left queued or running by the previous process can never finish
+    try {
+      await adminJobs.markInterruptedJobs();
+    } catch (error) {
+      console.error('Cannot recover interrupted jobs: ' + error.message);
+    }
 
-  //Promote ADMIN_USERNAME when it is set and the account exists.
-  //It logs one line for promoted, already admin and skipped.
-  await require('./routes/api/auth').promoteAdmin();
+    //Promote ADMIN_USERNAME when it is set and the account exists.
+    //It logs one line for promoted, already admin and skipped.
+    await require('./routes/api/auth').promoteAdmin();
 
-  //Admin jobs run in-process, one at a time.
-  const jobTimer = setInterval(() => {
-    adminJobs.runNextJob().catch((error) => {
-      console.error('Job runner error: ' + error.message);
+    //Admin jobs run in-process, one at a time.
+    const jobTimer = setInterval(() => {
+      adminJobs.runNextJob().catch((error) => {
+        console.error('Job runner error: ' + error.message);
+      });
+    }, 2000);
+    jobTimer.unref();
+
+    //Prunes the thumbnail cache once a day; THUMB_CLEANUP_HOURS=0 turns it off.
+    require('./config/admin/thumb_cleanup_job').startScheduler().catch((error) => {
+      console.error('Cannot start the thumbnail cleanup scheduler: ' + error.message);
     });
-  }, 2000);
-  jobTimer.unref();
-});
+  });
+};
+
+//Tests import the app; only a direct `node app.js` opens the port and starts the jobs.
+if (require.main === module) {
+  start();
+}
+
+module.exports = app;

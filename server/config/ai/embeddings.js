@@ -92,7 +92,7 @@ const ingredientNames = async (ids) => {
 };
 
 const bestPostFor = async (dish, posts) => {
-    const list = posts || await collections.DishPost.find({ dish_id: String(dish._id) });
+    const list = posts || await collections.DishPost.find({ dish_id: String(dish._id), hidden: { $ne: true } });
     return list.find(post => String(post._id) === String(dish.best_post_id || ''))
         || list.find(post => post.is_best_post)
         || list[0]
@@ -100,10 +100,10 @@ const bestPostFor = async (dish, posts) => {
 };
 
 const dishPassages = async (dish) => {
-    const posts = await collections.DishPost.find({ dish_id: String(dish._id) });
+    const posts = await collections.DishPost.find({ dish_id: String(dish._id), hidden: { $ne: true } });
     const best = await bestPostFor(dish, posts);
     const comments = best
-        ? await collections.Comment.find({ dish_post_id: String(best._id) }, 'body').limit(40)
+        ? await collections.Comment.find({ dish_post_id: String(best._id), hidden: { $ne: true } }, 'body').limit(40)
         : [];
     const ingredients = best ? await ingredientNames(best.ingredients) : [];
     const en = [];
@@ -136,7 +136,9 @@ const dishPassages = async (dish) => {
 };
 
 const dishPostPassages = async (post) => {
-    const comments = await collections.Comment.find({ dish_post_id: String(post._id) }, 'body').limit(40);
+    //A hidden post has no passages; syncTarget deletes its rows
+    if (post.hidden === true) return null;
+    const comments = await collections.Comment.find({ dish_post_id: String(post._id), hidden: { $ne: true } }, 'body').limit(40);
     const ingredients = await ingredientNames(post.ingredients);
     const en = [];
     const vi = [];
@@ -223,6 +225,23 @@ const relatedDelete = async (targetType, targetId) => {
     });
 };
 
+//Exact rows only: no cascade, so hiding one post cannot take a sibling post's vector.
+const deleteTargetRows = async function(targetType, targetId) {
+    const id = String(targetId);
+    const result = await collections.AiEmbedding.deleteMany({ target_type: targetType, target_id: id });
+    return {
+        target_type: targetType,
+        target_id: id,
+        deleted: Number(result && (result.deletedCount || result.n)) > 0
+    };
+};
+
+const deleteTarget = async function(targetType, targetId) {
+    const result = await deleteTargetRows(targetType, targetId);
+    await relatedDelete(targetType, result.target_id);
+    return { ...result, embedded: 0, deleted: true };
+};
+
 const syncTarget = async ({ targetType, targetId, embedFn, model }) => {
     const builder = PASSAGE_BUILDERS[targetType];
     if (!builder) throw new Error(`Unknown embedding target type ${targetType}`);
@@ -230,9 +249,7 @@ const syncTarget = async ({ targetType, targetId, embedFn, model }) => {
     const embedModel = model || readConfig().embedModel;
     const passages = await builder(id);
     if (passages == null || passages.length === 0) {
-        await collections.AiEmbedding.deleteMany({ target_type: targetType, target_id: id });
-        await relatedDelete(targetType, id);
-        return { target_type: targetType, target_id: id, embedded: 0, deleted: true };
+        return deleteTarget(targetType, id);
     }
 
     let embedded = 0;
@@ -463,5 +480,7 @@ module.exports = {
     cosineSimilarity,
     retrievePassages,
     syncTarget,
+    deleteTarget,
+    deleteTargetRows,
     rebuildIndex
 };

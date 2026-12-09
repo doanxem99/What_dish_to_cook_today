@@ -29,7 +29,9 @@ export default {
       savedBusy: false,
       savedError: false,
       viewRecorded: false,
-      ownPostId: null
+      ownPostId: null,
+      reportNotice: false,
+      reportError: false
     }
   },
   computed: {
@@ -190,6 +192,23 @@ export default {
         this.commentError = true
       }
     },
+    //The queue supports a reason; this link files the catch-all reason until a picker exists
+    async report(targetType, targetId) {
+      if (!this.auth.isLogin || !targetId) return
+      if (!window.confirm(this.t('dish.reportConfirm'))) return
+      this.reportNotice = false
+      this.reportError = false
+      try {
+        await api.post('/api/report', {
+          target_type: targetType,
+          target_id: targetId,
+          reason: 'other'
+        })
+        this.reportNotice = true
+      } catch (error) {
+        this.reportError = true
+      }
+    },
     async toggleVote() {
       if (!this.auth.isLogin || !this.post) return
       this.voteError = false
@@ -255,6 +274,9 @@ export default {
           <div class="min-w-0">
             <h1 class="board-title">{{ title }}</h1>
             <p class="board-sub">{{ shortDetail }}</p>
+            <p v-if="post.is_hidden" class="text-sm mt-1" style="color: var(--board-amber)">
+              {{ t('dish.reportHidden') }}
+            </p>
             <p v-if="post.nutrition && post.nutrition.calories" class="text-sm mt-2" style="color: var(--board-dim)">
               {{ Math.round(post.nutrition.calories) }} kcal · P {{ post.nutrition.protein }} g · F {{ post.nutrition.fat }} g · C {{ post.nutrition.carbs }} g
             </p>
@@ -306,6 +328,12 @@ export default {
               class="link text-xs mt-3 block"
               :to="{ path: '/dish_edit', query: { dish_id: dishId } }"
             >{{ t('common.edit') }}</router-link>
+            <button
+              v-if="auth.isLogin"
+              class="btn btn-quiet text-xs mt-2"
+              type="button"
+              @click="report('dish_post', post._id)"
+            >{{ t('dish.report') }}</button>
           </div>
         </div>
         <figure v-if="post.profile_image" class="mt-4">
@@ -329,6 +357,11 @@ export default {
           />
         </div>
       </header>
+
+      <p v-if="reportNotice" class="ruled p-2 mt-4 text-sm" role="status">{{ t('dish.reportThanks') }}</p>
+      <p v-if="reportError" class="ruled p-2 mt-4 text-sm" role="alert" style="color: var(--board-danger)">
+        {{ t('dish.reportFailed') }}
+      </p>
 
       <section v-if="ingredients.length" class="ruled p-4 mt-4">
         <h2 class="eyebrow">{{ t('dish.ingredients') }}</h2>
@@ -384,12 +417,23 @@ export default {
             <li v-for="comment in comments" :key="comment.id" class="row-line pb-3">
               <p class="text-sm font-bold">{{ comment.username }}</p>
               <p class="text-sm comment-body">{{ comment.body }}</p>
-              <button
-                v-if="comment.is_mine"
-                class="btn btn-quiet text-xs mt-1"
-                type="button"
-                @click="deleteComment(comment)"
-              >{{ t('common.delete') }}</button>
+              <p v-if="comment.is_hidden" class="text-xs mt-1" style="color: var(--board-amber)">
+                {{ t('dish.reportHidden') }}
+              </p>
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                <button
+                  v-if="comment.is_mine"
+                  class="btn btn-quiet text-xs"
+                  type="button"
+                  @click="deleteComment(comment)"
+                >{{ t('common.delete') }}</button>
+                <button
+                  v-if="auth.isLogin"
+                  class="btn btn-quiet text-xs"
+                  type="button"
+                  @click="report('comment', comment.id)"
+                >{{ t('dish.report') }}</button>
+              </div>
             </li>
           </ul>
         </aside>

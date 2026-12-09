@@ -156,6 +156,12 @@ export const routes = [
         meta: { title: 'admin.nav.audit' }
       },
       {
+        path: 'reports',
+        name: 'admin_reports',
+        component: () => import('../views/admin/admin_reports.vue'),
+        meta: { title: 'admin.nav.reports' }
+      },
+      {
         path: ':pathMatch(.*)*',
         name: 'admin_not_found',
         component: () => import('../views/not_found_view.vue'),

@@ -19,4 +19,11 @@ describe('catch-all routes', () => {
   it('still matches a real page', () => {
     expect(router.resolve('/dishes').name).toBe('dishes')
   })
+
+  it('serves the moderation queue inside the admin shell', () => {
+    const route = router.resolve('/admin/reports')
+
+    expect(route.name).toBe('admin_reports')
+    expect(route.matched.map(record => record.path)).toContain('/admin')
+  })
 })

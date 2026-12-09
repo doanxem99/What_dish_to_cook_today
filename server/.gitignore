@@ -74,6 +74,10 @@ Thumbs.db
 
 # Build results
 [Dd]ebug/
+#server/config/debug holds source, not build output; only its runtime log folder is ignored.
+!config/debug/
+!config/debug/**
+config/debug/data/
 [Dd]ebugPublic/
 [Rr]elease/
 [Rr]eleases/

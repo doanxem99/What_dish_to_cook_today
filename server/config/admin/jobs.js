@@ -1,5 +1,6 @@
 const { collections } = require('../database/connection');
 const { releaseMaintenance, releaseStaleMaintenance, setMaintenance, setRunningJob } = require('./maintenance');
+const alerts = require('./alerts');
 
 //Type -> handler(job) returning a detail string. Task 4 registers the destructive operations.
 const handlers = {};
@@ -111,6 +112,8 @@ const runNextJob = async function(timeoutMs) {
         job.status = 'failed';
         job.error = error.message;
         timedOut = error.timedOut === true;
+        //Detail is the job type plus a message; buildPayload drops the stack and secrets.
+        alerts.sendAlert('job_failed', `job ${job.type} failed: ${error.message}`, { route: job.type });
     }
 
     job.finished_at = new Date();
@@ -170,6 +173,7 @@ registerHandler('reset', async (job) => resetOps.resetCatalog(jobActor(job)));
 registerHandler('restore', async (job) => resetOps.restoreBackup(job.payload && job.payload.id, jobActor(job)));
 //Lazy require: index_job needs this module to enqueue, so loading it at boot would cycle.
 registerHandler('ai_index', async (job) => require('../ai/index_job').runIndexJob(job));
+registerHandler('thumb_cleanup', async (job) => require('./thumb_cleanup_job').runJob(job));
 
 //Ingredient-only in v1; dishes are out of scope. Same rule as the desktop repair tool.
 registerHandler('recalc_best_post', async (job) => {

@@ -87,8 +87,33 @@ test('search_dishes and get_dish read display_blocks and return real catalog dis
     assert.strictEqual(detail.link, `/dish_detail?dish_id=${dish._id}`);
 });
 
-test('open_dish needs act_freely and validates the dish exists', async () => {
-    const dish = await collections.Dish.create({ name: 'Egg Rice', name_vi: 'Cơm trứng' });
+test('a hidden post is not served by get_dish or search_dishes', async () => {
+    const dish = await collections.Dish.create({ name: 'Hidden Stew', best_post_id: '' });
+    const post = await collections.DishPost.create({
+        dish_id: String(dish._id),
+        user_id: 'u1',
+        unique_id: `${dish._id}_u1`,
+        is_best_post: true,
+        hidden: true,
+        name: 'Hidden Stew',
+        short_detail: 'Secret method',
+        ingredients: [],
+        ingredient_amounts: [{ ingredient_id: '64b000000000000000000001', grams: 100 }],
+        display_blocks: [{ type: 'text', text: 'Hidden step text.' }]
+    });
+    dish.best_post_id = String(post._id);
+    await dish.save();
+
+    const detail = await tools.executeTool('get_dish', { dish_id: String(dish._id) }, { capability: 'read_only' });
+    assert.strictEqual(detail.short_detail, '');
+    assert.deepStrictEqual(detail.steps, []);
+    assert.deepStrictEqual(detail.amounts, []);
+
+    const found = await tools.executeTool('search_dishes', { limit: 5 }, { capability: 'read_only' });
+    assert.deepStrictEqual(found.dishes, []);
+});
+
+test('open_dish needs act_freely and validates the dish exists', async () => {    const dish = await collections.Dish.create({ name: 'Egg Rice', name_vi: 'Cơm trứng' });
     const denied = await tools.executeTool('open_dish', { dish_id: String(dish._id) }, { capability: 'prepare' });
     assert.strictEqual(denied.error, 'capability_denied');
 
