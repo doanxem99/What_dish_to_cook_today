@@ -391,7 +391,10 @@ a.router-link-active {
     display: flex;
     align-items: flex-end;
     gap: 16px;
-    padding: 0 4px;
+    /*The banner is positioned, so it paints over static siblings; keep the name above it and clear its edge*/
+    position: relative;
+    z-index: 1;
+    padding: 32px 4px 0;
 }
 
 .profile-avatar {
@@ -401,6 +404,7 @@ a.router-link-active {
     width: 72px;
     height: 72px;
     flex: 0 0 72px;
+    margin-top: -32px;
     border-radius: 50%;
     border: 3px solid var(--board-bg);
     background: var(--board-red);
