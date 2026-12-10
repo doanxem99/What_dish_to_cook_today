@@ -1,5 +1,5 @@
 <template>
-  <section class="board-wrap py-6">
+  <section class="board py-6">
     <p v-if="loading" class="state">{{ t('common.loading') }}</p>
     <p v-else-if="failed" class="state" role="alert">{{ t('cook.loadError') }}</p>
 
@@ -304,3 +304,4 @@ export default {
   .cook-nav .btn, .cook-timer-actions .btn { flex: 1 1 auto; }
 }
 </style>
+
