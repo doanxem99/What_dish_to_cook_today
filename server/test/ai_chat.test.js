@@ -1092,3 +1092,11 @@ test('the system prompt names the first tool for cook and help', () => {
     assert.ok(help.includes('Start with get_help'));
 });
 
+test('read-only prompt announces proposed actions and allows a longer answer', () => {
+    const prompt = chatModule.buildSystemPrompt({ mode: 'cook', capability: 'read_only' });
+    assert.match(prompt, /cook must allow/i);
+    assert.match(prompt, /eight short sentences/i);
+    const free = chatModule.buildSystemPrompt({ mode: 'cook', capability: 'act_freely' });
+    assert.doesNotMatch(free, /cook must allow/i);
+});
+
