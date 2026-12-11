@@ -101,3 +101,16 @@ test('a rule winner never reaches the embedder', async () => {
     assert.strictEqual(result.source, 'rules');
     assert.strictEqual(calls, 0);
 });
+
+test('short coach follow-ups route to walkthrough by rule', async () => {
+    const cases = ['What do I do next?', 'Next step please', 'What now?'];
+    for (const message of cases) {
+        const result = await inferMode({ message, locale: 'en', embedFn: embedDown });
+        assert.deepStrictEqual(result, { mode: 'walkthrough', source: 'rules' }, message);
+    }
+});
+
+test('a draft request routes to help by rule', async () => {
+    const result = await inferMode({ message: 'Draft a dish for garlic tofu noodles', locale: 'en', embedFn: embedDown });
+    assert.deepStrictEqual(result, { mode: 'help', source: 'rules' });
+});

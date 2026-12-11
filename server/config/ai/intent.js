@@ -21,6 +21,7 @@ const KEYWORDS = {
         'how do i cook', 'how to cook', 'walk me through', 'step by step',
         'what are the steps', 'recipe for', 'how long do i', 'how long should i',
         'cooking method', 'instructions for',
+        'what do i do next', 'what do i do', 'next step', 'what now', 'do next',
         'cách nấu', 'cach nau', 'các bước', 'cac buoc', 'hướng dẫn nấu',
         'huong dan nau', 'từng bước', 'tung buoc', 'nấu bao lâu', 'nau bao lau',
         'cách làm', 'cach lam'
@@ -30,6 +31,7 @@ const KEYWORDS = {
         'how do i sign', 'how do i log', 'how do i report', 'my account',
         'sign in', 'log in', 'password', 'leaderboard', 'ranking board',
         'the board', 'points', 'how does the site',
+        'draft a dish', 'draft a recipe',
         'thêm món', 'them mon', 'bình chọn', 'binh chon', 'bình luận',
         'binh luan', 'tài khoản', 'tai khoan', 'đăng nhập', 'dang nhap',
         'bảng xếp hạng', 'bang xep hang', 'tạo món', 'tao mon', 'điểm'
