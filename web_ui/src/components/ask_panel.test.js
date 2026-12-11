@@ -164,4 +164,24 @@ describe('ask assistant format and i18n parity', () => {
     expect(other.preventDefault).not.toHaveBeenCalled()
     expect(closePanel).toHaveBeenCalledTimes(1)
   })
+
+  it('hands the draft to the editor through the query', () => {
+    const push = vi.fn()
+    const closePanel = vi.fn()
+    const action = {
+      prefill: {
+        name: 'Garlic tofu noodles',
+        ingredients: [{ id: 'i1', name: 'Tofu' }, { id: 'i2', name: 'Garlic' }]
+      }
+    }
+
+    AskPanel.methods.openDraft.call({ closePanel, $router: { push } }, action)
+
+    expect(closePanel).toHaveBeenCalled()
+    expect(push).toHaveBeenCalledWith({
+      path: '/dish_edit',
+      query: { prefill_name: 'Garlic tofu noodles', prefill_ingredients: 'i1-i2' }
+    })
+    expect(action.applied).toBe(true)
+  })
 })

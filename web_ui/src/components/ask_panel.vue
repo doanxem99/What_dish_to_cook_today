@@ -353,13 +353,14 @@ export default {
     openDraft(action) {
       const prefill = action.prefill || {}
       const ingredients = Array.isArray(prefill.ingredients) ? prefill.ingredients : []
+      const ids = ingredients.filter(item => item && item.id).map(item => String(item.id))
       action.applied = true
       this.closePanel()
-      this.$router.push({
-        path: '/dish_edit',
-        query: prefill.name ? { prefill_name: prefill.name } : {},
-        state: { prefillIngredients: ingredients }
-      })
+      const query = {}
+      if (prefill.name) query.prefill_name = prefill.name
+      if (ids.length) query.prefill_ingredients = ids.join('-')
+      //The query carries the handoff so a reload keeps the draft
+      this.$router.push({ path: '/dish_edit', query })
     },
     openDish(action) {
       const link = actionLink(action)

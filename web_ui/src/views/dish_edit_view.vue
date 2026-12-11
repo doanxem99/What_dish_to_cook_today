@@ -64,24 +64,27 @@ export default {
     if (this.dishId) {
       this.load()
     } else {
-      this.applyPrefill()
-      this.loading = false
+      this.applyPrefill().finally(() => { this.loading = false })
     }
   },
   methods: {
     //A confirmed start_draft opens this form with the name and ingredients already filled;
     //nothing is saved until the cook presses Create.
-    applyPrefill() {
+    async applyPrefill() {
       const name = this.$route.query.prefill_name
       if (typeof name === 'string' && name.trim()) {
         this.model.name = name.trim()
       }
-      const state = typeof window !== 'undefined' ? window.history.state : null
-      const items = state && Array.isArray(state.prefillIngredients) ? state.prefillIngredients : []
-      if (items.length === 0) return
-      this.model.ingredients = items
-        .filter(item => item && item.id)
-        .map(item => ({ id: String(item.id), name: item.name || '', name_vi: item.name_vi || null }))
+      const ids = String(this.$route.query.prefill_ingredients || '')
+        .split('-')
+        .map(id => id.trim())
+        .filter(Boolean)
+      if (ids.length === 0) return
+      //Name search is by id so a draft survives a reload; the query is the handoff
+      const rows = await api.get(`/api/ingredient/search/ids/${ids.join('-')}`)
+      this.model.ingredients = Array.isArray(rows)
+        ? rows.map(row => ({ id: String(row.id), name: row.name || '', name_vi: row.name_vi || null }))
+        : []
       this.model.grams = {}
     },
     localName(item) {
