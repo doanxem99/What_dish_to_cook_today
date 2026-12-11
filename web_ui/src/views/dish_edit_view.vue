@@ -64,7 +64,9 @@ export default {
     if (this.dishId) {
       this.load()
     } else {
-      this.applyPrefill().finally(() => { this.loading = false })
+      this.applyPrefill()
+        .catch(() => { this.error = this.t('common.errorBody') })
+        .finally(() => { this.loading = false })
     }
   },
   methods: {
