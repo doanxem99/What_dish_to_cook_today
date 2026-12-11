@@ -33,21 +33,29 @@ beforeEach(async () => {
 test('capability gating restricts tools and keeps start_draft confirm-only', async () => {
     assert.deepStrictEqual(
         tools.toolDefinitionsFor('read_only').map(t => t.name),
-        ['search_dishes', 'get_dish', 'get_help']
+        ['search_dishes', 'get_dish', 'get_help', 'select_ingredients', 'open_dish', 'start_draft']
     );
-    const denied = await tools.executeTool('select_ingredients', { names: ['Egg'] }, { capability: 'read_only' });
-    assert.strictEqual(denied.error, 'capability_denied');
 
     const ing = await collections.Ingredient.create({ name: 'Egg', name_vi: 'Trứng' });
+    const ro = await tools.executeTool('select_ingredients', { names: ['Egg'] }, { capability: 'read_only' });
+    assert.strictEqual(ro.clientAction.apply, false);
+    assert.strictEqual(ro.clientAction.needsPermission, true);
+    assert.strictEqual(ro.items[0].id, String(ing._id));
+
     const prep = await tools.executeTool('select_ingredients', { names: ['Egg'] }, { capability: 'prepare' });
     assert.strictEqual(prep.clientAction.apply, false);
-    assert.strictEqual(prep.items[0].id, String(ing._id));
+    assert.strictEqual(prep.clientAction.needsPermission, true);
 
     const free = await tools.executeTool('select_ingredients', { names: ['Trứng'] }, { capability: 'act_freely' });
     assert.strictEqual(free.clientAction.apply, true);
+    assert.strictEqual(free.clientAction.needsPermission, false);
 
     const draft = await tools.executeTool('start_draft', { name: 'Egg Toast', ingredients: ['Egg'] }, { capability: 'act_freely' });
     assert.strictEqual(draft.clientAction.apply, false);
+    assert.strictEqual(draft.clientAction.needsPermission, false);
+
+    const draftRo = await tools.executeTool('start_draft', { name: 'Egg Toast', ingredients: ['Egg'] }, { capability: 'read_only' });
+    assert.strictEqual(draftRo.clientAction.needsPermission, true);
 });
 
 test('search_dishes and get_dish read display_blocks and return real catalog dishes only', async () => {

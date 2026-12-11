@@ -5,7 +5,6 @@ import { useAuthStore } from '../assets/store/auth_store'
 import { usePantryStore } from '../assets/store/pantry_store'
 import { useI18n } from '../i18n'
 import {
-  ASK_MODES,
   actionLink,
   citationHref,
   dishIdFromPost,
@@ -13,13 +12,12 @@ import {
   dishPostIdFromRoute,
   errorStateKey,
   mergeCitations,
-  modeChip,
   toolSummaryKey,
   toolSummaryParams,
   validateMessageInput
 } from './ask_format.js'
 
-const CAPABILITIES = ['read_only', 'prepare', 'act_freely']
+const CAPABILITY_VALUES = ['read_only', 'prepare', 'act_freely']
 
 const historyTools = entry => (Array.isArray(entry.tool_summary) ? entry.tool_summary : []).map((tool) => {
   const { name, ...summary } = tool || {}
@@ -33,9 +31,7 @@ const historyMessage = (entry) => ({
   tools: historyTools(entry),
   actions: [],
   stopped: entry.stopped === true,
-  empty: false,
-  goal: entry.role === 'user' ? null : modeChip(entry.mode, entry.mode_source),
-  goalOpen: false
+  empty: false
 })
 
 const isAbort = error => Boolean(error && (error.name === 'AbortError' || error.code === 20))
@@ -66,9 +62,7 @@ export default {
       lastFocus: null,
       previousOverflow: '',
       postDishId: '',
-      postDishIdFor: '',
-      modes: ASK_MODES,
-      capabilities: CAPABILITIES
+      postDishIdFor: ''
     }
   },
   computed: {
@@ -77,6 +71,10 @@ export default {
     auth() { return useAuthStore() },
     pantry() { return usePantryStore() },
     signedOut() { return !this.auth.isLogin },
+    //Two choices on screen; the server keeps its three capability values
+    uiMode() {
+      return this.capability === 'act_freely' ? 'act' : 'answer'
+    },
     //The route id wins, then the dish the page already loaded, then a post page's own fallback.
     dishId() {
       const routeId = dishIdFromRoute(this.$route)
@@ -207,12 +205,12 @@ export default {
         const status = statusResult.value || {}
         this.enabled = status.enabled !== false
         this.quota = status.quota || null
-        this.capability = CAPABILITIES.includes(status.capability) ? status.capability : 'read_only'
+        this.capability = CAPABILITY_VALUES.includes(status.capability) ? status.capability : 'read_only'
         if (conversationResult.status === 'fulfilled') {
           const conversation = conversationResult.value || {}
           this.messages = (Array.isArray(conversation.messages) ? conversation.messages : []).map(historyMessage)
           this.quota = conversation.quota || this.quota
-          this.capability = CAPABILITIES.includes(conversation.capability) ? conversation.capability : this.capability
+          this.capability = CAPABILITY_VALUES.includes(conversation.capability) ? conversation.capability : this.capability
         }
         this.capabilitySaved = this.capability
         this.loaded = true
@@ -221,9 +219,11 @@ export default {
         this.$nextTick(() => this.scrollToEnd(true))
       }
     },
-    async changeCapability() {
-      const next = this.capability
-      const previous = this.capabilitySaved
+    async setUiMode(mode) {
+      const next = mode === 'act' ? 'act_freely' : 'read_only'
+      if (next === this.capability) return
+      const previous = this.capability
+      this.capability = next
       try {
         await aiApi.setCapability(next)
         this.capabilitySaved = next
@@ -238,27 +238,12 @@ export default {
       this.draft = ''
       await this.run(text)
     },
-    //The chip re-sends the message that produced this answer with an explicit goal, so the
-    //answer is regenerated and the server records that the user chose the mode.
-    async changeGoal(message, mode) {
-      message.goalOpen = false
-      if (this.streaming || !this.enabled || this.quotaReached) return
-      const index = this.messages.indexOf(message)
-      const source = this.messages.slice(0, index).reverse().find(entry => entry.role === 'user')
-      if (!source || !source.content) return
-      await this.run(source.content, mode)
-    },
-    toggleGoal(message) {
-      const next = !message.goalOpen
-      for (const entry of this.messages) entry.goalOpen = false
-      message.goalOpen = next
-    },
     async run(text, mode) {
       if (this.streaming || !this.enabled || this.quotaReached) return
       this.errorKey = ''
       this.embedDown = false
-      const userMessage = { role: 'user', content: text, citations: [], tools: [], actions: [], stopped: false, empty: false, goal: null, goalOpen: false }
-      const assistant = { role: 'assistant', content: '', citations: [], tools: [], actions: [], stopped: false, empty: false, goal: null, goalOpen: false }
+      const userMessage = { role: 'user', content: text, citations: [], tools: [], actions: [], stopped: false, empty: false }
+      const assistant = { role: 'assistant', content: '', citations: [], tools: [], actions: [], stopped: false, empty: false }
       this.messages.push(userMessage, assistant)
       this.thinking = true
       this.streaming = true
@@ -299,7 +284,6 @@ export default {
     handleEvent({ event, data }, assistant) {
       if (event === 'meta') {
         this.embedDown = Boolean(data && data.embed_down)
-        assistant.goal = modeChip(data && data.mode, data && data.mode_source)
         return
       }
       if (event === 'token') {
@@ -338,10 +322,29 @@ export default {
       const next = { ...action, applied: false }
       const signature = entry => JSON.stringify([entry.type, entry.link || '', entry.items || null, entry.prefill || null])
       if (assistant.actions.some(entry => signature(entry) === signature(next))) return
-      if (next.type === 'select_ingredients' && next.apply === true) {
+      if (next.type === 'select_ingredients' && next.apply === true && next.needsPermission !== true) {
         this.applyIngredients(next)
       }
       assistant.actions.push(next)
+    },
+    allowAction(message, action) {
+      if (!action) return
+      if (action.type === 'select_ingredients') {
+        this.applyIngredients(action)
+        return
+      }
+      if (action.type === 'start_draft') {
+        this.openDraft(action)
+        return
+      }
+      if (action.type === 'open_dish') {
+        this.openDish(action)
+      }
+    },
+    denyAction(message, action) {
+      if (!action) return
+      action.dismissed = true
+      message.denied = true
     },
     applyIngredients(action) {
       this.pantry.setItems(action.items)
@@ -424,17 +427,6 @@ export default {
         </button>
       </header>
 
-      <div class="ask-controls">
-        <label class="ask-capability">
-          <span class="eyebrow">{{ t('ask.capabilityLabel') }}</span>
-          <select v-model="capability" class="input" :disabled="signedOut || streaming" @change="changeCapability">
-            <option v-for="item in capabilities" :key="item" :value="item">
-              {{ t('ask.capability.' + item) }}
-            </option>
-          </select>
-        </label>
-      </div>
-
       <p class="ask-privacy">{{ t('ask.privacyNotice') }}</p>
 
       <div ref="list" class="ask-messages" role="log" aria-live="polite" aria-relevant="additions text">
@@ -461,31 +453,6 @@ export default {
           >
             <p class="eyebrow">{{ message.role === 'user' ? t('ask.you') : t('ask.assistant') }}</p>
 
-            <div v-if="message.goal" class="ask-goal">
-              <button
-                class="chip ask-goal-toggle"
-                type="button"
-                :aria-expanded="message.goalOpen"
-                :aria-label="t('ask.mode.change') + ': ' + t(message.goal.labelKey)"
-                :disabled="streaming"
-                @click="toggleGoal(message)"
-              >
-                {{ t(message.goal.labelKey) }}
-                <span class="ask-goal-caret" aria-hidden="true"></span>
-              </button>
-              <ul v-if="message.goalOpen" class="ask-goal-menu">
-                <li v-for="item in modes" :key="item">
-                  <button
-                    class="chip"
-                    :class="{ 'chip-chosen': message.goal.labelKey === 'ask.mode.' + item }"
-                    type="button"
-                    @click="changeGoal(message, item)"
-                  >{{ t('ask.mode.' + item) }}</button>
-                </li>
-              </ul>
-              <p v-if="message.goal.noticeKey" class="ask-note">{{ t(message.goal.noticeKey) }}</p>
-            </div>
-
             <p v-if="message.content" class="ask-text">{{ message.content }}</p>
             <p v-else-if="message.empty" class="ask-note">{{ t('ask.emptyAnswer') }}</p>
             <p
@@ -510,12 +477,28 @@ export default {
               </li>
             </ul>
 
-            <section v-for="(action, actionIndex) in message.actions" :key="actionIndex" class="ask-card">
+            <section
+              v-for="(action, actionIndex) in message.actions"
+              v-show="!action.dismissed"
+              :key="actionIndex"
+              class="ask-card"
+            >
               <template v-if="action.type === 'select_ingredients'">
                 <h3 class="eyebrow">{{ t('ask.selectTitle') }}</h3>
                 <p class="ask-text">{{ ingredientNames(action.items) }}</p>
                 <p class="ask-note">{{ t('ask.applyIngredientsHint') }}</p>
                 <p v-if="action.applied" class="ask-applied">{{ t('ask.applied') }}</p>
+                <template v-else-if="action.needsPermission">
+                  <p class="ask-note">{{ t('ask.ui.permissionHint') }}</p>
+                  <div class="ask-card-actions">
+                    <button class="btn btn-primary" type="button" @click="allowAction(message, action)">
+                      {{ t('ask.ui.allow') }}
+                    </button>
+                    <button class="btn btn-quiet" type="button" @click="denyAction(message, action)">
+                      {{ t('ask.ui.notNow') }}
+                    </button>
+                  </div>
+                </template>
                 <div v-else class="ask-card-actions">
                   <button class="btn btn-primary" type="button" @click="applyIngredients(action)">
                     {{ t('ask.applyIngredients') }}
@@ -530,7 +513,18 @@ export default {
                 <h3 class="eyebrow">{{ t('ask.draftTitle') }}</h3>
                 <p v-if="action.prefill && action.prefill.name" class="ask-text">{{ action.prefill.name }}</p>
                 <p class="ask-text">{{ ingredientNames(action.prefill && action.prefill.ingredients) }}</p>
-                <div class="ask-card-actions">
+                <template v-if="action.needsPermission">
+                  <p class="ask-note">{{ t('ask.ui.permissionHint') }}</p>
+                  <div class="ask-card-actions">
+                    <button class="btn btn-primary" type="button" @click="allowAction(message, action)">
+                      {{ t('ask.ui.allow') }}
+                    </button>
+                    <button class="btn btn-quiet" type="button" @click="denyAction(message, action)">
+                      {{ t('ask.ui.notNow') }}
+                    </button>
+                  </div>
+                </template>
+                <div v-else class="ask-card-actions">
                   <button class="btn btn-primary" type="button" @click="openDraft(action)">
                     {{ t('ask.openDraft') }}
                   </button>
@@ -541,7 +535,16 @@ export default {
               </template>
 
               <template v-else-if="action.type === 'open_dish'">
-                <div class="ask-card-actions">
+                <p v-if="action.needsPermission" class="ask-note">{{ t('ask.ui.permissionHint') }}</p>
+                <div v-if="action.needsPermission" class="ask-card-actions">
+                  <button class="btn btn-primary" type="button" @click="allowAction(message, action)">
+                    {{ t('ask.ui.allow') }}
+                  </button>
+                  <button class="btn btn-quiet" type="button" @click="denyAction(message, action)">
+                    {{ t('ask.ui.notNow') }}
+                  </button>
+                </div>
+                <div v-else class="ask-card-actions">
                   <button v-if="actionLink(action)" class="btn btn-primary" type="button" @click="openDish(action)">
                     {{ t('ask.openDish') }}
                   </button>
@@ -552,6 +555,7 @@ export default {
               </template>
             </section>
 
+            <p v-if="message.denied" class="ask-note">{{ t('ask.ui.denied') }}</p>
             <p v-if="message.stopped" class="ask-note">{{ t('ask.stopped') }}</p>
           </article>
 
@@ -561,6 +565,24 @@ export default {
       </div>
 
       <footer v-if="!signedOut" class="ask-compose">
+        <div class="ask-mode-row" role="group">
+          <button
+            class="chip"
+            :class="{ 'chip-chosen': uiMode === 'answer' }"
+            type="button"
+            :aria-pressed="uiMode === 'answer'"
+            :disabled="streaming"
+            @click="setUiMode('answer')"
+          >{{ t('ask.ui.answerOnly') }}</button>
+          <button
+            class="chip"
+            :class="{ 'chip-chosen': uiMode === 'act' }"
+            type="button"
+            :aria-pressed="uiMode === 'act'"
+            :disabled="streaming"
+            @click="setUiMode('act')"
+          >{{ t('ask.ui.answerAct') }}</button>
+        </div>
         <label class="sr-only" for="ask-input">{{ t('ask.placeholder') }}</label>
         <textarea
           id="ask-input"
@@ -673,46 +695,6 @@ export default {
 
 .ask-close {
   flex: 0 0 auto;
-}
-
-.ask-controls {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--board-line);
-}
-
-.ask-goal {
-  display: grid;
-  gap: 6px;
-  justify-items: start;
-}
-
-.ask-goal-caret {
-  width: 0;
-  height: 0;
-  border-left: 4px solid transparent;
-  border-right: 4px solid transparent;
-  border-top: 5px solid currentColor;
-}
-
-.ask-goal-menu {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.ask-capability {
-  display: grid;
-  gap: 4px;
-}
-
-.ask-capability .input {
-  font-size: 13px;
-  min-height: 34px;
 }
 
 .ask-privacy {
@@ -834,6 +816,11 @@ export default {
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4) max(12px, env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--board-line);
+}
+
+.ask-mode-row {
+  display: flex;
+  gap: 6px;
 }
 
 .ask-input {

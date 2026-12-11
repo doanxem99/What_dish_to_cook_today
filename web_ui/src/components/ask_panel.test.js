@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { citationHref, dishIdFromPost, dishIdFromRoute, dishPostIdFromRoute, modeChip, parseSseBuffer, parseSseChunk, validateMessageInput } from './ask_format.js'
+import { citationHref, dishIdFromPost, dishIdFromRoute, dishPostIdFromRoute, parseSseBuffer, parseSseChunk, validateMessageInput } from './ask_format.js'
 import AskPanel from './ask_panel.vue'
 
 const catalogueDir = path.resolve(process.cwd(), '../server/public/i18n')
@@ -15,14 +15,12 @@ describe('ask assistant format and i18n parity', () => {
       'nav.ask',
       'ask.title',
       'ask.privacyNotice',
-      'ask.mode.cook',
-      'ask.mode.walkthrough',
-      'ask.mode.help',
-      'ask.mode.change',
-      'ask.mode.overridden',
-      'ask.capability.read_only',
-      'ask.capability.prepare',
-      'ask.capability.act_freely',
+      'ask.ui.answerOnly',
+      'ask.ui.answerAct',
+      'ask.ui.permissionHint',
+      'ask.ui.allow',
+      'ask.ui.notNow',
+      'ask.ui.denied',
       'ask.placeholder',
       'ask.send',
       'ask.stop',
@@ -85,14 +83,44 @@ describe('ask assistant format and i18n parity', () => {
     expect(validateMessageInput('x'.repeat(2001))).toBe(false)
   })
 
-  it('shows a goal chip only for an inferred mode it knows, and marks a user override', () => {
-    expect(modeChip('cook', 'rules')).toEqual({ labelKey: 'ask.mode.cook', noticeKey: '' })
-    expect(modeChip('walkthrough', 'embedding')).toEqual({ labelKey: 'ask.mode.walkthrough', noticeKey: '' })
-    expect(modeChip('help', 'default')).toEqual({ labelKey: 'ask.mode.help', noticeKey: '' })
-    expect(modeChip('cook', 'user')).toEqual({ labelKey: 'ask.mode.cook', noticeKey: 'ask.mode.overridden' })
-    expect(modeChip('', '')).toBeNull()
-    expect(modeChip(undefined, undefined)).toBeNull()
-    expect(modeChip('translate', 'rules')).toBeNull()
+  it('maps the stored capability to two visible modes', () => {
+    expect(AskPanel.computed.uiMode.call({ capability: 'read_only' })).toBe('answer')
+    expect(AskPanel.computed.uiMode.call({ capability: 'prepare' })).toBe('answer')
+    expect(AskPanel.computed.uiMode.call({ capability: 'act_freely' })).toBe('act')
+  })
+
+  it('does not auto-apply a gated pantry card', () => {
+    const assistant = { actions: [] }
+    const ctx = { applyIngredients: vi.fn() }
+    AskPanel.methods.addAction.call(ctx, assistant, {
+      type: 'select_ingredients',
+      apply: true,
+      needsPermission: true,
+      items: []
+    })
+    expect(ctx.applyIngredients).not.toHaveBeenCalled()
+    expect(assistant.actions[0].applied).toBe(false)
+  })
+
+  it('denies a gated action without applying it and notes the answer', () => {
+    const action = { type: 'select_ingredients', items: [], needsPermission: true }
+    const message = { actions: [action] }
+    const ctx = { pantry: { setItems: vi.fn() } }
+
+    AskPanel.methods.denyAction.call(ctx, message, action)
+
+    expect(ctx.pantry.setItems).not.toHaveBeenCalled()
+    expect(action.dismissed).toBe(true)
+    expect(message.denied).toBe(true)
+  })
+
+  it('allows a gated pantry card through the normal apply path', () => {
+    const action = { type: 'select_ingredients', items: [], needsPermission: true }
+    const ctx = { applyIngredients: vi.fn(), pantry: { setItems: vi.fn() } }
+
+    AskPanel.methods.allowAction.call(ctx, { actions: [action] }, action)
+
+    expect(ctx.applyIngredients).toHaveBeenCalledWith(action)
   })
 
   it('takes the open dish id only from a dish detail page', () => {

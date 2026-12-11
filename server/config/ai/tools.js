@@ -78,7 +78,8 @@ const TOOL_DEFINITIONS = [
 ];
 
 const CAPABILITY_TOOLS = {
-    read_only: ['search_dishes', 'get_dish', 'get_help'],
+    //Read-only still exposes the write tools: the model may propose an action, the client asks first.
+    read_only: ['search_dishes', 'get_dish', 'get_help', 'select_ingredients', 'open_dish', 'start_draft'],
     prepare: ['search_dishes', 'get_dish', 'get_help', 'select_ingredients', 'start_draft'],
     act_freely: ['search_dishes', 'get_dish', 'get_help', 'select_ingredients', 'open_dish', 'start_draft']
 };
@@ -310,12 +311,13 @@ const selectIngredients = async (args, capability) => {
         clientAction: {
             type: 'select_ingredients',
             apply: capability === 'act_freely',
+            needsPermission: capability !== 'act_freely',
             items: result.items
         }
     };
 };
 
-const openDish = async (args) => {
+const openDish = async (args, capability) => {
     const dish = await findDish(args.dish_id);
     if (!dish) return { error: 'not_found' };
     return {
@@ -325,12 +327,13 @@ const openDish = async (args) => {
         clientAction: {
             type: 'open_dish',
             apply: true,
+            needsPermission: capability !== 'act_freely',
             link: `/dish_detail?dish_id=${dish._id}`
         }
     };
 };
 
-const startDraft = async (args) => {
+const startDraft = async (args, capability) => {
     const name = String(args.name || '').trim();
     const matched = await findIngredientsByName(args.ingredients);
     const prefill = { name, ingredients: matched.items };
@@ -339,7 +342,12 @@ const startDraft = async (args) => {
         ingredients: matched.items,
         unmatched: matched.unmatched,
         //Saving stays a click the cook makes, in every capability.
-        clientAction: { type: 'start_draft', apply: false, prefill }
+        clientAction: {
+            type: 'start_draft',
+            apply: false,
+            needsPermission: capability !== 'act_freely',
+            prefill
+        }
     };
 };
 
@@ -358,9 +366,9 @@ const executeTool = async (name, args, ctx = {}) => {
         case 'select_ingredients':
             return selectIngredients(input, capability);
         case 'open_dish':
-            return openDish(input);
+            return openDish(input, capability);
         case 'start_draft':
-            return startDraft(input);
+            return startDraft(input, capability);
         default:
             return { error: 'capability_denied' };
     }
