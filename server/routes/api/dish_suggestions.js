@@ -58,6 +58,7 @@ const findSuggestions = async function({ userId, pantryIds, limit }) {
             servings: post.servings || null,
             points: Number(post.points) || 0,
             ingredient_ids: ingredientIds,
+            total_count: ingredientIds.length,
             match_count: ingredientIds.filter(id => selected.has(id)).length
         };
         //A dish can carry more than one best post; keep the one that covers more of the pantry.
@@ -76,6 +77,13 @@ const findSuggestions = async function({ userId, pantryIds, limit }) {
     }).toArray();
     const cookedDishIds = new Set(events.filter(row => row.type === 'dish_cooked').map(row => String(row.target_id)));
     const pickedIngredientIds = new Set(events.filter(row => row.type === 'ingredient_picked').map(row => String(row.target_id)));
+
+    //One lookup for every missing ingredient name, never one per dish.
+    const missingIds = [...new Set(candidates.flatMap(candidate => candidate.ingredient_ids.filter(id => !selected.has(id))))];
+    const missingRows = missingIds.length > 0
+        ? await collections.Ingredient.find({ _id: { $in: missingIds } }, 'name name_vi')
+        : [];
+    const missingById = new Map(missingRows.map(row => [String(row._id), row]));
 
     //The popular reason marks the top third of the candidate points, never a zero-point dish.
     const sortedPoints = candidates.map(candidate => candidate.points).sort((a, b) => b - a);
@@ -98,6 +106,13 @@ const findSuggestions = async function({ userId, pantryIds, limit }) {
             image: candidate.image,
             servings: candidate.servings,
             score: Math.round(score * 10) / 10,
+            match_count: candidate.match_count,
+            total_count: candidate.total_count,
+            missing: candidate.ingredient_ids
+                .filter(id => !selected.has(id))
+                .map(id => missingById.get(id))
+                .filter(Boolean)
+                .map(row => ({ name: row.name, name_vi: row.name_vi || '' })),
             reasons,
             _points: candidate.points
         };
