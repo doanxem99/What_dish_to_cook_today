@@ -9,8 +9,9 @@
         <router-link class="for-you-link" :to="{ path: '/dish_detail', query: { dish_id: row.dish_id } }">
           {{ localName(row) }}
         </router-link>
-        <span class="for-you-reasons">
-          <span v-for="reason in row.reasons" :key="reason" class="chip text-xs">{{ reasonLabel(reason) }}</span>
+        <span class="for-you-delta">{{ deltaText(row) }}</span>
+        <span v-if="otherReasons(row).length" class="for-you-reasons">
+          <span v-for="reason in otherReasons(row)" :key="reason" class="chip text-xs">{{ reasonLabel(reason) }}</span>
         </span>
       </li>
     </ul>
@@ -35,6 +36,12 @@ export default {
     pantry() { return usePantryStore() },
     visible() {
       return this.auth.isLogin && this.rows.length > 0
+    },
+    //A reason carried by every row is context, not a per-row fact; it would just repeat.
+    sharedReasons() {
+      const lists = this.rows.map(row => this.reasonsOf(row))
+      if (lists.length === 0) return []
+      return lists[0].filter(reason => lists.every(list => list.includes(reason)))
     }
   },
   watch: {
@@ -53,6 +60,28 @@ export default {
     },
     reasonLabel(reason) {
       return this.t(`forYou.reason.${reason}`)
+    },
+    //The pantry match is the card's whole premise, so the per-row chip is gone; the delta tells
+    //the cook what is still missing instead.
+    reasonsOf(row) {
+      return (Array.isArray(row.reasons) ? row.reasons : []).filter(reason => reason !== 'matches_pantry')
+    },
+    otherReasons(row) {
+      return this.reasonsOf(row).filter(reason => !this.sharedReasons.includes(reason))
+    },
+    deltaLabel(row) {
+      const missing = Array.isArray(row.missing) ? row.missing : []
+      const names = missing
+        .map(item => (this.locale === 'vi' ? item.name_vi || item.name : item.name || item.name_vi))
+        .filter(Boolean)
+      if (names.length === 0) return { key: 'forYou.ready', params: {} }
+      const shown = names.slice(0, 2).join(', ')
+      const extra = names.length - 2
+      return { key: 'forYou.needs', params: { items: extra > 0 ? `${shown} +${extra}` : shown } }
+    },
+    deltaText(row) {
+      const label = this.deltaLabel(row)
+      return this.t(label.key, label.params)
     },
     queue() {
       if (this.timer) clearTimeout(this.timer)
@@ -84,5 +113,7 @@ export default {
 .for-you-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .for-you-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
 .for-you-link { font-weight: 600; }
+.for-you-link:hover { text-decoration: underline; }
+.for-you-delta { font-size: 12px; color: var(--board-dim); }
 .for-you-reasons { display: inline-flex; flex-wrap: wrap; gap: 4px; }
 </style>

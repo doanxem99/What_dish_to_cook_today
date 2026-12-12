@@ -119,6 +119,22 @@ test('ranking orders dishes by how much of the pantry they cover', async () => {
     assert.strictEqual(body.rows[0].name_vi, 'Full VI');
 });
 
+test('rows carry the ingredient delta and the missing names', async () => {
+    const salt = await collections.Ingredient.create({ name: 'Salt', name_vi: 'Muối' });
+    const oil = await collections.Ingredient.create({ name: 'Oil', name_vi: 'Dầu' });
+    const rice = await collections.Ingredient.create({ name: 'Rice', name_vi: 'Gạo' });
+    await seedDish({ name: 'Delta', ingredients: [String(rice._id), String(salt._id), String(oil._id)] });
+
+    const { status, body } = await get(`?ingredients=${rice._id}`);
+
+    assert.strictEqual(status, 200);
+    const row = body.rows[0];
+    assert.strictEqual(row.match_count, 1);
+    assert.strictEqual(row.total_count, 3);
+    assert.deepStrictEqual(row.missing.map(item => item.name).sort(), ['Oil', 'Salt']);
+    assert.strictEqual(row.missing.find(item => item.name === 'Salt').name_vi, 'Muối');
+});
+
 test('a recent dish_cooked bonus moves a dish above a more popular one', async () => {
     const i1 = ingredientId();
     await seedDish({ name: 'Popular', ingredients: [i1], points: 5 });
