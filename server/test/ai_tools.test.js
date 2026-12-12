@@ -95,6 +95,30 @@ test('search_dishes and get_dish read display_blocks and return real catalog dis
     assert.strictEqual(detail.link, `/dish_detail?dish_id=${dish._id}`);
 });
 
+test('get_dish steps keep only blocks with text in the answer language', async () => {
+    const dish = await collections.Dish.create({ name: 'Step Dish', name_vi: 'Món bước' });
+    await collections.DishPost.create({
+        dish_id: String(dish._id),
+        user_id: 'u1',
+        unique_id: 'step_dish_u1',
+        is_best_post: true,
+        name: 'Step Dish',
+        ingredients: [],
+        display_blocks: [
+            { type: 'text', text: 'Boil water.', text_vi: 'Đun nước.' },
+            { type: 'image', text: '', text_vi: 'Ảnh' },
+            { type: 'text', text: '', text_vi: 'Thêm muối.' }
+        ]
+    });
+
+    const en = await tools.executeTool('get_dish', { dish_id: String(dish._id) }, { capability: 'read_only', locale: 'en' });
+    assert.deepStrictEqual(en.steps.map(step => step.text), ['Boil water.']);
+    assert.match(en.steps_text, /Step 1: Boil water\./);
+
+    const vi = await tools.executeTool('get_dish', { dish_id: String(dish._id) }, { capability: 'read_only', locale: 'vi' });
+    assert.deepStrictEqual(vi.steps.map(step => step.text), ['Đun nước.', 'Thêm muối.']);
+});
+
 test('a hidden post is not served by get_dish or search_dishes', async () => {
     const dish = await collections.Dish.create({ name: 'Hidden Stew', best_post_id: '' });
     const post = await collections.DishPost.create({
