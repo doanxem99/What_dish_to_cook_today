@@ -139,14 +139,18 @@ const postForDish = async (dish) => {
     return collections.DishPost.findOne({ dish_id: String(dish._id), hidden: { $ne: true } }).sort({ points: -1 });
 };
 
-const blocksToSteps = (blocks) => (Array.isArray(blocks) ? blocks : [])
-    .filter(block => block && typeof block === 'object')
-    .map(block => ({
-        type: block.type || 'text',
-        text: block.text || '',
-        text_vi: block.text_vi || ''
-    }))
-    .filter(step => step.text || step.text_vi);
+const blocksToSteps = (blocks, locale) => {
+    const key = locale === 'vi' ? 'text_vi' : 'text';
+    return (Array.isArray(blocks) ? blocks : [])
+        .filter(block => block && typeof block === 'object' && (block.type || 'text') === 'text')
+        .map(block => ({
+            type: block.type || 'text',
+            text: block[key] || '',
+            text_vi: block.text_vi || ''
+        }))
+        //A block with no text in the answer language would become an empty numbered step
+        .filter(step => step.text);
+};
 
 const searchDishes = async (args, ctx) => {
     const limit = Math.min(10, Math.max(1, Number(args.limit) || 5));
@@ -232,7 +236,7 @@ const searchDishes = async (args, ctx) => {
     return { dishes: ranked.slice(0, limit).map(({ score, ...dish }) => dish) };
 };
 
-const getDish = async (args) => {
+const getDish = async (args, locale) => {
     const dish = await findDish(args.dish_id);
     if (!dish) return { error: 'not_found' };
     const post = await postForDish(dish);
@@ -248,13 +252,15 @@ const getDish = async (args) => {
             grams: row ? row.grams : null
         });
     }
+    const steps = post ? blocksToSteps(post.display_blocks, locale) : [];
     return {
         dish_id: String(dish._id),
         name: dish.name,
         name_vi: dish.name_vi || '',
         short_detail: post ? post.short_detail || '' : '',
         short_detail_vi: post ? post.short_detail_vi || '' : '',
-        steps: post ? blocksToSteps(post.display_blocks) : [],
+        steps,
+        steps_text: steps.map((step, index) => `Step ${index + 1}: ${step.text}`).join(' '),
         amounts,
         servings: post ? post.servings : null,
         nutrition: post ? post.nutrition : null,
@@ -360,7 +366,7 @@ const executeTool = async (name, args, ctx = {}) => {
         case 'search_dishes':
             return searchDishes(input, ctx);
         case 'get_dish':
-            return getDish(input);
+            return getDish(input, ctx.locale);
         case 'get_help':
             return getHelp(input);
         case 'select_ingredients':

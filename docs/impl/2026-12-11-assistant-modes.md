@@ -30,6 +30,12 @@
   - Not now: card hidden, note "Not applied. The answer above stands.", board unchanged.
   - Answer and act: board showed Egg, Rice, Scallion selected and "Applied to your board."
 
+## Follow-up fix from re-recording
+
+- `get_dish` now returns `steps_text`, a pre-numbered string of the dish steps, and drops blocks with no text in the answer language, so an image caption or a missing translation cannot become a bare number.
+- The walkthrough prompt answers the cook's question and copies `steps_text` only when the whole walkthrough is asked for.
+- Tests: server 404 passed.
+
 ## Verification
 
 - `cd server && node --test test/ai_tools.test.js test/ai_chat.test.js` red then green.

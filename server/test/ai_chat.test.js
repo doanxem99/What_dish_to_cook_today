@@ -1100,3 +1100,9 @@ test('read-only prompt announces proposed actions and allows a longer answer', (
     assert.doesNotMatch(free, /cook must allow/i);
 });
 
+test('walkthrough prompt asks for every step with its text', () => {
+    const prompt = chatModule.buildSystemPrompt({ mode: 'walkthrough', dishLoaded: true });
+    assert.match(prompt, /answer the cook question/i);
+    assert.match(prompt, /copy steps_text exactly/i);
+});
+
