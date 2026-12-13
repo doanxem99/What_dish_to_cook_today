@@ -7,6 +7,9 @@ No account needed to look. Sign in to save dishes, comment, vote and keep a cook
 
 ![The home page: pick ingredients, see the dish of the day and browse by cuisine](docs/images/home.png)
 
+[Watch the walkthrough](docs/demos/what-dish-demo.mp4) (5 minutes, no sound): pick ingredients,
+rank the board, open a recipe, and ask the assistant.
+
 ## What you can do
 
 - **Cook from what you have.** Pick ingredients, press Find dishes, and see what you can cook now, what is missing, and how close each dish is.
