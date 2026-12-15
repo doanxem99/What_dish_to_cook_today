@@ -349,6 +349,11 @@ export default {
     applyIngredients(action) {
       this.pantry.setItems(action.items)
       action.applied = true
+      //Match the Find dishes button only when the cook also asked for dish ideas
+      if (action.openDishes && this.$router) {
+        if (this.closePanel) this.closePanel()
+        this.$router.push({ path: '/dishes' })
+      }
     },
     dismissAction(message, index) {
       message.actions.splice(index, 1)

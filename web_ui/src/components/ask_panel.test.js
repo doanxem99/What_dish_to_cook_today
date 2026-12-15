@@ -123,6 +123,26 @@ describe('ask assistant format and i18n parity', () => {
     expect(ctx.applyIngredients).toHaveBeenCalledWith(action)
   })
 
+  it('opens Dishes after a pantry fill when the message asked for dish ideas', () => {
+    const ctx = { pantry: { setItems: vi.fn() }, closePanel: vi.fn(), $router: { push: vi.fn() } }
+
+    AskPanel.methods.applyIngredients.call(ctx, { type: 'select_ingredients', items: [], openDishes: true })
+
+    expect(ctx.pantry.setItems).toHaveBeenCalled()
+    expect(ctx.closePanel).toHaveBeenCalled()
+    expect(ctx.$router.push).toHaveBeenCalledWith({ path: '/dishes' })
+  })
+
+  it('stays on the page for a board-only pantry fill', () => {
+    const ctx = { pantry: { setItems: vi.fn() }, closePanel: vi.fn(), $router: { push: vi.fn() } }
+
+    AskPanel.methods.applyIngredients.call(ctx, { type: 'select_ingredients', items: [] })
+
+    expect(ctx.pantry.setItems).toHaveBeenCalled()
+    expect(ctx.closePanel).not.toHaveBeenCalled()
+    expect(ctx.$router.push).not.toHaveBeenCalled()
+  })
+
   it('takes the open dish id only from a dish detail page', () => {
     const id = '64b000000000000000000001'
     expect(dishIdFromRoute({ path: '/dish_detail', query: { dish_id: id } })).toBe(id)

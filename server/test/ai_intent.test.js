@@ -5,6 +5,7 @@ const { MongoMemoryServer } = require('mongodb-memory-server');
 let mongod;
 let inferMode;
 let PROTOTYPES;
+let wantsDishes;
 
 //intent.js pulls embeddings.js, which opens the connection module at load time.
 before(async () => {
@@ -12,7 +13,7 @@ before(async () => {
     process.env.MONGODB_URI = mongod.getUri('ai_intent_test');
     const connection = require('../config/database/connection');
     await connection.mongoose.connection.asPromise();
-    ({ inferMode, PROTOTYPES } = require('../config/ai/intent'));
+    ({ inferMode, PROTOTYPES, wantsDishes } = require('../config/ai/intent'));
 });
 
 after(async () => {
@@ -113,4 +114,13 @@ test('short coach follow-ups route to walkthrough by rule', async () => {
 test('a draft request routes to help by rule', async () => {
     const result = await inferMode({ message: 'Draft a dish for garlic tofu noodles', locale: 'en', embedFn: embedDown });
     assert.deepStrictEqual(result, { mode: 'help', source: 'rules' });
+});
+
+test('wantsDishes only when the sentence asks for dish ideas', () => {
+    assert.strictEqual(wantsDishes('I have eggs, rice and scallion. Add them to my board and suggest dishes.'), true);
+    assert.strictEqual(wantsDishes('Find dishes with chicken and rice'), true);
+    assert.strictEqual(wantsDishes('What can I cook with eggs and rice?'), true);
+    assert.strictEqual(wantsDishes('Tôi có trứng và cơm. Gợi ý món ăn giúp tôi.'), true);
+    assert.strictEqual(wantsDishes('I have eggs, rice and scallion. Add them to my board.'), false);
+    assert.strictEqual(wantsDishes('Put these on my board: tofu, garlic, rice noodle.'), false);
 });

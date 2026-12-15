@@ -1106,3 +1106,13 @@ test('walkthrough prompt asks for every step with its text', () => {
     assert.match(prompt, /copy steps_text exactly/i);
 });
 
+test('a pantry action opens Dishes only when the sentence asked for dish ideas', () => {
+    const action = { type: 'select_ingredients', items: [] };
+    const suggested = chatModule.tagActionIntents([action], 'Add them to my board and suggest dishes.');
+    assert.strictEqual(suggested[0].openDishes, true);
+    const plain = chatModule.tagActionIntents([action], 'Add them to my board.');
+    assert.strictEqual(plain[0].openDishes, false);
+    const draft = chatModule.tagActionIntents([{ type: 'start_draft' }], 'suggest dishes');
+    assert.strictEqual(draft[0].openDishes, undefined);
+});
+

@@ -178,8 +178,22 @@ const inferMode = async ({ message = '', locale = 'en', context = {}, embedFn, s
     }
 };
 
+//True when the cook also asked for dish ideas, not only a board change.
+const DISH_REQUEST_PHRASES = [
+    'suggest', 'recommend', 'find dishes', 'find a dish', 'find me a dish',
+    'what can i cook', 'what should i cook', 'what to cook', 'dinner tonight',
+    'dish ideas', 'meal ideas', 'ideas for dinner',
+    'gợi ý', 'goi y', 'tìm món', 'tim mon', 'nấu gì', 'nau gi', 'ăn gì', 'an gi', 'món gì', 'mon gi'
+];
+
+const wantsDishes = (message) => {
+    const text = normalize(message);
+    return DISH_REQUEST_PHRASES.some(phrase => text.includes(phrase));
+};
+
 module.exports = {
     inferMode,
+    wantsDishes,
     KEYWORDS,
     MODES,
     PROTOTYPES,
