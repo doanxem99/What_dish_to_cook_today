@@ -8,7 +8,7 @@ const provider = require('./provider');
 const embeddings = require('./embeddings');
 const tools = require('./tools');
 const events = require('./events');
-const { inferMode } = require('./intent');
+const { inferMode, wantsDishes } = require('./intent');
 
 const TRANSCRIPT_LIMIT = 20;
 const CONTEXT_MESSAGES = 20;
@@ -235,6 +235,13 @@ const writeCall = async (fields) => {
         console.error(`Cannot write ai_call: ${error.message}`);
     }
 };
+
+//A pantry fill follows the Find dishes button only when the message also asked for dish ideas.
+const tagActionIntents = (actions, message) => (Array.isArray(actions) ? actions : []).map(action => (
+    action && action.type === 'select_ingredients'
+        ? { ...action, openDishes: wantsDishes(message) }
+        : action
+));
 
 //Citations and client actions come only from validated tool output.
 const citationForDish = (dish) => ({
@@ -930,13 +937,15 @@ const runChatStream = async ({ res, user, message, mode, modeSource, context = {
                 toolResults.push({ name: call.name, output });
                 const shaped = summarizeTool(call.name, output);
                 citations.push(...shaped.citations);
-                if (shaped.action) actions.push(shaped.action);
+                //Tag now: the tool event reaches the client before the done event.
+                const action = shaped.action ? tagActionIntents([shaped.action], message)[0] : null;
+                if (action) actions.push(action);
                 toolSummary.push({ name: call.name, ...shaped.summary });
                 sendEvent('tool', {
                     name: call.name,
                     summary: shaped.summary,
                     citations: shaped.citations,
-                    action: shaped.action
+                    action
                 });
                 modelMessages.push({
                     role: 'tool',
@@ -1018,7 +1027,7 @@ const runChatStream = async ({ res, user, message, mode, modeSource, context = {
             used: quota.used + 1,
             remaining: Math.max(0, quota.remaining - 1)
         };
-        sendEvent('done', { citations, actions, quota: quotaNow });
+        sendEvent('done', { citations, actions: tagActionIntents(actions, message), quota: quotaNow });
         finished = true;
         res.end();
         return outcome;
@@ -1041,6 +1050,7 @@ const runChatStream = async ({ res, user, message, mode, modeSource, context = {
 module.exports = {
     buildSystemPrompt,
     enforceGrounding,
+    tagActionIntents,
     getQuotaStatus,
     recordQuotaFloor,
     isMonthlyBudgetReached,
